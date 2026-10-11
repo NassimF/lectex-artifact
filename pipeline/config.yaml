@@ -35,6 +35,22 @@ frames:
   format: jpg
   jpeg_quality: 2              # ffmpeg -q:v, 2 is near-lossless
 
+# Interpreters for the stages that cannot share one, named by the `env` field of the stage table
+# (pipeline/stages.py). Phase 22's one-command run re-invokes itself in these, so a stage never
+# silently falls back to the current interpreter and runs a different engine than the one
+# recorded. Leave a value empty to refuse the stage instead of guessing.
+#   paddle  PP-DocLayout_plus-L, which has no GPU build here
+#   torch   PaddleOCR-VL and Qwen2.5-32B-Instruct, both of which need a GPU
+#   paddle  PP-DocLayout_plus-L, which has no GPU build here
+#   pvl     PaddleOCR-VL, which needs transformers >= 5: 4.57 does not register PaddleOCRVLConfig
+#           for AutoModelForImageTextToText and fails with "Unrecognized configuration class".
+#           Found by running it, 2026-10-11; ocr-mineru-gpu is on 4.57 and cannot load this model.
+#   llm     Qwen2.5-32B-Instruct for the selector
+envs:
+  paddle: /root/miniconda3/envs/ocr-paddlevl/bin/python
+  pvl: /root/miniconda3/envs/ocr-mineru-gpu/bin/python
+  llm: /root/miniconda3/envs/ocr-mineru-gpu/bin/python
+
 ocr:
   engine: paddleocr            # chosen on evidence, see specs/tech-stack.md
   # PINNED, not left to the library default, which moves between paddleocr releases: 3.7.0 defaults
@@ -72,7 +88,11 @@ slides:
   # --- level 1: perceptual hash over consecutive frames ---
   hash_grid: 16                # dHash grid height; width is grid+1, so 16 gives 256 bits
   hash_draft_divisor: 4        # JPEG draft decode at 1/N resolution. 1.5 ms/frame measured at 4
-  hash_threshold: null         # CALIBRATED on mls-dev in task group 6. Null fails loudly on purpose
+  hash_threshold: 56           # task group 6. NOT the sweep's own pick: phase-08-calibration.json
+                             # chooses 8, which gives 394 dev windows. The author took 56 on
+                             # 2026-10-07 from the over-segmentation side, because it reproduces
+                             # M3AV's dev granularity, 74 against their 70. The sensitivity
+                             # curve has NO flat region, so nothing else selects 56 over 48.
 
   # NO MOVING-REGION MASK AT LEVEL 1. Decided 2026-10-07 by the author after measurement, overturning an
   # earlier decision to detect one. Profiled over all 6 mls-dev lectures, the strongest per-cell
@@ -86,9 +106,10 @@ slides:
   # Multisets of normalized block texts, not concatenated strings: PaddleOCR's block order jitters,
   # a progressive build shows up as containment, and parked furniture cancels on both sides.
   text:
-    containment_threshold: null   # CALIBRATED. Above this, frame i contains i-1, so same slide
-    similarity_low: null          # CALIBRATED. Below this, clearly a new slide
-    similarity_high: null         # CALIBRATED. Above this, clearly the same. Between the two:
+    containment_threshold: 0.9    # phase-08-calibration.json `chosen`. Above this, frame i contains
+                                  # i-1, so same slide
+    similarity_low: 0.4           # below this, clearly a new slide
+    similarity_high: 0.8          # above this, clearly the same. Between the two:
                                   # pass to level 3
   # frame eligibility: a junk frame may not START a window, but its seconds stay in the timeline
   eligibility:
@@ -98,7 +119,8 @@ slides:
   # --- level 3: a local VLM on what survives. Open weights only, greedy, fixed seed ---
   level3:
     enabled: true
-    model: null                # PINNED in task group 4. Qwen2.5-VL is the candidate
+    model: Qwen/Qwen2.5-VL-7B-Instruct   # task group 4. Ran clean on the 2026-10-11 end-to-end
+                               # test, where levels 1-2 settled every pair and it was never called.
     revision: null
     seed: 0
     max_survivors_per_lecture: 600   # refuse and report above this: levels 1-2 are misconfigured
@@ -156,7 +178,7 @@ utterances:
   # Words whose final period is not a sentence end. Measured over the 1,581 sentence cuts of the
   # first run: 8 utterances closed on one of these, of which about 5 were genuinely wrong cuts
   # ("Kunz et al. | investigated", "inside the box, i.e. | the density function"). Matched
-  # case-insensitively against the whole word after `strip_trailing`. the author chose an explicit list
+  # case-insensitively against the whole word after `strip_trailing`. The author chose an explicit list
   # on 2026-10-05 over the alternative, refusing a cut when the next word starts lowercase.
   # KNOWN LIMIT: this list is English. The model transcribes 25 languages, so a non-English lecture
   # gets no protection and the list has to grow by hand. That was the accepted cost of being

@@ -915,6 +915,88 @@ def _frames_for_slides(results_dir, ctx):
     return frames
 
 
+def run_align(ctx):
+    """Phase 16: assign each word to the slide window containing its midpoint.
+
+    Pure CPU and seconds of work, so it has no environment requirement of its own. The rule and
+    the reasons live in `pipeline/window_speech.py`.
+    """
+    from pipeline import window_speech as WS
+
+    out_dir = stage_dir(ctx, "align")
+    _fresh_dir(out_dir)
+    stats = WS.build(ctx["results_dir"], out_dir)
+    _finish(ctx, "align", stats, "align.meta.json")
+    return stats
+
+
+def run_fusion(ctx):
+    """Phase 21: select the discussed formulas, resolve each quotation, splice.
+
+    The torch environment, and a GPU large enough for Qwen2.5-32B-Instruct:
+
+        HF_HOME=/workspace/storage/hf-cache \\
+        /root/miniconda3/envs/ocr-mineru-gpu/bin/python -m pipeline.run --video V \\
+            --stages fusion
+
+    The configuration is named by key in `pipeline/fusion_stage.py` and resolved through
+    `eval_placement.CONFIGS`, so the framework runs the model and prompt the paper reports.
+    """
+    from pipeline import fusion_stage as FU
+
+    out_dir = stage_dir(ctx, "fusion")
+    _fresh_dir(out_dir)
+    os.makedirs(os.path.join(out_dir, "raw_selector"), exist_ok=True)
+    stats = FU.run(ctx["results_dir"], out_dir)
+    _finish(ctx, "fusion", stats, "fusion.meta.json")
+    return {k: stats[k] for k in ("n_windows_with_formulas", "n_candidates", "n_placed",
+                                  "n_fabricated", "wall_s") if k in stats}
+
+
+def run_formula_crops(ctx):
+    """Phase 20, stage 1: crop formula regions from each slide window's keyframe.
+
+    Must run in the paddle environment, because `PP-DocLayout_plus-L` has no GPU build here:
+
+        PADDLE_PDX_CACHE_HOME=/workspace/storage/paddlex_cache \
+        PADDLE_PDX_MODEL_SOURCE=huggingface PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK=True \
+        /root/miniconda3/envs/ocr-paddlevl/bin/python -m pipeline.run --video V \
+            --stages formula_crops
+
+    The rule is the evaluation's, imported rather than restated; see `pipeline/formula_extract.py`.
+    """
+    from pipeline import formula_extract as F
+
+    out_dir = stage_dir(ctx, "formula_crops")
+    _fresh_dir(out_dir)
+    rec = ctx.get("rec") or os.path.basename(ctx["results_dir"])
+    payload = F.crops(ctx["results_dir"], rec, out_dir)
+    _finish(ctx, "formula_crops", payload, "crops.meta.json")
+    return {"windows": payload["n_windows"], "candidates": payload["n_candidates"],
+            "fallback_windows": payload["n_fallback_windows"],
+            "wall_s": payload["stage_crops_wall_s"]}
+
+
+def run_formulas(ctx):
+    """Phase 20, stage 2: read the crops to LaTeX with PaddleOCR-VL.
+
+    Must run in the torch environment, which is why this is a separate stage from the crops:
+
+        HF_HOME=/workspace/storage/hf-cache \
+        /root/miniconda3/envs/ocr-mineru-gpu/bin/python -m pipeline.run --video V \
+            --stages formulas
+    """
+    from pipeline import formula_extract as F
+
+    out_dir = stage_dir(ctx, "formulas")
+    _fresh_dir(out_dir)
+    payload = F.recognize(stage_dir(ctx, "formula_crops"), out_dir)
+    _finish(ctx, "formulas", payload, "formulas.meta.json")
+    return {"windows": payload["n_windows"], "crops": payload["n_candidates"],
+            "seconds_per_crop": payload["seconds_per_crop"],
+            "wall_s": payload["stage_recognize_wall_s"]}
+
+
 def run_slides(ctx):
     """Phase 8: cut `02_ocr/frames_ocr.jsonl` into slide windows that tile the lecture.
 
@@ -1018,10 +1100,25 @@ def run_slides(ctx):
         for c in cands:
             f.write(json.dumps(c.as_record(frames), ensure_ascii=False) + "\n")
 
+    # One image per window, 2026-10-11. `slide_imgs/` has existed since Phase 1 and nothing ever
+    # wrote to it, so a run left only raw frames: no way to see what a window actually showed
+    # without resolving its keyframe by hand. The frame is the last one strictly inside the
+    # window, `windows.keyframe_index`, which is the same rule the formula detector reads.
+    img_dir = os.path.join(dest, "slide_imgs")
+    os.makedirs(img_dir, exist_ok=True)
+    n_imgs = 0
+    for sl_rec in slides:
+        src = os.path.join(results_dir, stages.BY_TOKEN["frames"].dirname,
+                           frames[W.keyframe_index(frames, sl_rec["end"])]["file"])
+        if os.path.isfile(src):
+            shutil.copyfile(src, os.path.join(img_dir, f"{sl_rec['name']}.jpg"))
+            n_imgs += 1
+
     v3 = collections.Counter(c.level3_verdict for c in cands if c.level3_verdict)
     payload = {
         "rec": rec,
         "n_slides": len(slides),
+        "n_slide_images": n_imgs,
         "n_frames": len(frames),
         "audio_duration_s": audio_duration_s,
         "config": {"hash_grid": sl["hash_grid"], "hash_threshold": sl["hash_threshold"],

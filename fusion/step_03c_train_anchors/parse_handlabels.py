@@ -12,8 +12,8 @@ the 10-window sample for specs/2026-09-18-llm-direct-placement/, could be read
 by the same checks rather than a near-copy of them. Defaults reproduce the
 original dev_rest invocation exactly.
 
-He labels by post-editing the fused document, writing his answers into a second
-column named "Nasim" beside the model's. One table per formula, field names down
+They label by post-editing the fused document, writing their answers into a second
+column named "Annotator" beside the model's. One table per formula, field names down
 the first column. This reads that column, validates it, and writes the JSON every
 metric consumes.
 
@@ -34,14 +34,14 @@ Validation, all fatal
 
 Normalisation, recorded in the output
 -------------------------------------
-  * match_type is LOWERCASED. He types Fully_spoken and Partially_spoken
+  * match_type is LOWERCASED. They type Fully_spoken and Partially_spoken
     interchangeably with the lowercase forms; nothing is lost (the author,
     2026-09-18).
   * a not-discussed row is written as match_type "none" with null anchors, which
-    is the shape the model's own rows already use. He leaves those cells blank,
+    is the shape the model's own rows already use. They leave those cells blank,
     and blank plus discussed=false means exactly this.
 
-Input : ./handcheck/<the .docx he sends>
+Input : ./handcheck/<the .docx they send>
         the window list naming the same windows, for transcript lengths
 Output: ./handcheck/handlabels_<run_tag>.json   (TRACKED)
 """
@@ -67,10 +67,10 @@ WINDOW_LIST = "fusion/step_03_llm_ground_truth_anchors/handcheck/sample_dev_rest
 RUN_TAG = "llama33_70b/dev_rest"
 OUT = HERE / "handcheck" / "handlabels_llama33_70b_dev_rest.json"
 
-# "12. MLS-BC0F9-1821450" or the same with a trailing marker he added by hand.
+# "12. MLS-BC0F9-1821450" or the same with a trailing marker added by hand.
 WIN_RE = re.compile(r"^\d+\.\s+(MLS-[0-9A-Fa-f]+-\d+)\*?\s*$")
 NUM_RE = re.compile(r"^-?\d+$")
-HIS_COLUMN = "Nasim"
+ANNOTATOR_COLUMN = "Annotator"
 
 
 def read_tables(path: Path) -> list[dict]:
@@ -93,8 +93,8 @@ def read_tables(path: Path) -> list[dict]:
             for row in Table(child, doc).rows:
                 cells = [c.text.strip() for c in row.cells]
                 if len(cells) >= 3 and cells[0]:
-                    fields[cells[0]] = cells[2]      # his column
-                elif len(cells) >= 3 and cells[2] == HIS_COLUMN:
+                    fields[cells[0]] = cells[2]      # the annotator's column
+                elif len(cells) >= 3 and cells[2] == ANNOTATOR_COLUMN:
                     fields["_header"] = cells[2]
             assert win, "a table appeared before any window heading"
             out.append({"window": win, "formula": idx, "f": fields})
@@ -157,7 +157,7 @@ def main() -> None:
         dis, mt = get("discussed"), get("match_type")
         a0, a1 = get("anchor_start"), get("anchor_end")
 
-        assert dis, f"{tag}: no verdict in the {HIS_COLUMN} column"
+        assert dis, f"{tag}: no verdict in the {ANNOTATOR_COLUMN} column"
         low = dis.lower()
         assert low in ("true", "false"), f"{tag}: discussed is {dis!r}, not true or false"
         discussed = low == "true"
@@ -169,7 +169,7 @@ def main() -> None:
         if discussed:
             n_disc += 1
             if args.allow_missing_anchors and not mt:
-                # A blank match_type in his column. 122 of the test worksheet's 177 discussed rows
+                # A blank match_type in their column. 122 of the test worksheet's 177 discussed rows
                 # are like this. It is recorded as None rather than guessed: the field feeds the
                 # per-category breakdown only, never a score, so an absent one costs a row's
                 # appearance in one table and nothing else.
@@ -183,7 +183,7 @@ def main() -> None:
                 assert mt != "none", f"{tag}: discussed but match_type is none"
             if args.allow_missing_anchors and not a0 and NUM_RE.match(a1):
                 # END ONLY, and the author confirmed on 2026-10-08 that this is NORMAL rather than
-                # unfinished: he marks where the mention ENDS and leaves the start blank. 119 of the
+                # unfinished: they mark where the mention ENDS and leave the start blank. 119 of the
                 # test worksheet's 177 discussed rows are in this state. The end alone is a complete
                 # target for placement, because the placer inserts after the mention, so the row is
                 # kept with a null start and scored in end-point mode.
@@ -210,7 +210,7 @@ def main() -> None:
                 s, e = int(a0), int(a1)
                 n = len(wins[t["window"]]["transcript"].split())
                 if args.allow_missing_anchors and e <= s:
-                    # The two endpoints he gave are equal, so the span is zero-width under this
+                    # The two endpoints they gave are equal, so the span is zero-width under this
                     # file's end-EXCLUSIVE convention. The end is the value the placement metric
                     # uses, so it is kept and the start, which cannot be reconciled with it, is
                     # dropped: the row becomes end-only, the same shape as the 119 others in this
@@ -222,7 +222,7 @@ def main() -> None:
                     assert 0 <= s, f"{tag}: anchor_start {s} is negative"
                 assert e <= n, f"{tag}: anchor_end {e} outside the {n}-word transcript"
         else:
-            # He leaves these blank; blank plus false is recorded as the model's
+            # They leave these blank; blank plus false is recorded as the model's
             # own shape, match_type none with null anchors.
             assert not a0 and not a1, f"{tag}: not discussed but carries an anchor"
             assert mt in ("", "none"), f"{tag}: not discussed but match_type is {mt!r}"
@@ -250,7 +250,7 @@ def main() -> None:
         "n_windows": len(labels),
         "n_formulas": len(tables),
         "n_discussed": n_disc,
-        # Recorded rather than silent: these are the only edits made to what he
+        # Recorded rather than silent: these are the only edits made to what they
         # typed, and both were agreed on 2026-09-18.
         "normalisations": {
             "match_type_lowercased": dict(lowered),

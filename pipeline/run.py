@@ -1,13 +1,23 @@
 #!/usr/bin/env python3
 """Video to accessible enriched transcript: the single CLI entry point.
 
-Phase 1 is wiring only. It validates the input, resolves the config, creates the staged output
-layout from `specs/dataset-schema.md`, and writes the provenance record. No stage is implemented
-yet, so every selected stage reports `not_implemented` and names the phase that will fill it in.
+One command runs the whole pipeline (Phase 22, 2026-10-11). Every stage is implemented; none
+reports `not_implemented` any more.
 
   python -m pipeline.run --video data/videos/MLS-A74A9.mp4 --id MLS-A74A9
   python -m pipeline.run --video lec.mp4 --stages ocr..slides
   python -m pipeline.run --video lec.mp4 --dry-run
+
+RESUMABLE, and that is not new: a stage whose outputs are complete is skipped, and a stage whose
+inputs were replaced is marked stale and refuses to be used until re-run. Interrupt it and run the
+same command again.
+
+THREE STAGES CANNOT SHARE THIS INTERPRETER, which is why one command used to be three. The layout
+detector needs paddle, with no GPU build here; the formula recognizer and the selector need torch
+and a GPU. Each such stage names an `env` in the stage table, the config maps that name to an
+interpreter under `envs:`, and the driver re-invokes itself there for that stage alone. The plan
+is printed before anything runs. A missing or unset interpreter is refused rather than defaulted,
+because falling back to this one would run a different engine than the run record claims.
 
 Imports nothing heavy on purpose: no torch, transformers, librosa, paddleocr, and not `src/qa.py`,
 whose `load_config` raises without an M3AV corpus. That is what lets this run on any lecture video.
@@ -17,6 +27,7 @@ import argparse
 import datetime
 import os
 import shlex
+import subprocess
 import sys
 
 if __package__ in (None, ""):
@@ -33,7 +44,8 @@ examples:
   python -m pipeline.run --video lec.mp4 --stages ocr..slides --fresh
   python -m pipeline.run --video lec.mp4 --dry-run
 
-Phase 1 implements no stage. Each selected stage is reported and skipped.
+Stages that need another interpreter are delegated to it automatically; see `envs:` in the
+config. Re-running the same command resumes: complete stages are skipped.
 The full recipe and the phase order live in specs/.
 """
 
@@ -98,6 +110,63 @@ def _fail(message):
     return 1
 
 
+def _interpreter_for(stage, cfg):
+    """The interpreter this stage needs, or None when the running one will do.
+
+    Returns None rather than the current path when they are the same file, so the common case
+    costs no subprocess and the child invocation cannot recurse into itself.
+    """
+    if not stage.env:
+        return None
+    configured = (cfg.envs or {}).get(stage.env)
+    if not configured:
+        raise stages.StageSelectionError(
+            f"{stage.token}: stage needs the `{stage.env}` interpreter but config `envs.{stage.env}` "
+            f"is empty. It is required rather than defaulted: falling back to this interpreter "
+            f"would run a different engine than the run record claims.")
+    if not (os.path.isfile(configured) and os.access(configured, os.X_OK)):
+        raise stages.StageSelectionError(
+            f"{stage.token}: config `envs.{stage.env}` is not an executable file: {configured}")
+    if os.path.realpath(configured) == os.path.realpath(sys.executable):
+        return None
+    return configured
+
+
+def _child_argv(argv, token):
+    """The same invocation, narrowed to one stage, with --fresh dropped.
+
+    --fresh is the parent's business: it has already cleared the stage, and passing it on would
+    have the child clear what it is about to write.
+    """
+    out, skip = [], False
+    for i, a in enumerate(argv):
+        if skip:
+            skip = False
+            continue
+        if a == "--stages":
+            skip = True
+            continue
+        if a.startswith("--stages="):
+            continue
+        if a == "--fresh":
+            # bare --fresh takes an optional value; drop a following non-flag token with it
+            if i + 1 < len(argv) and not argv[i + 1].startswith("-"):
+                skip = True
+            continue
+        if a.startswith("--fresh="):
+            continue
+        out.append(a)
+    return out + ["--stages", token]
+
+
+def _delegate(python, token, argv):
+    """Run one stage in another interpreter, streaming its output. Returns its exit code."""
+    cmd = [python, "-m", "pipeline.run"] + _child_argv(argv, token)
+    print(f"  -> {token} needs a different interpreter; delegating to {python}", flush=True)
+    print(f"     {shlex.join(cmd)}", flush=True)
+    return subprocess.call(cmd, cwd=os.getcwd())
+
+
 def _run(args, argv):
     selected = stages.parse_selection(args.stages)
     # --fresh with no value means "every selected stage"; with a value, only those stages.
@@ -141,6 +210,13 @@ def _run(args, argv):
     print(f"seed      {cfg.seed}")
     print(f"results   {results_dir}")
     print(f"stages    {', '.join(selected)}")
+
+    # Phase 22: say up front which stages this one command will hand to another interpreter, so
+    # the plan is visible before anything runs rather than discovered 40 minutes in.
+    delegated = [(t, _interpreter_for(stages.BY_TOKEN[t], cfg)) for t in selected]
+    delegated = [(t, p) for t, p in delegated if p]
+    if delegated:
+        print("delegated " + ", ".join(f"{t} -> {p}" for t, p in delegated))
 
     if args.dry_run:
         print("\n--dry-run: nothing was written. Resolved config follows.\n")
@@ -202,6 +278,20 @@ def _run(args, argv):
                       f"{token:<11} rebuilding: stale since {own_stale.get('since', '?')} "
                       f"({', '.join(own_stale.get('stale_because') or ['?'])} was replaced)")
         runctx.check_inputs_fresh(results_dir, token)   # refuses rather than using stale input
+
+        # Phase 22: three stages cannot share an interpreter with the rest, so rather than asking
+        # for three invocations the driver re-invokes itself for those stages. Resumability is
+        # unchanged: the child skips what is already complete, exactly as the parent does.
+        other = _interpreter_for(stage, cfg)
+        if other:
+            rc = _delegate(other, token, argv)
+            if rc != 0:
+                log.event(stamp, "stage.failed", f"{token:<11} delegated run exited {rc}")
+                return _fail(f"{token}: delegated run in {other} exited {rc}")
+            log.event(stamp, "stage.ok", f"{token:<11} {stage.dirname:<13} (delegated)")
+            n_ok += 1
+            continue
+
         result = stage.handler(run)
         if result.get("status") == "not_implemented":
             log.event(stamp, "stage.not_implemented",

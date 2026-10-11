@@ -25,7 +25,7 @@ Cap-first produces none, and it creates almost no fragments in exchange: only 8 
 one or two word sentence sitting immediately after a forced cut.
 
 An **abbreviation list** in the config suppresses rule 2 for words whose final period is not a
-sentence end (`et al.`, `etc.`, `i.e.`, `Fig.`, `Thm.` and so on). the author chose an explicit list on
+sentence end (`et al.`, `etc.`, `i.e.`, `Fig.`, `Thm.` and so on). The author chose an explicit list on
 2026-10-05; its known limit is that it is English while the model transcribes 25 languages. A single
 letter is deliberately NOT on it: see `_word_ends_sentence`.
 
@@ -35,7 +35,7 @@ framework has to run on any lecture video. Silence is consulted only as the tie-
 
 There is no minimum duration, so a short sentence becomes a short unit: 2.9% of units are a single
 word and 10.1% run under 2 s, things like "Right." or "Any questions?". M3AV's 8 s accumulate target
-would have merged them. the author chose no floor on 2026-10-05 against the measurement: a 2 s floor moves
+would have merged them. The author chose no floor on 2026-10-05 against the measurement: a 2 s floor moves
 units-under-2-s only from 10.1% to 7.3% while raising forced cuts from 39.0% to 40.9%, because merged
 short sentences then hit the cap. A third constant for almost no change.
 

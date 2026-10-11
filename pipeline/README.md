@@ -21,23 +21,33 @@ comma list, an inclusive `first..last` range, or `all`. Run `--help` for the ful
 
 ## Stages
 
-| Token | Directory | Stage | What it does | Arrives in |
+| Token | Directory | Stage | What it does | Interpreter |
 |---|---|---|---|---|
-| `audio` | `00_audio` | A | 16 kHz mono audio via ffmpeg | **done** (Phase 3) |
-| `frames` | `01_frames` | A | 1 fps frame sampling | **done** (Phase 4) |
-| `ocr` | `02_ocr` | A | PaddleOCR text pass | **done** (Phase 6) |
-| `slides` | `03_slides` | A | detect slide boundaries between adjacent frames and emit windows with time intervals | Phase 8 |
-| `asr` | `04_asr` | C | transcribe the audio to words with timestamps | **done** (Phase 14) |
-| `utterances` | `05_utterances` | C | cut the word stream into navigable utterances | **done** (Phase 15) |
-| `formulas` | `07_formulas` | D | extract LaTeX from slide OCR | Phase 20 |
-| `fusion` | `08_fusion` | D | select discussed formulas, splice them in | Phase 21 |
+| `audio` | `00_audio` | A | 16 kHz mono audio via ffmpeg | base |
+| `frames` | `01_frames` | A | 1 fps frame sampling | base |
+| `ocr` | `02_ocr` | A | PaddleOCR text pass over every frame | `ocr.worker_python` |
+| `slides` | `03_slides` | A | slide windows, by a three-level adjacent-frame cascade: hash, the OCR already on disk, then a VLM on the pairs neither settles | base, `envs.llm` for level 3 |
+| `asr` | `04_asr` | C | transcribe the audio to words with timestamps | base |
+| `utterances` | `05_utterances` | C | cut the word stream into navigable utterances | base |
+| `align` | `05b_window_speech` | C | route each word to the window holding its midpoint | base |
+| `formula_crops` | `06_crops` | D | detect formula regions on each window's keyframe, falling back to that frame's own OCR blocks when the detector declines | `envs.paddle` |
+| `formulas` | `07_formulas` | D | read every crop to LaTeX | `envs.pvl` |
+| `fusion` | `08_fusion` | D | a model picks the discussed formulas and quotes the words that discuss them; code resolves the quotation and splices | `envs.llm` |
+
+All ten stages are implemented, and one command runs them all: three cannot share an interpreter
+with the rest, so the driver re-invokes itself in the one each needs, named under `envs:` in
+`config.yaml`. An unset interpreter is refused rather than defaulted, because falling back would
+run a different engine than the run record claims. `--dry-run` prints which stages will be
+delegated before anything runs.
 
 The lettered Stage A-E names are prose only (see `specs/mission.md`). The CLI uses the tokens above,
 because one letter spans several directories and cannot express what is independently resumable.
 
-`audio`, `frames`, `ocr`, `asr` and `utterances` are implemented; the rest report
-`not_implemented` and name their phase. `05_bias` and `06_asr_biased` are absent because contextual ASR was parked on
-2026-10-01 (`specs/parked-components.md`), and `utterances` took the free `05_` slot on 2026-10-05.
+`05_bias` and `06_asr_biased` are absent because contextual ASR was parked on 2026-10-01
+(`specs/parked-components.md`), and `utterances` took the free `05_` slot on 2026-10-05. The
+deliverable is `08_fusion/enriched.jsonl`: one record per slide window with the speech verbatim and
+the discussed formulas spliced in as `$...$`, the placements, and the formulas whose quotation did
+not resolve.
 
 ## Redoing work, and staleness
 
@@ -59,8 +69,9 @@ ERROR: refusing to run 'fusion': its input(s) are stale.
 Re-run them first:  --stages asr,fusion
 ```
 
-`--fresh audio` therefore invalidates `asr, utterances, fusion` and leaves `frames`, `ocr`,
-`slides`, and `formulas` untouched: they come from the video's images and owe nothing to the audio.
+`--fresh audio` therefore invalidates `asr`, `utterances`, `align` and `fusion`, and leaves
+`frames`, `ocr`, `slides`, `formula_crops` and `formulas` untouched: they come from the video's
+images and owe nothing to the audio.
 
 To run a whole tier of the development sample rather than one video:
 
@@ -100,6 +111,11 @@ Re-running is idempotent: a stage whose directory already holds output is report
 | `handlers.py` | the per-stage work, and what "complete" means for each stage |
 | `run_sample.py` | run stages over a manifest tier, one `pipeline.run` invocation per lecture |
 | `config.yaml` | every hyperparameter; keys marked UNRESOLVED are open roadmap decisions |
+| `windows.py` | the slide-window cascade and the keyframe rule, one definition for framework and evaluation |
+| `window_speech.py` | the word-to-window assignment, which refuses to lose a word |
+| `formula_extract.py` | crops and LaTeX, the evaluation's recipe pointed at our own windows |
+| `fusion_stage.py` | the selector call, the quote resolution and the splice |
+| `release.py` | **not a stage**: Phases 25 to 27, the released dataset from the corpus formulas and the hand labels |
 
 `pconfig.load` is deliberately **not** `src/qa.py`'s `load_config`, which raises unless an M3AV
 corpus sits beside the config. The framework must run on any lecture video, so the entry point

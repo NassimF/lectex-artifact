@@ -1,0 +1,111 @@
+{
+ "generated_at": "2026-10-11T18:08:53",
+ "totals": {
+  "recordings": 10,
+  "windows": 113,
+  "windows_labelled": 93,
+  "formulas_labelled": 719,
+  "words": 40320,
+  "hours": 5.37,
+  "formulas": 726,
+  "discussed": 420,
+  "placed": 420
+ },
+ "by_split": {
+  "dev": {
+   "windows": 70,
+   "words": 18052,
+   "seconds": 9675.59,
+   "formulas": 403,
+   "placed": 243,
+   "windows_with_formulas": 62,
+   "windows_unlabelled": 9,
+   "windows_labelled": 61,
+   "formulas_labelled": 396,
+   "discussed": 243,
+   "recordings": 6,
+   "formulas_per_window": {
+    "mean": 5.76,
+    "median": 6,
+    "max": 15
+   },
+   "match_types": {
+    "fully_spoken": 106,
+    "fully_spoken_disjoint": 9,
+    "named_reference": 1,
+    "none": 153,
+    "partially_spoken": 126,
+    "partially_spoken_disjoint": 1,
+    "unlabelled": 7
+   }
+  },
+  "test": {
+   "windows": 43,
+   "words": 22268,
+   "seconds": 9642.09,
+   "formulas": 323,
+   "placed": 177,
+   "windows_with_formulas": 32,
+   "windows_unlabelled": 11,
+   "windows_labelled": 32,
+   "formulas_labelled": 323,
+   "discussed": 177,
+   "recordings": 4,
+   "formulas_per_window": {
+    "mean": 7.51,
+    "median": 7,
+    "max": 22
+   },
+   "match_types": {
+    "fully_spoken": 18,
+    "fully_spoken_disjoint": 1,
+    "named_reference": 1,
+    "none": 146,
+    "partially_spoken": 34,
+    "partially_spoken_disjoint": 1,
+    "unstated": 122
+   }
+  }
+ },
+ "mention_span_words": {
+  "n": 297,
+  "mean": 24.49,
+  "median": 10,
+  "min": 1,
+  "max": 397,
+  "tier": "dev+test, drafted under a 15-word quote cap; a hand-corrected span is not capped",
+  "note": "rows with both endpoints only; anchor_start is often null where anchor_end is not. The pooled mean is pulled by the 12 _disjoint rows, whose span brackets a mention split across the speech and so spans everything between the halves; the two contiguous types have a median of 9 to 10 words. Read the breakdown, not the pooled mean.",
+  "by_match_type": {
+   "fully_spoken": {
+    "n": 124,
+    "median": 9,
+    "mean": 13.69,
+    "max": 109
+   },
+   "fully_spoken_disjoint": {
+    "n": 10,
+    "median": 149,
+    "mean": 143.5,
+    "max": 397
+   },
+   "named_reference": {
+    "n": 2,
+    "median": 16,
+    "mean": 9.5,
+    "max": 16
+   },
+   "partially_spoken": {
+    "n": 159,
+    "median": 10,
+    "mean": 24.06,
+    "max": 174
+   },
+   "partially_spoken_disjoint": {
+    "n": 2,
+    "median": 255,
+    "mean": 149.0,
+    "max": 255
+   }
+  }
+ }
+}

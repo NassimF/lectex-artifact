@@ -19,8 +19,14 @@ else is affected" must use `dependents()`, never a slice of `TOKENS`.
 """
 import collections
 
+#: `env` names a key under `envs:` in the config whose value is the interpreter that stage needs.
+#: None means "whatever interpreter is running", which is true of every stage that is pure CPU
+#: python. It exists because three stages cannot share an interpreter with the rest: the layout
+#: detector needs paddle, which has no GPU build on this box, while the formula recognizer and the
+#: selector need torch. Phase 22 dispatches on this so one command still runs the whole pipeline.
 Stage = collections.namedtuple(
-    "Stage", "token dirname letter summary produces depends_on handler")
+    "Stage", "token dirname letter summary produces depends_on handler env",
+    defaults=(None,))
 
 
 def _not_implemented(phase):
@@ -67,12 +73,28 @@ STAGES = (
     # abandoned: specs/parked-components.md holds what they were, the measured evidence behind them,
     # and what reinstating them would require. `bias` wrote `05_bias`; that directory number was
     # taken by `utterances` above on 2026-10-05, so reinstating it needs a new number.
+    # Phase 16, 2026-10-11. Dir is 05b rather than 06 because 06_crops below was numbered
+    # first and renumbering it would move `08_fusion`, which EXTRA_DIRS names by string. The
+    # `b` suffix follows Phase 6b and the step_03b..e series.
+    Stage("align", "05b_window_speech", "C",
+          "route each word to the slide window holding its midpoint; no word is dropped",
+          ("window_speech.jsonl",), ("slides", "asr"), _handler("align")),
+    # Phases 20 and 11 at once, 2026-10-11. Two stages rather than one because the detector needs
+    # paddle (no GPU build on this box) and the recognizer needs torch, so they cannot share an
+    # interpreter; the crops on disk are the interface, exactly as in the evaluation. The recipe
+    # itself lives in `pipeline/formula_extract.py`, which imports it from the evaluation module
+    # rather than restating it, so the framework cannot drift from the measured numbers.
+    Stage("formula_crops", "06_crops", "D",
+          "crop formula regions from each window's keyframe, detector with an OCR-block fallback",
+          ("crops.json",), ("slides", "ocr"), _handler("formula_crops"), "paddle"),
     Stage("formulas", "07_formulas", "D",
-          "extract LaTeX formulas from each slide's OCR text",
-          ("formulas.jsonl",), ("slides",), _not_implemented("Phase 20")),
+          "read every crop to LaTeX with PaddleOCR-VL, one record per slide window",
+          ("formulas.jsonl",), ("formula_crops",), _handler("formulas"), "pvl"),
     Stage("fusion", "08_fusion", "D",
           "select the discussed formulas and splice them into the transcript",
-          ("enriched.jsonl",), ("formulas", "asr"), _not_implemented("Phase 21")),
+          # depends on `align`, not `asr`: fusion reads a window's speech, which is what the
+          # alignment stage produces. Reading `asr` directly would mean routing inside fusion.
+          ("enriched.jsonl",), ("formulas", "align"), _handler("fusion"), "llm"),
 )
 
 TOKENS = tuple(s.token for s in STAGES)

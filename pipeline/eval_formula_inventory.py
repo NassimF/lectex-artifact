@@ -127,24 +127,27 @@ def eval_windows():
     return windows
 
 
-def keyframe(rec, end_s):
-    """The last frame strictly inside the window. Returns (file, t, offset_from_window_end)."""
-    with open(f"pipeline/results/{rec}/01_frames/frames.index.json") as f:
+def keyframe(rec, end_s, root="pipeline/results", direct=False):
+    """The last frame strictly inside the window. Returns (file, t, offset_from_window_end).
+
+    `root` and `direct` exist so `pipeline.formula_extract` can reuse this rule on a framework
+    run's own results directory without copying it. Defaults reproduce the evaluation exactly:
+    `root/<rec>/01_frames`. With `direct=True` the frames live at `root/01_frames`, which is the
+    layout `pipeline.run` writes for a single video.
+    """
+    from pipeline import windows as W
+
+    base = root if direct else os.path.join(root, rec)
+    with open(os.path.join(base, "01_frames", "frames.index.json")) as f:
         idx = json.load(f)
-    best = None
-    for fr in idx["frames"]:
-        t = float(fr["t"])
-        if t < end_s and (best is None or t > best[1]):
-            best = (fr["file"], t)
-    if best is None:                      # a window ending before the first frame
-        fr = idx["frames"][0]
-        best = (fr["file"], float(fr["t"]))
-    return best[0], best[1], round(end_s - best[1], 3)
+    fr = idx["frames"][W.keyframe_index(idx["frames"], end_s)]
+    return fr["file"], float(fr["t"]), round(end_s - float(fr["t"]), 3)
 
 
-def frame_blocks(rec, file_name):
-    """That frame's OCR blocks, from the pass already run for all 51 lectures."""
-    with open(f"pipeline/results/{rec}/02_ocr/frames_ocr.jsonl") as f:
+def frame_blocks(rec, file_name, root="pipeline/results", direct=False):
+    """That frame's OCR blocks. `root`/`direct` as in `keyframe`; defaults are the evaluation's."""
+    base = root if direct else os.path.join(root, rec)
+    with open(os.path.join(base, "02_ocr", "frames_ocr.jsonl")) as f:
         for line in f:
             if line.strip():
                 row = json.loads(line)
@@ -248,13 +251,15 @@ def stage_recognize_pvl():
     """
     import torch
     from PIL import Image
-    from transformers import AutoModelForImageTextToText, AutoProcessor
+    from transformers import AutoModelForCausalLM, AutoProcessor
 
     with open(CROPLIST) as f:
         payload = json.load(f)
-    model = AutoModelForImageTextToText.from_pretrained(
-        PVL_MODEL, torch_dtype=torch.bfloat16).to("cuda").eval()
-    proc = AutoProcessor.from_pretrained(PVL_MODEL)
+    # trust_remote_code, added 2026-10-11: PaddleOCR-VL ships custom modelling code. Without it
+    # transformers blocks on an interactive y/N prompt. It changes no output, only who answers.
+    model = AutoModelForCausalLM.from_pretrained(
+        PVL_MODEL, torch_dtype=torch.bfloat16, trust_remote_code=True).to("cuda").eval()
+    proc = AutoProcessor.from_pretrained(PVL_MODEL, trust_remote_code=True)
     print(f"loaded {PVL_MODEL} on {torch.cuda.get_device_name(0)}")
 
     def read(path):

@@ -63,7 +63,7 @@ OUT_DIR = "results/eval/fusion_isolating"
 FINAL_MATCH = os.path.join(OUT_DIR, "formula_match.final.json")
 INVENTORY = os.path.join(OUT_DIR, "formula_inventory.json")
 ALIGNMENT = os.path.join(OUT_DIR, "alignment.json")
-#: THE GROUND TRUTH. the author's hand labels, parsed out of the worksheets he filled in. These are the
+#: THE GROUND TRUTH. The author's hand labels, parsed out of the worksheets they filled in. These are the
 #: key, and nothing else is. Together they cover the **complete dev set**: 10 windows and 64
 #: formulas from the first handcheck sample, 51 windows and 332 formulas from the rest, so 61
 #: windows and 396 formulas, of which 243 carry a span. Rows align 1:1 with each window's
@@ -137,7 +137,7 @@ CONFIGS = {
     "qwen32b_quote15ne": {"model": "Qwen/Qwen2.5-32B-Instruct", "protocol": "edit_script",
                           "prompt_file": "fusion/prompt_b_edit_script_q15_noecho.txt",
                           "max_new_tokens": 1024},
-    # THE QUOTE CAP AXIS, `specs/2026-10-10-quote-cap-sweep/`. the author, 2026-10-10. Each of these
+    # THE QUOTE CAP AXIS, `specs/2026-10-10-quote-cap-sweep/`. The author, 2026-10-10. Each of these
     # three differs from `qwen32b_quote15`'s prompt in ONE LINE, the sentence stating how long the
     # quotation may be, so the cap is the only variable: 25, 35 and 45 words beside the frozen 15
     # and `qwen32b_quote`'s 3 to 8. Derived from `_q15` and NOT from `_q15_noecho`, which would move
@@ -785,7 +785,7 @@ def _finish(match, out_rows, dropped, tolerance, config, meta, proxies,
         "anchor_mode": anchor_mode,
         "ground_truth": {"source": list(HAND_LABELS),
                          "note": "the author's hand labels only. No value from Llama's draft enters any "
-                                 "metric: a blank cell in his column is recorded as null and is "
+                                 "metric: a blank cell in their column is recorded as null and is "
                                  "never filled from the model's column."},
         "locate_min_similarity": LOCATE_MIN_SIMILARITY,
         "recognizer": match["recognizer"], "cdm_threshold": match["cdm_threshold"],
@@ -867,7 +867,7 @@ def circularity_band_keys(quote_rows):
 def _circularity_bands(out, rows):
     """Is the quote configuration's advantage real localization, or agreement with the key's drafter?
 
-    THE CONCERN. The key is the author's hand labels, but he produced them by **post-editing a
+    THE CONCERN. The key is the author's hand labels, but they produced them by **post-editing a
     Llama-3.3-70B draft that located each formula by quoting the transcript**. Post-editing replaces
     the drafting *verdict*, not the drafting *mechanism*: a formula whose draft anchor looked
     plausible attracts less scrutiny than one that looked wrong. So a configuration that also

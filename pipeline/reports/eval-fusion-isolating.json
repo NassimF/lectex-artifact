@@ -19,7 +19,7 @@
   ],
   "annotator": "the author",
   "protocol": "post_edited",
-  "note": "His hand labels only. A blank cell is recorded as null and is NEVER filled from the model's column, so no Llama value enters any metric."
+  "note": "The annotator's hand labels only. A blank cell is recorded as null and is NEVER filled from the model's column, so no Llama value enters any metric."
  },
  "mls_only": {
   "verified": true,

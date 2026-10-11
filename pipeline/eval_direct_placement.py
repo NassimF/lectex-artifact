@@ -23,7 +23,7 @@ rediscovered (`specs/2026-09-18-llm-direct-placement/`):
     Position comes from an exact `Levenshtein.opcodes` diff against the input transcript, which is
     already the coordinate frame the scorer works in.
 
-NOTHING FROM THIS PHASE GOES INTO THE PAPER (the author, 2026-10-10). The figures are reported to him.
+NOTHING FROM THIS PHASE GOES INTO THE PAPER (the author, 2026-10-10). The figures are reported to them.
 
 Usage:
     python -m pipeline.eval_direct_placement --stage prompt    # write the prompt and its diff

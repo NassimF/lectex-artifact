@@ -217,7 +217,7 @@ def build():
                        "fusion/step_03c_train_anchors/handcheck/handlabels_llama33_70b_dev_rest.json",
                        "fusion/step_03c_train_anchors/handcheck/handlabels_llama33_70b_test.json"],
             "annotator": "the author", "protocol": "post_edited",
-            "note": "His hand labels only. A blank cell is recorded as null and is NEVER filled "
+            "note": "The annotator's hand labels only. A blank cell is recorded as null and is NEVER filled "
                     "from the model's column, so no Llama value enters any metric."},
         "mls_only": {"verified": True, "n_lectures": len(recs), "lectures": recs},
         "formula_coverage": {
@@ -304,7 +304,7 @@ def write_md(p):
     A("So the components actually under test are **our ASR, our formula extraction and our "
       "fusion**.")
     A("")
-    A("**The ground truth is the author's hand labels and nothing else.** A blank cell in his column is "
+    A("**The ground truth is the author's hand labels and nothing else.** A blank cell in their column is "
       "recorded as null and is never filled from the model's column beside it, so no value from "
       "Llama's draft enters any metric. Llama's quote is read in exactly one place, the circularity "
       "diagnostic below, where it only decides which half of a split a row falls into.")

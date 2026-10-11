@@ -388,7 +388,7 @@ train_anchors:
   # or test draft may emit, and editing it would change what those runs validate
   # against. The two _disjoint values below are the author's, invented while
   # post-editing dev, for a mention the speaker delivers in two or more separated
-  # stretches with other speech in between. 6 of his 203 discussed dev rows, 3%.
+  # stretches with other speech in between. 6 of their 203 discussed dev rows, 3%.
   # The case that produced them, and the exemplar that carries one:
   # MLS-BC0F9-1821450 is a single \begin{array} block holding two worked examples,
   # and the speaker does the first, digresses, then does the second.
@@ -444,7 +444,7 @@ train_anchors:
   # Quote ceiling, in WORDS. Not a target: the prompt asks for the whole stretch,
   # first word of the mention to last, and this is only a rail that stops the
   # model quoting a whole transcript back. Raised 120 -> 200 on 2026-09-18 once
-  # the author's dev labels could be measured: his 203 discussed spans reach 174
+  # the author's dev labels could be measured: their 203 discussed spans reach 174
   # words, p95 is 103, p99 is 152, and 9 of them (4.4%) exceed 120, including the
   # exemplar MLS-BC0F9-1821450 at 149. max_new_tokens 4096 absorbs it.
   quote_max_words: 200
@@ -497,12 +497,12 @@ train_anchors:
   # in meta.json. A FORK of llm_anchors.prompt, which is frozen at sha
   # 4e74015394aa and must not be edited, with five deliberate changes:
   #   1. The 15-word cap becomes the whole stretch, first word of the mention to
-  #      last. the author's dev labels reach 174 words; the anchor span is derived
+  #      last. The author's dev labels reach 174 words; the anchor span is derived
   #      from the quote, so a cap made a worked-through formula unrepresentable.
   #   2. The ceiling is NOT stated as a number (the author, 2026-09-18). A number
-  #      pulls output toward it. Instead a soft hint carrying his own two
-  #      figures: most mentions well under 30 words (his median is 9), but a
-  #      worked-through formula can run past a hundred (his mean is 24, max 174).
+  #      pulls output toward it. Instead a soft hint carrying their own two
+  #      figures: most mentions well under 30 words (their median is 9), but a
+  #      worked-through formula can run past a hundred (their mean is 24, max 174).
   #      quote_max_words stays a rail the runner enforces after the fact; no
   #      decoding parameter can bound a single quote.
   #   3. The two _disjoint types are defined, with the ONE-QUOTE rule spelled
@@ -631,7 +631,7 @@ train_anchors:
   # The pilot the author reads before the full run is authorised.
   pilot_file: fusion/step_03c_train_anchors/handcheck/pilot_train.json
   pilot_windows: 10
-  # The subset of the full run he checks afterwards. 10 for now; validation.md
+  # The subset of the full run they check afterwards. 10 for now; validation.md
   # open question 4 recommends raising it to 25 stratified plus 25 random.
   verify_file: fusion/step_03c_train_anchors/handcheck/verify_train.json
   verify_windows: 10
@@ -649,7 +649,7 @@ train_anchors:
 #
 # Superseded 2026-09-20 (the author): an earlier version of this block asked the
 # model to REPORT start and end indices against an index-marked transcript.
-# He chose model-performed splicing instead and dropped the [k] markers with it,
+# They chose model-performed splicing instead and dropped the [k] markers with it,
 # since a model that copies and inserts never needs to state a position, and the
 # markers would be 353 extra tokens to reproduce or suppress. Placement is
 # recovered afterwards by aligning the output against ref_words, which is exact
@@ -668,7 +668,7 @@ direct_placement:
     formulas: 64
   # the author's labels for THESE 10 windows are not in the repo yet: the tracked
   # handlabels file covers the other 51 dev windows. Every ground-truth metric
-  # waits on this file; he asked to be reminded when the run is ready to read.
+  # waits on this file; they asked to be reminded when the run is ready to read.
   handlabels_file: fusion/step_03d_direct_placement/handcheck/handlabels_sample_handcheck.json
   # The same four exemplar windows as train_anchors, re-rendered as FUSED
   # transcripts so nothing teaches a field this output format does not have.

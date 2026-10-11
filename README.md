@@ -17,7 +17,8 @@ speech discusses and where, and deterministic code does the rest.
 | the prompts | `fusion/prompt_*.txt`, one per configuration in the paper |
 | the human labels | `fusion/step_03*/handcheck/handlabels_*.json`, the ground truth the paper is scored against |
 | the generated reports | `pipeline/reports/`, readable without running anything |
-| tests | `pipeline/tests/`, 80 of them, no GPU and no data required |
+| tests | `pipeline/tests/`, 106 of them, no GPU and no data required |
+| the dataset | `dataset/`, the hand-labelled enriched transcripts, with a datasheet and a schema |
 
 ## Requirements
 
@@ -48,7 +49,7 @@ No data, no GPU, about ten seconds:
 
 ```bash
 conda activate m3av-a11y
-python -m pytest pipeline/tests          # 80 tests
+python -m pytest pipeline/tests          # 106 tests
 ```
 
 ## Data
@@ -67,9 +68,32 @@ subset: 6 development and 4 test lectures.
 python -m pipeline.run --video data/videos/<ID>.mp4 --id <ID>
 ```
 
-Stages run in order and each writes into `results/<ID>/<nn>_<stage>/`: `audio`, `frames`, `ocr`,
-`slides`, `asr`, `utterances`. Re-running skips completed stages; `--fresh` forces a rerun. See the
-caveat above about the final two stages.
+All ten stages run from that one command and each writes into `results/<ID>/<nn>_<stage>/`:
+`audio`, `frames`, `ocr`, `slides`, `asr`, `utterances`, `align`, `formula_crops`, `formulas`,
+`fusion`. The deliverable is `08_fusion/enriched.jsonl`. Three stages cannot share an interpreter
+with the rest, so the driver re-invokes itself in the one each needs, named under `envs:` in
+`pipeline/config.yaml`; `--dry-run` prints that plan before anything runs. Re-running skips
+completed stages, `--fresh` forces a rerun, and a stage whose inputs were replaced refuses to be
+used until it is re-run.
+
+## The dataset
+
+`dataset/` is the hand-labelled release, and it is **not** the framework's output: the formulas are
+the corpus's human-checked slide annotations, the speech is the corpus's human-checked transcript,
+and the positions are hand labels, one per formula. It is therefore an answer key, and no figure
+compares the framework against a row the framework helped produce.
+
+**93 labelled slide windows across 10 recordings**, 719 formulas, 420 of them marked discussed and
+placed: development 61 windows and 396 formulas, test 32 and 323, which are the counts the paper's
+split table gives. A further 20 windows are emitted unlabelled so that each lecture's transcript is
+whole, which is why `stats.json` totals 113 windows and 726 formulas. One record per slide window in
+`dataset/data/<split>/`, the whole lecture as plain text in `dataset/transcripts/`, every field in
+`dataset/schema.md`, and the limitations and open risks in `dataset/DATASHEET.md`. The train split
+is absent: those labels are not finished.
+
+**The speech is verbatim.** Delete every `$...$` from a record and what remains is the spoken text
+word for word; the generator asserts it for all 113 records and refuses to write the dataset
+otherwise. Regenerate with `python -m pipeline.release`, which needs the corpus but no GPU.
 
 ## Reproduce the reported numbers
 
@@ -106,6 +130,7 @@ Decoding is greedy with fixed seeds throughout.
 pipeline/            the framework, and every script behind a reported number
 pipeline/reports/    generated reports, the source of the paper's figures
 pipeline/tests/      unit tests
+dataset/             the hand-labelled enriched-transcript release, with datasheet and schema
 fusion/              formula verbalization, window mapping, prompts, human labels, thresholds
 src/qa.py            shared library: config loading, data I/O, ASR backends, WER and CER
 configs/             the scoring configuration the recognition figures use

@@ -71,6 +71,22 @@ class Candidate:
                 "decided_by": self.decided_by}
 
 
+def keyframe_index(frames, end_s):
+    """Index of the LAST frame strictly inside a window ending at `end_s`, or 0 if none is.
+
+    One definition, used by the `slides` stage to save a window's image and by
+    `pipeline.eval_formula_inventory.keyframe` to pick the frame the formula detector reads. The
+    rule is M3AV's own: their deduplication keeps the last frame of each segment, which holds the
+    most complete state of a slide built up line by line.
+    """
+    best = None
+    for i, fr in enumerate(frames):
+        t = float(fr["t"])
+        if t < end_s and (best is None or t > float(frames[best]["t"])):
+            best = i
+    return 0 if best is None else best
+
+
 def window_name(rec, end_s):
     """M3AV's id scheme, verified against all 494 of their MLS windows with zero exceptions.
 
