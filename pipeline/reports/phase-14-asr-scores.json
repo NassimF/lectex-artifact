@@ -1,0 +1,1478 @@
+{
+ "generated": "2026-10-02T09:48:29",
+ "normalizer": "whisper EnglishTextNormalizer via src/qa.py:build_normalizer, applied symmetrically to reference and output",
+ "normalizer_residual": "inverse text normalization is NOT removed: 'twenty five' against '25' remains a real score difference driven by output convention",
+ "ground_truth": "M3AV data/kaldi/<split>/{text,segments}, utterances concatenated in time order. NOTE: M3AV built this reference from Microsoft STT and Whisper-large-v2 output corrected by annotators (paper 4.2.1, 4.2.4), so the whisper_large_v3 row is partly circular. The M3AV authors flag the same about their own Whisper row.",
+ "detector": {
+  "ngram": 5,
+  "repeats": 5,
+  "digit_run": 20,
+  "min_silence_s": 5.0,
+  "silence_floor_ratio": 0.02,
+  "fatal_rule": "repeated n-gram covers more than half the output"
+ },
+ "rows": [
+  {
+   "rec": "CHI-57172",
+   "tier": "smoke",
+   "split": "dev",
+   "config": "granite_speech_41_2b",
+   "wer": 0.0717,
+   "cer": 0.0384,
+   "wer_edits": 40,
+   "ref_words": 558,
+   "cer_edits": 137,
+   "ref_chars": 3567,
+   "n_hyp_words": 545,
+   "rep_fatal": 0,
+   "rep_partial": 0,
+   "worst_ngram": null,
+   "silence_words": 0,
+   "silence_s": 0,
+   "n_silent_runs": 0,
+   "silence_examples": [],
+   "unexplained_speech_s": 0,
+   "explained_frac_speech": 1.0,
+   "seam_gaps": [],
+   "n_chunks": 1,
+   "repair_passes": 0,
+   "wall_clock_s": 25.5,
+   "prompt": "<|audio|>can you transcribe the speech into a written format?"
+  },
+  {
+   "rec": "MLS-15DA1",
+   "tier": "mls-dev",
+   "split": "dev",
+   "config": "granite_speech_41_2b",
+   "wer": 0.0959,
+   "cer": 0.0508,
+   "wer_edits": 334,
+   "ref_words": 3481,
+   "cer_edits": 886,
+   "ref_chars": 17424,
+   "n_hyp_words": 3358,
+   "rep_fatal": 0,
+   "rep_partial": 5,
+   "worst_ngram": [
+    "minus 1 to the n",
+    6,
+    0.009
+   ],
+   "silence_words": 5,
+   "silence_s": 10.1,
+   "n_silent_runs": 1,
+   "silence_examples": [
+    {
+     "w": "you",
+     "t0": 2526.163,
+     "silence": [
+      2525.6,
+      2535.7
+     ]
+    },
+    {
+     "w": "enjoyed",
+     "t0": 2526.571,
+     "silence": [
+      2525.6,
+      2535.7
+     ]
+    },
+    {
+     "w": "the",
+     "t0": 2527.521,
+     "silence": [
+      2525.6,
+      2535.7
+     ]
+    },
+    {
+     "w": "lecture.",
+     "t0": 2527.928,
+     "silence": [
+      2525.6,
+      2535.7
+     ]
+    },
+    {
+     "w": "goodbye.",
+     "t0": 2529.014,
+     "silence": [
+      2525.6,
+      2535.7
+     ]
+    }
+   ],
+   "unexplained_speech_s": 0,
+   "explained_frac_speech": 1.0,
+   "seam_gaps": [
+    0.0
+   ],
+   "n_chunks": 2,
+   "repair_passes": 0,
+   "wall_clock_s": 138.8,
+   "prompt": "<|audio|>can you transcribe the speech into a written format?"
+  },
+  {
+   "rec": "MLS-2A8E1",
+   "tier": "mls-dev",
+   "split": "dev",
+   "config": "granite_speech_41_2b",
+   "wer": 0.08,
+   "cer": 0.0453,
+   "wer_edits": 176,
+   "ref_words": 2199,
+   "cer_edits": 510,
+   "ref_chars": 11266,
+   "n_hyp_words": 2132,
+   "rep_fatal": 0,
+   "rep_partial": 4,
+   "worst_ngram": [
+    "less than or equal to",
+    5,
+    0.012
+   ],
+   "silence_words": 9,
+   "silence_s": 10.3,
+   "n_silent_runs": 1,
+   "silence_examples": [
+    {
+     "w": "next",
+     "t0": 1025.339,
+     "silence": [
+      1025.0,
+      1035.3
+     ]
+    },
+    {
+     "w": "video",
+     "t0": 1026.194,
+     "silence": [
+      1025.0,
+      1035.3
+     ]
+    },
+    {
+     "w": "i'll",
+     "t0": 1027.262,
+     "silence": [
+      1025.0,
+      1035.3
+     ]
+    },
+    {
+     "w": "move",
+     "t0": 1028.116,
+     "silence": [
+      1025.0,
+      1035.3
+     ]
+    },
+    {
+     "w": "on",
+     "t0": 1028.97,
+     "silence": [
+      1025.0,
+      1035.3
+     ]
+    },
+    {
+     "w": "to",
+     "t0": 1029.398,
+     "silence": [
+      1025.0,
+      1035.3
+     ]
+    },
+    {
+     "w": "continuous",
+     "t0": 1029.825,
+     "silence": [
+      1025.0,
+      1035.3
+     ]
+    },
+    {
+     "w": "time",
+     "t0": 1031.96,
+     "silence": [
+      1025.0,
+      1035.3
+     ]
+    },
+    {
+     "w": "markov",
+     "t0": 1032.815,
+     "silence": [
+      1025.0,
+      1035.3
+     ]
+    }
+   ],
+   "unexplained_speech_s": 0,
+   "explained_frac_speech": 1.0,
+   "seam_gaps": [],
+   "n_chunks": 1,
+   "repair_passes": 0,
+   "wall_clock_s": 87.7,
+   "prompt": "<|audio|>can you transcribe the speech into a written format?"
+  },
+  {
+   "rec": "MLS-792FC",
+   "tier": "mls-dev",
+   "split": "dev",
+   "config": "granite_speech_41_2b",
+   "wer": 0.0695,
+   "cer": 0.0316,
+   "wer_edits": 212,
+   "ref_words": 3049,
+   "cer_edits": 499,
+   "ref_chars": 15772,
+   "n_hyp_words": 2944,
+   "rep_fatal": 0,
+   "rep_partial": 9,
+   "worst_ngram": [
+    "times the expected value of",
+    11,
+    0.019
+   ],
+   "silence_words": 6,
+   "silence_s": 9.9,
+   "n_silent_runs": 1,
+   "silence_examples": [
+    {
+     "w": "a1",
+     "t0": 1227.044,
+     "silence": [
+      1226.4,
+      1236.3
+     ]
+    },
+    {
+     "w": "and",
+     "t0": 1227.263,
+     "silence": [
+      1226.4,
+      1236.3
+     ]
+    },
+    {
+     "w": "a2",
+     "t0": 1227.591,
+     "silence": [
+      1226.4,
+      1236.3
+     ]
+    },
+    {
+     "w": "to",
+     "t0": 1227.81,
+     "silence": [
+      1226.4,
+      1236.3
+     ]
+    },
+    {
+     "w": "arbitrary",
+     "t0": 1228.029,
+     "silence": [
+      1226.4,
+      1236.3
+     ]
+    },
+    {
+     "w": "accuracy.",
+     "t0": 1229.015,
+     "silence": [
+      1226.4,
+      1236.3
+     ]
+    }
+   ],
+   "unexplained_speech_s": 0,
+   "explained_frac_speech": 1.0,
+   "seam_gaps": [],
+   "n_chunks": 1,
+   "repair_passes": 0,
+   "wall_clock_s": 118.9,
+   "prompt": "<|audio|>can you transcribe the speech into a written format?"
+  },
+  {
+   "rec": "MLS-BC0F9",
+   "tier": "mls-dev",
+   "split": "dev",
+   "config": "granite_speech_41_2b",
+   "wer": 0.1204,
+   "cer": 0.0909,
+   "wer_edits": 450,
+   "ref_words": 3737,
+   "cer_edits": 1556,
+   "ref_chars": 17127,
+   "n_hyp_words": 3565,
+   "rep_fatal": 0,
+   "rep_partial": 2,
+   "worst_ngram": [
+    "the highest common factor of",
+    10,
+    0.014
+   ],
+   "silence_words": 5,
+   "silence_s": 8.5,
+   "n_silent_runs": 1,
+   "silence_examples": [
+    {
+     "w": "i",
+     "t0": 2548.482,
+     "silence": [
+      2547.6,
+      2556.2
+     ]
+    },
+    {
+     "w": "wish",
+     "t0": 2548.91,
+     "silence": [
+      2547.6,
+      2556.2
+     ]
+    },
+    {
+     "w": "you",
+     "t0": 2550.624,
+     "silence": [
+      2547.6,
+      2556.2
+     ]
+    },
+    {
+     "w": "a",
+     "t0": 2551.909,
+     "silence": [
+      2547.6,
+      2556.2
+     ]
+    },
+    {
+     "w": "good",
+     "t0": 2552.337,
+     "silence": [
+      2547.6,
+      2556.2
+     ]
+    }
+   ],
+   "unexplained_speech_s": 0,
+   "explained_frac_speech": 1.0,
+   "seam_gaps": [
+    0.0
+   ],
+   "n_chunks": 2,
+   "repair_passes": 0,
+   "wall_clock_s": 154.3,
+   "prompt": "<|audio|>can you transcribe the speech into a written format?"
+  },
+  {
+   "rec": "MLS-C00E5",
+   "tier": "smoke",
+   "split": "dev",
+   "config": "granite_speech_41_2b",
+   "wer": 0.0832,
+   "cer": 0.0488,
+   "wer_edits": 201,
+   "ref_words": 2416,
+   "cer_edits": 585,
+   "ref_chars": 11984,
+   "n_hyp_words": 2343,
+   "rep_fatal": 0,
+   "rep_partial": 2,
+   "worst_ngram": [
+    "greater than or equal to",
+    8,
+    0.018
+   ],
+   "silence_words": 10,
+   "silence_s": 10.5,
+   "n_silent_runs": 1,
+   "silence_examples": [
+    {
+     "w": "that",
+     "t0": 939.685,
+     "silence": [
+      938.4,
+      948.9
+     ]
+    },
+    {
+     "w": "again",
+     "t0": 940.566,
+     "silence": [
+      938.4,
+      948.9
+     ]
+    },
+    {
+     "w": "and",
+     "t0": 941.666,
+     "silence": [
+      938.4,
+      948.9
+     ]
+    },
+    {
+     "w": "i'll",
+     "t0": 942.326,
+     "silence": [
+      938.4,
+      948.9
+     ]
+    },
+    {
+     "w": "leave",
+     "t0": 943.207,
+     "silence": [
+      938.4,
+      948.9
+     ]
+    },
+    {
+     "w": "you",
+     "t0": 944.307,
+     "silence": [
+      938.4,
+      948.9
+     ]
+    },
+    {
+     "w": "to",
+     "t0": 944.968,
+     "silence": [
+      938.4,
+      948.9
+     ]
+    },
+    {
+     "w": "fill",
+     "t0": 945.408,
+     "silence": [
+      938.4,
+      948.9
+     ]
+    },
+    {
+     "w": "in",
+     "t0": 946.288,
+     "silence": [
+      938.4,
+      948.9
+     ]
+    },
+    {
+     "w": "the",
+     "t0": 946.729,
+     "silence": [
+      938.4,
+      948.9
+     ]
+    }
+   ],
+   "unexplained_speech_s": 0,
+   "explained_frac_speech": 1.0,
+   "seam_gaps": [],
+   "n_chunks": 1,
+   "repair_passes": 0,
+   "wall_clock_s": 93.0,
+   "prompt": "<|audio|>can you transcribe the speech into a written format?"
+  },
+  {
+   "rec": "MLS-FB9EE",
+   "tier": "mls-dev",
+   "split": "dev",
+   "config": "granite_speech_41_2b",
+   "wer": 0.0446,
+   "cer": 0.0295,
+   "wer_edits": 160,
+   "ref_words": 3587,
+   "cer_edits": 576,
+   "ref_chars": 19545,
+   "n_hyp_words": 3527,
+   "rep_fatal": 0,
+   "rep_partial": 4,
+   "worst_ngram": [
+    "the absolute value squared of",
+    12,
+    0.018
+   ],
+   "silence_words": 15,
+   "silence_s": 10.7,
+   "n_silent_runs": 1,
+   "silence_examples": [
+    {
+     "w": "its",
+     "t0": 1450.02,
+     "silence": [
+      1449.0,
+      1459.7
+     ]
+    },
+    {
+     "w": "expectation",
+     "t0": 1450.497,
+     "silence": [
+      1449.0,
+      1459.7
+     ]
+    },
+    {
+     "w": "value",
+     "t0": 1452.247,
+     "silence": [
+      1449.0,
+      1459.7
+     ]
+    },
+    {
+     "w": "of",
+     "t0": 1453.042,
+     "silence": [
+      1449.0,
+      1459.7
+     ]
+    },
+    {
+     "w": "its",
+     "t0": 1453.36,
+     "silence": [
+      1449.0,
+      1459.7
+     ]
+    },
+    {
+     "w": "position",
+     "t0": 1453.838,
+     "silence": [
+      1449.0,
+      1459.7
+     ]
+    },
+    {
+     "w": "is",
+     "t0": 1455.11,
+     "silence": [
+      1449.0,
+      1459.7
+     ]
+    },
+    {
+     "w": "then",
+     "t0": 1455.428,
+     "silence": [
+      1449.0,
+      1459.7
+     ]
+    },
+    {
+     "w": "the",
+     "t0": 1456.064,
+     "silence": [
+      1449.0,
+      1459.7
+     ]
+    },
+    {
+     "w": "center",
+     "t0": 1456.541,
+     "silence": [
+      1449.0,
+      1459.7
+     ]
+    }
+   ],
+   "unexplained_speech_s": 0,
+   "explained_frac_speech": 1.0,
+   "seam_gaps": [],
+   "n_chunks": 1,
+   "repair_passes": 0,
+   "wall_clock_s": 142.8,
+   "prompt": "<|audio|>can you transcribe the speech into a written format?"
+  },
+  {
+   "rec": "CHI-57172",
+   "tier": "smoke",
+   "split": "dev",
+   "config": "parakeet_tdt_v3",
+   "wer": 0.0573,
+   "cer": 0.0219,
+   "wer_edits": 32,
+   "ref_words": 558,
+   "cer_edits": 78,
+   "ref_chars": 3567,
+   "n_hyp_words": 549,
+   "rep_fatal": 0,
+   "rep_partial": 0,
+   "worst_ngram": null,
+   "silence_words": 0,
+   "silence_s": 0,
+   "n_silent_runs": 0,
+   "silence_examples": [],
+   "unexplained_speech_s": 0,
+   "explained_frac_speech": 1.0,
+   "seam_gaps": [],
+   "n_chunks": 1,
+   "repair_passes": 1,
+   "wall_clock_s": 10.4,
+   "prompt": null
+  },
+  {
+   "rec": "MLS-15DA1",
+   "tier": "mls-dev",
+   "split": "dev",
+   "config": "parakeet_tdt_v3",
+   "wer": 0.0661,
+   "cer": 0.0341,
+   "wer_edits": 230,
+   "ref_words": 3481,
+   "cer_edits": 595,
+   "ref_chars": 17424,
+   "n_hyp_words": 3391,
+   "rep_fatal": 0,
+   "rep_partial": 5,
+   "worst_ngram": [
+    "lambda is an eigenvalue of",
+    5,
+    0.007
+   ],
+   "silence_words": 0,
+   "silence_s": 10.1,
+   "n_silent_runs": 1,
+   "silence_examples": [],
+   "unexplained_speech_s": 102.2,
+   "explained_frac_speech": 0.9595,
+   "seam_gaps": [
+    1.86
+   ],
+   "n_chunks": 2,
+   "repair_passes": 2,
+   "wall_clock_s": 58.2,
+   "prompt": null
+  },
+  {
+   "rec": "MLS-2A8E1",
+   "tier": "mls-dev",
+   "split": "dev",
+   "config": "parakeet_tdt_v3",
+   "wer": 0.0618,
+   "cer": 0.0291,
+   "wer_edits": 136,
+   "ref_words": 2199,
+   "cer_edits": 328,
+   "ref_chars": 11266,
+   "n_hyp_words": 2152,
+   "rep_fatal": 0,
+   "rep_partial": 6,
+   "worst_ngram": [
+    "e to the minus t",
+    7,
+    0.017
+   ],
+   "silence_words": 0,
+   "silence_s": 10.3,
+   "n_silent_runs": 1,
+   "silence_examples": [],
+   "unexplained_speech_s": 28.7,
+   "explained_frac_speech": 0.9719,
+   "seam_gaps": [],
+   "n_chunks": 1,
+   "repair_passes": 2,
+   "wall_clock_s": 34.8,
+   "prompt": null
+  },
+  {
+   "rec": "MLS-792FC",
+   "tier": "mls-dev",
+   "split": "dev",
+   "config": "parakeet_tdt_v3",
+   "wer": 0.0482,
+   "cer": 0.019,
+   "wer_edits": 147,
+   "ref_words": 3049,
+   "cer_edits": 299,
+   "ref_chars": 15772,
+   "n_hyp_words": 2990,
+   "rep_fatal": 0,
+   "rep_partial": 10,
+   "worst_ngram": [
+    "times the expected value of",
+    11,
+    0.019
+   ],
+   "silence_words": 0,
+   "silence_s": 9.9,
+   "n_silent_runs": 1,
+   "silence_examples": [],
+   "unexplained_speech_s": 11.8,
+   "explained_frac_speech": 0.9876,
+   "seam_gaps": [],
+   "n_chunks": 1,
+   "repair_passes": 1,
+   "wall_clock_s": 42.5,
+   "prompt": null
+  },
+  {
+   "rec": "MLS-A74A9",
+   "tier": "mls-test",
+   "split": "test",
+   "config": "parakeet_tdt_v3",
+   "wer": 0.0492,
+   "cer": 0.024,
+   "wer_edits": 154,
+   "ref_words": 3132,
+   "cer_edits": 430,
+   "ref_chars": 17933,
+   "n_hyp_words": 3090,
+   "rep_fatal": 0,
+   "rep_partial": 3,
+   "worst_ngram": [
+    "for the approximate solution of",
+    7,
+    0.011
+   ],
+   "silence_words": 1,
+   "silence_s": 8.9,
+   "n_silent_runs": 1,
+   "silence_examples": [
+    {
+     "w": "now.",
+     "t0": 1290.08,
+     "silence": [
+      1290.1,
+      1299.0
+     ]
+    }
+   ],
+   "unexplained_speech_s": 12.2,
+   "explained_frac_speech": 0.9904,
+   "seam_gaps": [],
+   "n_chunks": 1,
+   "repair_passes": 2,
+   "wall_clock_s": 54.6,
+   "prompt": null
+  },
+  {
+   "rec": "MLS-BC0F9",
+   "tier": "mls-dev",
+   "split": "dev",
+   "config": "parakeet_tdt_v3",
+   "wer": 0.0717,
+   "cer": 0.0499,
+   "wer_edits": 268,
+   "ref_words": 3737,
+   "cer_edits": 854,
+   "ref_chars": 17127,
+   "n_hyp_words": 3605,
+   "rep_fatal": 0,
+   "rep_partial": 2,
+   "worst_ngram": [
+    "the highest common factor of",
+    10,
+    0.014
+   ],
+   "silence_words": 0,
+   "silence_s": 8.5,
+   "n_silent_runs": 1,
+   "silence_examples": [],
+   "unexplained_speech_s": 116.5,
+   "explained_frac_speech": 0.9543,
+   "seam_gaps": [
+    5.12
+   ],
+   "n_chunks": 2,
+   "repair_passes": 2,
+   "wall_clock_s": 54.3,
+   "prompt": null
+  },
+  {
+   "rec": "MLS-C00E5",
+   "tier": "smoke",
+   "split": "dev",
+   "config": "parakeet_tdt_v3",
+   "wer": 0.0642,
+   "cer": 0.0327,
+   "wer_edits": 155,
+   "ref_words": 2416,
+   "cer_edits": 392,
+   "ref_chars": 11984,
+   "n_hyp_words": 2354,
+   "rep_fatal": 0,
+   "rep_partial": 1,
+   "worst_ngram": [
+    "greater than or equal to",
+    7,
+    0.015
+   ],
+   "silence_words": 0,
+   "silence_s": 10.5,
+   "n_silent_runs": 1,
+   "silence_examples": [],
+   "unexplained_speech_s": 19.3,
+   "explained_frac_speech": 0.9782,
+   "seam_gaps": [],
+   "n_chunks": 1,
+   "repair_passes": 1,
+   "wall_clock_s": 33.4,
+   "prompt": null
+  },
+  {
+   "rec": "MLS-E7B23",
+   "tier": "mls-test",
+   "split": "test",
+   "config": "parakeet_tdt_v3",
+   "wer": 0.0667,
+   "cer": 0.039,
+   "wer_edits": 477,
+   "ref_words": 7148,
+   "cer_edits": 1331,
+   "ref_chars": 34121,
+   "n_hyp_words": 7122,
+   "rep_fatal": 0,
+   "rep_partial": 10,
+   "worst_ngram": [
+    "with respect to initial basis",
+    11,
+    0.008
+   ],
+   "silence_words": 0,
+   "silence_s": 7.7,
+   "n_silent_runs": 1,
+   "silence_examples": [],
+   "unexplained_speech_s": 40.8,
+   "explained_frac_speech": 0.9836,
+   "seam_gaps": [
+    4.14
+   ],
+   "n_chunks": 2,
+   "repair_passes": 2,
+   "wall_clock_s": 112.6,
+   "prompt": null
+  },
+  {
+   "rec": "MLS-E9A6D",
+   "tier": "mls-test",
+   "split": "test",
+   "config": "parakeet_tdt_v3",
+   "wer": 0.0602,
+   "cer": 0.0287,
+   "wer_edits": 378,
+   "ref_words": 6280,
+   "cer_edits": 932,
+   "ref_chars": 32442,
+   "n_hyp_words": 6146,
+   "rep_fatal": 0,
+   "rep_partial": 4,
+   "worst_ngram": [
+    "greater than or equal to",
+    8,
+    0.006
+   ],
+   "silence_words": 0,
+   "silence_s": 71.0,
+   "n_silent_runs": 11,
+   "silence_examples": [],
+   "unexplained_speech_s": 11.4,
+   "explained_frac_speech": 0.9953,
+   "seam_gaps": [
+    6.18,
+    4.52
+   ],
+   "n_chunks": 3,
+   "repair_passes": 1,
+   "wall_clock_s": 103.7,
+   "prompt": null
+  },
+  {
+   "rec": "MLS-ED58D",
+   "tier": "mls-test",
+   "split": "test",
+   "config": "parakeet_tdt_v3",
+   "wer": 0.0359,
+   "cer": 0.0142,
+   "wer_edits": 224,
+   "ref_words": 6231,
+   "cer_edits": 447,
+   "ref_chars": 31472,
+   "n_hyp_words": 6161,
+   "rep_fatal": 0,
+   "rep_partial": 5,
+   "worst_ngram": [
+    "less than or equal to",
+    12,
+    0.01
+   ],
+   "silence_words": 0,
+   "silence_s": 8.4,
+   "n_silent_runs": 1,
+   "silence_examples": [],
+   "unexplained_speech_s": 10.8,
+   "explained_frac_speech": 0.9953,
+   "seam_gaps": [],
+   "n_chunks": 1,
+   "repair_passes": 1,
+   "wall_clock_s": 89.1,
+   "prompt": null
+  },
+  {
+   "rec": "MLS-FB9EE",
+   "tier": "mls-dev",
+   "split": "dev",
+   "config": "parakeet_tdt_v3",
+   "wer": 0.0432,
+   "cer": 0.0228,
+   "wer_edits": 155,
+   "ref_words": 3587,
+   "cer_edits": 446,
+   "ref_chars": 19545,
+   "n_hyp_words": 3510,
+   "rep_fatal": 0,
+   "rep_partial": 4,
+   "worst_ngram": [
+    "the absolute value squared of",
+    12,
+    0.018
+   ],
+   "silence_words": 0,
+   "silence_s": 10.7,
+   "n_silent_runs": 1,
+   "silence_examples": [],
+   "unexplained_speech_s": 11.8,
+   "explained_frac_speech": 0.9899,
+   "seam_gaps": [],
+   "n_chunks": 1,
+   "repair_passes": 2,
+   "wall_clock_s": 50.4,
+   "prompt": null
+  },
+  {
+   "rec": "CHI-57172",
+   "tier": "smoke",
+   "split": "dev",
+   "config": "whisper_large_v3",
+   "wer": 0.0538,
+   "cer": 0.0219,
+   "wer_edits": 30,
+   "ref_words": 558,
+   "cer_edits": 78,
+   "ref_chars": 3567,
+   "n_hyp_words": 552,
+   "rep_fatal": 0,
+   "rep_partial": 0,
+   "worst_ngram": null,
+   "silence_words": 0,
+   "silence_s": 0,
+   "n_silent_runs": 0,
+   "silence_examples": [],
+   "unexplained_speech_s": 0,
+   "explained_frac_speech": 1.0,
+   "seam_gaps": [],
+   "n_chunks": 1,
+   "repair_passes": 0,
+   "wall_clock_s": 26.0,
+   "prompt": null
+  },
+  {
+   "rec": "MLS-15DA1",
+   "tier": "mls-dev",
+   "split": "dev",
+   "config": "whisper_large_v3",
+   "wer": 0.0827,
+   "cer": 0.0417,
+   "wer_edits": 288,
+   "ref_words": 3481,
+   "cer_edits": 727,
+   "ref_chars": 17424,
+   "n_hyp_words": 3376,
+   "rep_fatal": 0,
+   "rep_partial": 3,
+   "worst_ngram": [
+    "lambda is an eigenvalue of",
+    5,
+    0.008
+   ],
+   "silence_words": 0,
+   "silence_s": 10.1,
+   "n_silent_runs": 1,
+   "silence_examples": [],
+   "unexplained_speech_s": 0,
+   "explained_frac_speech": 1.0,
+   "seam_gaps": [
+    0.94
+   ],
+   "n_chunks": 2,
+   "repair_passes": 1,
+   "wall_clock_s": 132.3,
+   "prompt": null
+  },
+  {
+   "rec": "MLS-2A8E1",
+   "tier": "mls-dev",
+   "split": "dev",
+   "config": "whisper_large_v3",
+   "wer": 0.0541,
+   "cer": 0.0309,
+   "wer_edits": 119,
+   "ref_words": 2199,
+   "cer_edits": 348,
+   "ref_chars": 11266,
+   "n_hyp_words": 2166,
+   "rep_fatal": 0,
+   "rep_partial": 7,
+   "worst_ngram": [
+    "greater than or equal to",
+    7,
+    0.017
+   ],
+   "silence_words": 0,
+   "silence_s": 10.3,
+   "n_silent_runs": 1,
+   "silence_examples": [],
+   "unexplained_speech_s": 0,
+   "explained_frac_speech": 1.0,
+   "seam_gaps": [],
+   "n_chunks": 1,
+   "repair_passes": 1,
+   "wall_clock_s": 82.4,
+   "prompt": null
+  },
+  {
+   "rec": "MLS-792FC",
+   "tier": "mls-dev",
+   "split": "dev",
+   "config": "whisper_large_v3",
+   "wer": 0.043,
+   "cer": 0.0219,
+   "wer_edits": 131,
+   "ref_words": 3049,
+   "cer_edits": 345,
+   "ref_chars": 15772,
+   "n_hyp_words": 3009,
+   "rep_fatal": 0,
+   "rep_partial": 10,
+   "worst_ngram": [
+    "times the expected value of",
+    11,
+    0.019
+   ],
+   "silence_words": 0,
+   "silence_s": 9.9,
+   "n_silent_runs": 1,
+   "silence_examples": [],
+   "unexplained_speech_s": 0,
+   "explained_frac_speech": 1.0,
+   "seam_gaps": [],
+   "n_chunks": 1,
+   "repair_passes": 0,
+   "wall_clock_s": 109.0,
+   "prompt": null
+  },
+  {
+   "rec": "MLS-BC0F9",
+   "tier": "mls-dev",
+   "split": "dev",
+   "config": "whisper_large_v3",
+   "wer": 0.103,
+   "cer": 0.0774,
+   "wer_edits": 385,
+   "ref_words": 3737,
+   "cer_edits": 1326,
+   "ref_chars": 17127,
+   "n_hyp_words": 3601,
+   "rep_fatal": 0,
+   "rep_partial": 2,
+   "worst_ngram": [
+    "the highest common factor of",
+    10,
+    0.014
+   ],
+   "silence_words": 0,
+   "silence_s": 8.5,
+   "n_silent_runs": 1,
+   "silence_examples": [],
+   "unexplained_speech_s": 0,
+   "explained_frac_speech": 1.0,
+   "seam_gaps": [
+    5.0
+   ],
+   "n_chunks": 2,
+   "repair_passes": 1,
+   "wall_clock_s": 136.6,
+   "prompt": null
+  },
+  {
+   "rec": "MLS-C00E5",
+   "tier": "smoke",
+   "split": "dev",
+   "config": "whisper_large_v3",
+   "wer": 0.0608,
+   "cer": 0.0334,
+   "wer_edits": 147,
+   "ref_words": 2416,
+   "cer_edits": 400,
+   "ref_chars": 11984,
+   "n_hyp_words": 2393,
+   "rep_fatal": 0,
+   "rep_partial": 1,
+   "worst_ngram": [
+    "greater than or equal to",
+    6,
+    0.013
+   ],
+   "silence_words": 0,
+   "silence_s": 10.5,
+   "n_silent_runs": 1,
+   "silence_examples": [],
+   "unexplained_speech_s": 0,
+   "explained_frac_speech": 1.0,
+   "seam_gaps": [],
+   "n_chunks": 1,
+   "repair_passes": 0,
+   "wall_clock_s": 88.7,
+   "prompt": null
+  },
+  {
+   "rec": "MLS-FB9EE",
+   "tier": "mls-dev",
+   "split": "dev",
+   "config": "whisper_large_v3",
+   "wer": 0.0315,
+   "cer": 0.0175,
+   "wer_edits": 113,
+   "ref_words": 3587,
+   "cer_edits": 342,
+   "ref_chars": 19545,
+   "n_hyp_words": 3557,
+   "rep_fatal": 0,
+   "rep_partial": 3,
+   "worst_ngram": [
+    "the absolute value squared of",
+    12,
+    0.017
+   ],
+   "silence_words": 0,
+   "silence_s": 10.7,
+   "n_silent_runs": 1,
+   "silence_examples": [],
+   "unexplained_speech_s": 0,
+   "explained_frac_speech": 1.0,
+   "seam_gaps": [],
+   "n_chunks": 1,
+   "repair_passes": 0,
+   "wall_clock_s": 123.5,
+   "prompt": null
+  }
+ ],
+ "aggregates": [
+  {
+   "rec": null,
+   "tier": "smoke",
+   "config": "granite_speech_41_2b",
+   "n_lectures": 2,
+   "wer": 0.081,
+   "cer": 0.0464,
+   "ref_words": 2974,
+   "n_hyp_words": 2888,
+   "rep_fatal": 0,
+   "rep_partial": 2,
+   "silence_words": 10,
+   "silence_s": 10.5,
+   "unexplained_speech_s": 0,
+   "wall_clock_s": 118.5
+  },
+  {
+   "rec": null,
+   "tier": "smoke",
+   "config": "parakeet_tdt_v3",
+   "n_lectures": 2,
+   "wer": 0.0629,
+   "cer": 0.0302,
+   "ref_words": 2974,
+   "n_hyp_words": 2903,
+   "rep_fatal": 0,
+   "rep_partial": 1,
+   "silence_words": 0,
+   "silence_s": 10.5,
+   "unexplained_speech_s": 19.3,
+   "wall_clock_s": 43.8
+  },
+  {
+   "rec": null,
+   "tier": "smoke",
+   "config": "whisper_large_v3",
+   "n_lectures": 2,
+   "wer": 0.0595,
+   "cer": 0.0307,
+   "ref_words": 2974,
+   "n_hyp_words": 2945,
+   "rep_fatal": 0,
+   "rep_partial": 1,
+   "silence_words": 0,
+   "silence_s": 10.5,
+   "unexplained_speech_s": 0,
+   "wall_clock_s": 114.7
+  },
+  {
+   "rec": null,
+   "tier": "mls-dev",
+   "config": "granite_speech_41_2b",
+   "n_lectures": 5,
+   "wer": 0.083,
+   "cer": 0.0496,
+   "ref_words": 16053,
+   "n_hyp_words": 15526,
+   "rep_fatal": 0,
+   "rep_partial": 24,
+   "silence_words": 40,
+   "silence_s": 49.5,
+   "unexplained_speech_s": 0,
+   "wall_clock_s": 642.5
+  },
+  {
+   "rec": null,
+   "tier": "mls-dev",
+   "config": "parakeet_tdt_v3",
+   "n_lectures": 5,
+   "wer": 0.0583,
+   "cer": 0.0311,
+   "ref_words": 16053,
+   "n_hyp_words": 15648,
+   "rep_fatal": 0,
+   "rep_partial": 27,
+   "silence_words": 0,
+   "silence_s": 49.5,
+   "unexplained_speech_s": 271.0,
+   "wall_clock_s": 240.2
+  },
+  {
+   "rec": null,
+   "tier": "mls-dev",
+   "config": "whisper_large_v3",
+   "n_lectures": 5,
+   "wer": 0.0645,
+   "cer": 0.0381,
+   "ref_words": 16053,
+   "n_hyp_words": 15709,
+   "rep_fatal": 0,
+   "rep_partial": 25,
+   "silence_words": 0,
+   "silence_s": 49.5,
+   "unexplained_speech_s": 0,
+   "wall_clock_s": 583.8
+  },
+  {
+   "rec": null,
+   "tier": "comparison",
+   "config": "granite_speech_41_2b",
+   "n_lectures": 7,
+   "wer": 0.0827,
+   "cer": 0.0491,
+   "ref_words": 19027,
+   "n_hyp_words": 18414,
+   "rep_fatal": 0,
+   "rep_partial": 26,
+   "silence_words": 50,
+   "silence_s": 60.0,
+   "unexplained_speech_s": 0,
+   "wall_clock_s": 761.0
+  },
+  {
+   "rec": null,
+   "tier": "comparison",
+   "config": "parakeet_tdt_v3",
+   "n_lectures": 7,
+   "wer": 0.059,
+   "cer": 0.0309,
+   "ref_words": 19027,
+   "n_hyp_words": 18551,
+   "rep_fatal": 0,
+   "rep_partial": 28,
+   "silence_words": 0,
+   "silence_s": 60.0,
+   "unexplained_speech_s": 290.3,
+   "wall_clock_s": 284.0
+  },
+  {
+   "rec": null,
+   "tier": "comparison",
+   "config": "whisper_large_v3",
+   "n_lectures": 7,
+   "wer": 0.0638,
+   "cer": 0.0369,
+   "ref_words": 19027,
+   "n_hyp_words": 18654,
+   "rep_fatal": 0,
+   "rep_partial": 26,
+   "silence_words": 0,
+   "silence_s": 60.0,
+   "unexplained_speech_s": 0,
+   "wall_clock_s": 698.5
+  },
+  {
+   "rec": null,
+   "tier": "all",
+   "config": "granite_speech_41_2b",
+   "n_lectures": 7,
+   "wer": 0.0827,
+   "cer": 0.0491,
+   "ref_words": 19027,
+   "n_hyp_words": 18414,
+   "rep_fatal": 0,
+   "rep_partial": 26,
+   "silence_words": 50,
+   "silence_s": 60.0,
+   "unexplained_speech_s": 0,
+   "wall_clock_s": 761.0
+  },
+  {
+   "rec": null,
+   "tier": "all",
+   "config": "parakeet_tdt_v3",
+   "n_lectures": 11,
+   "wer": 0.0563,
+   "cer": 0.0288,
+   "ref_words": 41818,
+   "n_hyp_words": 41070,
+   "rep_fatal": 0,
+   "rep_partial": 50,
+   "silence_words": 1,
+   "silence_s": 156.0,
+   "unexplained_speech_s": 365.5,
+   "wall_clock_s": 644.0
+  },
+  {
+   "rec": null,
+   "tier": "all",
+   "config": "whisper_large_v3",
+   "n_lectures": 7,
+   "wer": 0.0638,
+   "cer": 0.0369,
+   "ref_words": 19027,
+   "n_hyp_words": 18654,
+   "rep_fatal": 0,
+   "rep_partial": 26,
+   "silence_words": 0,
+   "silence_s": 60.0,
+   "unexplained_speech_s": 0,
+   "wall_clock_s": 698.5
+  },
+  {
+   "rec": null,
+   "tier": "mls-dev-all",
+   "config": "granite_speech_41_2b",
+   "n_lectures": 6,
+   "wer": 0.083,
+   "cer": 0.0495,
+   "ref_words": 18469,
+   "n_hyp_words": 17869,
+   "rep_fatal": 0,
+   "rep_partial": 26,
+   "silence_words": 50,
+   "silence_s": 60.0,
+   "unexplained_speech_s": 0,
+   "wall_clock_s": 735.5
+  },
+  {
+   "rec": null,
+   "tier": "mls-all",
+   "config": "granite_speech_41_2b",
+   "n_lectures": 6,
+   "wer": 0.083,
+   "cer": 0.0495,
+   "ref_words": 18469,
+   "n_hyp_words": 17869,
+   "rep_fatal": 0,
+   "rep_partial": 26,
+   "silence_words": 50,
+   "silence_s": 60.0,
+   "unexplained_speech_s": 0,
+   "wall_clock_s": 735.5
+  },
+  {
+   "rec": null,
+   "tier": "mls-dev-all",
+   "config": "parakeet_tdt_v3",
+   "n_lectures": 6,
+   "wer": 0.0591,
+   "cer": 0.0313,
+   "ref_words": 18469,
+   "n_hyp_words": 18002,
+   "rep_fatal": 0,
+   "rep_partial": 28,
+   "silence_words": 0,
+   "silence_s": 60.0,
+   "unexplained_speech_s": 290.3,
+   "wall_clock_s": 273.6
+  },
+  {
+   "rec": null,
+   "tier": "mls-test",
+   "config": "parakeet_tdt_v3",
+   "n_lectures": 4,
+   "wer": 0.0541,
+   "cer": 0.0271,
+   "ref_words": 22791,
+   "n_hyp_words": 22519,
+   "rep_fatal": 0,
+   "rep_partial": 22,
+   "silence_words": 1,
+   "silence_s": 96.0,
+   "unexplained_speech_s": 75.2,
+   "wall_clock_s": 360.0
+  },
+  {
+   "rec": null,
+   "tier": "mls-all",
+   "config": "parakeet_tdt_v3",
+   "n_lectures": 10,
+   "wer": 0.0563,
+   "cer": 0.029,
+   "ref_words": 41260,
+   "n_hyp_words": 40521,
+   "rep_fatal": 0,
+   "rep_partial": 50,
+   "silence_words": 1,
+   "silence_s": 156.0,
+   "unexplained_speech_s": 365.5,
+   "wall_clock_s": 633.6
+  },
+  {
+   "rec": null,
+   "tier": "mls-dev-all",
+   "config": "whisper_large_v3",
+   "n_lectures": 6,
+   "wer": 0.0641,
+   "cer": 0.0375,
+   "ref_words": 18469,
+   "n_hyp_words": 18102,
+   "rep_fatal": 0,
+   "rep_partial": 26,
+   "silence_words": 0,
+   "silence_s": 60.0,
+   "unexplained_speech_s": 0,
+   "wall_clock_s": 672.5
+  },
+  {
+   "rec": null,
+   "tier": "mls-all",
+   "config": "whisper_large_v3",
+   "n_lectures": 6,
+   "wer": 0.0641,
+   "cer": 0.0375,
+   "ref_words": 18469,
+   "n_hyp_words": 18102,
+   "rep_fatal": 0,
+   "rep_partial": 26,
+   "silence_words": 0,
+   "silence_s": 60.0,
+   "unexplained_speech_s": 0,
+   "wall_clock_s": 672.5
+  }
+ ],
+ "mls_only_note": "Added 2026-10-05. The project's scope is MLS only, so the published figures are the `mls-dev-all` (6 MLS dev lectures), `mls-test` (4) and `mls-all` (10) tiers. The `comparison` and `all` tiers pool CHI-57172, which is a smoke fixture rather than domain coverage, and must not be quoted as a result. CHI-57172's own rows are kept for provenance: it is the lecture that exposed the silent-truncation defect and Granite's repetition loop."
+}

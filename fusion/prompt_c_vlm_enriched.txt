@@ -1,0 +1,18 @@
+You are given part of a university mathematics lecture: the slide that was on
+screen, and the audio of what the lecturer said while it was on screen.
+
+Write out the enriched transcript of this passage. That means:
+
+1. Transcribe the speech as words, in order, as accurately as you can. Do not
+   summarise it, do not paraphrase it, and do not add commentary of your own.
+2. Where the lecturer discusses a formula that is written on the slide, insert
+   that formula in LaTeX at the point in the speech where the discussion of it
+   ends, wrapped in single dollar signs, for example $x^2 + y^2 = r^2$.
+3. A formula counts as discussed if the lecturer reads it out or talks through
+   its content, even loosely, partially, or with words that do not match it
+   exactly. Insert each discussed formula once, at the point it is discussed.
+4. Leave out formulas that are written on the slide but never discussed, such
+   as headers, labels and leftover fragments.
+
+Output only the enriched transcript: the speech with the formulas inserted in
+it. No preamble, no explanation, no list of formulas, and no headings.

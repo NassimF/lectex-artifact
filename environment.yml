@@ -1,0 +1,26 @@
+# Base environment for the framework, the evaluation and the tests.
+#
+# TWO ENVIRONMENTS ARE NEEDED. PaddleOCR's paddlepaddle conflicts with this torch stack, so the
+# OCR stage runs in its own interpreter and is invoked as a subprocess, never imported:
+#   conda create -n ocr-paddle python=3.10 && pip install paddlepaddle==3.1.0 paddleocr==3.7.0
+# Point `ocr.worker_python` in pipeline/config.yaml at that interpreter.
+name: m3av-a11y
+channels: [conda-forge, defaults]
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - torch==2.6.0
+      - transformers==5.13.0
+      - accelerate
+      - librosa
+      - soundfile
+      - numpy
+      - pillow
+      - rapidfuzz          # quote and verbalization matching in the placer
+      - pyyaml
+      - huggingface_hub
+      - matplotlib         # tools/, the paper's figures
+      - python-docx        # parsing the annotation worksheets
+      - openpyxl
+      - pytest             # pipeline/tests

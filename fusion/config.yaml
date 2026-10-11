@@ -1,0 +1,1034 @@
+# Shared configuration for the fusion experiment (steps 01..10).
+# All paths are relative to the repo root (the parent of the fusion/ directory).
+# Every step reads this file; no hyperparameters live in step code.
+
+seed: 1234
+
+data:
+  noaudio_root: data/raw/dataset_v1.0_noaudio
+  genre: MLS                      # scope decision (Meeting 2): math lectures only
+
+# ---- EVALUATION SCOPE (decided 2026-07-18) ---------------------------------
+# All headline evaluation uses the M3AV dev+test splits ONLY (10 MLS
+# recordings), for three reasons: (a) comparability with M3AV's published
+# dev/test numbers, (b) no "evaluated on the train split" reviewer objection,
+# (c) the 41 train-split recordings stay clean for possible future
+# fine-tuning. Steps 01-04 intentionally still PROCESS all 51 recordings
+# (gold formulas, anchors, window maps are supersets); scoring steps filter
+# to eval_splits. The train recordings remain available as a pre-planned
+# "extended evaluation" (requires running the deferred step_05 ASR pass).
+eval:
+  splits: [dev, test]   # headline tables; prompt tuning uses dev only
+  tune_split: dev
+
+output:
+  root: results/fusion            # all step artifacts: results/fusion/step_NN_*/
+  log_dir: results/fusion/logs    # one timestamped log file per step run
+
+# ---- step 01: gold formula extraction -------------------------------------
+gold:
+  # A span is every non-greedy $...$ region of seg_speech_ocr.json:ocr_text.
+  # Filter rule (documented in the paper): a span is kept iff, after collapsing
+  # whitespace, it has >= min_nonspace_chars non-space characters OR contains a
+  # LaTeX command (backslash). Rationale: 518/3347 raw spans are <=2 chars
+  # (e.g. "$x$", "$f$"); matching those against output text is meaningless and
+  # would inflate recall.
+  min_nonspace_chars: 3
+  # Dedup identity. Both settings collapse whitespace first, because LaTeX
+  # ignores it and CDM renders "b_{ij}" and "b_{i j}" identically at F1=1.0.
+  #   false -> exact character identity after that. What every result before
+  #            2026-09-06 was computed with: 2824 formulas corpus-wide.
+  #   true  -> additionally fold the notation variants below, so one object
+  #            transcribed two ways counts once. 2817 formulas corpus-wide.
+  # Measured cost of leaving it false: 7 redundant formulas in 7 of 378 windows
+  # (0.2%), 1 of them in the dev+test scored set. The case that prompted this:
+  # MLS-2A8E1-0132450's handwritten slide writes (lambda n) n >= 0 twice with
+  # identical glyphs, and Mathpix transcribed them as \geqslant then \geq, so
+  # the model was asked about one formula twice and gave two answers.
+  # KEEP THIS FLAG. Flipping it to false reproduces every pre-2026-09-06 number;
+  # a silent change would have stranded those results with no way back.
+  normalize_dedup: true
+  # Longest first, so \geqslant is consumed before \geq. Each is matched only
+  # when not followed by a letter, so \ge never eats \geq. The first four pairs
+  # are exactly what this file already lists as CDM "glyph_variants" below.
+  dedup_variants:
+    - ["\\geqslant", "\\geq"]
+    - ["\\leqslant", "\\leq"]
+    - ["\\varepsilon", "\\epsilon"]
+    - ["\\varphi", "\\phi"]
+    - ["\\longrightarrow", "\\to"]
+    - ["\\rightarrow", "\\to"]
+    - ["\\dfrac", "\\frac"]
+    - ["\\tfrac", "\\frac"]
+    - ["\\ge", "\\geq"]
+    - ["\\le", "\\leq"]
+    - ["\\left", ""]
+    - ["\\right", ""]
+    - ["\\quad", ""]
+    - ["\\qquad", ""]
+  # Structural expectations, verified against the shipped M3AV v1.0 corpus.
+  # The step FAILS if these do not match, so silent corpus drift is impossible.
+  expected:
+    recordings: 51
+    windows: 494
+    check_flag: "mathpix+check"
+
+# ---- step 02: formula matcher (CDM) smoke test -----------------------------
+cdm:
+  # CDM = Character Detection Matching (arXiv:2409.03643): renders gt and pred
+  # LaTeX to images and matches characters spatially, so notation variants that
+  # produce the same rendering score F1=1.0 while different formulas do not.
+  # Pinned installation (see fusion/SETUP_CDM.md for system deps):
+  repo_dir: third_party/UniMERNet/cdm          # commit 5a2c80d
+  python: third_party/cdm_venv/bin/python      # dedicated venv (numpy<2 etc.)
+  pools: 16                                    # render workers per invocation
+  # A predicted formula counts as matching a gold formula iff CDM F1 >= this.
+  # The smoke test verifies this threshold separates the pair groups below;
+  # if it does not, the step fails and the threshold must be revisited.
+  match_threshold: 0.95
+  required: true   # fail loudly if CDM is broken (no silent fallback)
+
+  # Smoke-test fixtures. Groups carry expectations:
+  #   must_match:      F1 >= match_threshold expected (else smoke test FAILS)
+  #   must_not_match:  F1 <  match_threshold expected (else smoke test FAILS)
+  #   informative:     no hard expectation; results recorded for the paper
+  smoke_pairs:
+    identical:            # trivial sanity: same string on both sides
+      expectation: must_match
+      pairs:
+        - ["x^{2}+1", "x^{2}+1"]
+        - ["\\int_{-\\infty}^{\\infty} e^{-x^{2}} d x=\\sqrt{\\pi}", "\\int_{-\\infty}^{\\infty} e^{-x^{2}} d x=\\sqrt{\\pi}"]
+        - ["\\lim _{n \\rightarrow \\infty} a_{n}=\\ell", "\\lim _{n \\rightarrow \\infty} a_{n}=\\ell"]
+    equivalent_notation:  # different LaTeX, same rendering — the reason CDM exists
+      expectation: must_match
+      pairs:
+        - ["A B", "AB"]                                    # MathSpeech's own example
+        - ["x^{2}+1", "x^2+1"]                             # brace style
+        - ["\\left(x+y\\right)^{2}", "(x+y)^{2}"]          # \left/\right elasticity
+        - ["\\frac{a}{b}", "\\dfrac{a}{b}"]                # frac variant (display mode)
+    glyph_variants:       # visually similar but distinct glyphs — record behavior
+      expectation: informative
+      pairs:
+        - ["a \\leq b", "a \\leqslant b"]
+        - ["\\varepsilon > 0", "\\epsilon > 0"]
+        - ["x \\to y", "x \\rightarrow y"]                 # same rendered arrow
+    different:            # genuinely different formulas — must NOT match
+      expectation: must_not_match
+      pairs:
+        - ["y = 2z + 3x", "y = 2x + 3z"]                   # CDM README example (order swap)
+        - ["x^{2}", "x^{3}"]
+        - ["\\int_{0}^{1} f(x) d x", "\\sum_{n=0}^{1} f(n)"]
+        - ["a_{n}", "a_{m}"]
+        - ["e^{x}+1", "e^{x}-1"]
+  # Renderability probe: N real gold formulas from step_01 output, paired with
+  # themselves (must_match). Deterministic pick: the N longest formulas plus
+  # any containing \begin{ (stresses multi-line aligned/array rendering).
+  real_probe_count: 5
+
+# ---- step 03: window assembly + verbalizer + anchor detection --------------
+windows:
+  # Utterance -> slide-window assignment: an utterance belongs to the window
+  # containing its temporal MIDPOINT (some utterances straddle a slide change
+  # or precede the first slide; those are counted and reported).
+  # Pinned corpus expectations (kaldi MLS utterance counts per split):
+  expected_utts: {train: 9259, dev: 1119, test: 1164}
+
+anchors:
+  # A gold formula counts as DISCUSSED if its rule-based verbalization
+  # ("\\frac{a}{b}" -> "a over b") fuzzy-matches a region of the window's
+  # spoken reference with similarity >= min_similarity (rapidfuzz
+  # partial_ratio, 0..1). The match location becomes the formula's ANCHOR
+  # (word index in the window reference) for the placement metric.
+  # min_similarity is calibrated via the step-03 hand-check file; revisit
+  # there before trusting downstream numbers.
+  min_similarity: 0.60
+  # Short verbalizations (<= short_verb_words words) fuzzy-match noise easily
+  # ("x times y" hit "some time since" at 0.667 in the first hand-check), so
+  # they must clear a stricter bar; near-verbatim mentions still pass.
+  short_verb_words: 4
+  short_min_similarity: 0.75
+  # Verbalizer word choices follow the corpus (kaldi MLS text): "zero" not
+  # "naught" (828 vs 13 occurrences), subscripts spoken as bare sequence
+  # ("x n"), not "x sub n" (135 "sub" occurrences in 9,259 utterances).
+  # Long formulas are rarely read out in full: for formulas whose
+  # verbalization exceeds long_formula_words, each display row (\\-separated)
+  # is matched separately (rows shorter than min_row_words skipped) and the
+  # best row wins.
+  long_formula_words: 25
+  min_row_words: 3
+  handcheck_windows: 10   # deterministic sample size for manual verification
+
+# ---- step 03b: LLM ground-truth anchors (prototype) ------------------------
+# Spec: specs/2026-09-03-llm-ground-truth-anchors/
+# Code: fusion/step_03_llm_ground_truth_anchors/
+# Replaces step 03's mechanism, not its output shape. An LLM reads the window's
+# deduplicated ground truth formulas and its ground truth transcript and
+# returns, per formula, a DISCUSSED verdict, a match type, and the VERBATIM
+# transcript words of the mention. Deterministic code converts that quote to
+# anchor word indices.
+# verbalize.py is not imported anywhere in this path, which is the whole point:
+# step_03 and step_08's select_locate branch share the verbalize() query, so the
+# sel_* configurations are currently graded by the mechanism that placed them.
+# Nothing here is written to step_03's output; anchors.json is untouched.
+llm_anchors:
+  # -- hand-check sample (task group 1) --
+  # 10 dev windows, ~70 formulas. Small by choice: the author labels them by hand.
+  # Consequence to state in every report: kappa on ~70 items has a wide
+  # confidence interval, so small gaps between candidate keys mean nothing.
+  sample_file: fusion/step_03_llm_ground_truth_anchors/handcheck/sample_handcheck.json
+  sample_windows: 10
+  sample_split: dev          # eval.tune_split; the 4 test recordings stay unseen
+  # Every remaining dev candidate, the complement of sample_file within the same
+  # candidate pool. Written by make_handcheck_sample.py --rest, no random draw,
+  # so it is fully determined by the pool and the committed sample. Passed to a
+  # run with --sample; sample_file stays the default so the hand-label contract
+  # cannot be displaced by a flag left off.
+  rest_file: fusion/step_03_llm_ground_truth_anchors/handcheck/sample_dev_rest.json
+  # -- model quote -> anchor conversion (task group 3, deterministic, no model) --
+  # Exact substring first; else rapidfuzz partial_ratio_alignment of the MODEL'S
+  # OWN QUOTE against the reference. Reusing rapidfuzz here is not circular: the
+  # query is the model's quote, not verbalize() output, which is the same reason
+  # the edit_script branch was already clean.
+  resolve_min_similarity: 0.82
+  # A window whose reference exceeds this is REFUSED with its word count, never
+  # truncated: a silently shortened transcript would make every formula after
+  # the cut look not-discussed. Corpus max is 5579 words (740 in this sample),
+  # and p2's context guard is 24000 tokens, so this refuses nothing today and
+  # exists so that a future corpus cannot fail silently.
+  max_ref_words: 6000
+  # Graded, so the key can later be re-read at "spoken only" strictness without
+  # rerunning the model. discussed = any type other than "none".
+  match_types: [fully_spoken, partially_spoken, named_reference, deictic_reference, none]
+  # -- model and decoding (task group 2; PROVISIONAL, confirm before running) --
+  temperature: 0.0           # greedy, per the project reproducibility rule
+  n_samples: 1               # no self-consistency voting; add only if unstable
+  max_new_tokens: 2048
+  max_input_tokens: 24000    # hard assert, matching p2's Omni context guard
+  iteration_budget: 8        # max dev prompt iterations before a forced freeze
+  # Model. Loaded by the step's own text-only adapter, text_model.py, NOT by
+  # src/qa.py. qa.py knows two families and both are audio adapters for the ASR
+  # stage; pointing this step at one meant using an audio loader for a text job
+  # and made the model unswappable, since any other name raised
+  # "unknown model.family" at src/qa.py:170. Swapping models is now a config
+  # edit or `--model NAME`, and any HF instruct model works under causal_lm.
+  #
+  # Sizing on this machine, 2x A100-80GB = 160 GB:
+  #   Qwen/Qwen2.5-Omni-7B                  ~15 GB bf16, one GPU is plenty
+  #   mistralai/Ministral-3-14B-Instruct-2512  ~28 GB
+  #   meta-llama/Llama-3.3-70B-Instruct     ~141 GB, needs device_map: auto
+  # The A100 is Ampere and has NO fp8 tensor cores, so fp8-only releases are a
+  # poor fit; use bf16, or AWQ/GPTQ int4 if a bigger model is wanted.
+  model:
+    name: Qwen/Qwen2.5-Omni-7B
+    family: qwen2_5_omni    # qwen2_5_omni (thinker only, text) | causal_lm
+    dtype: bfloat16
+    device_map: auto        # "auto" shards across both GPUs; or "cuda:0"
+  #
+  # PROVISIONAL, the author 2026-09-04: Qwen2.5-Omni for now, REVISIT BEFORE ANY
+  # NUMBER IS REPORTED. Qwen2.5-Omni is also the fusion locator behind
+  # loc_qwen_bias and sel_qwen_bias, so a Qwen-written key grades those two
+  # configurations with the same model family that produced them. That is the
+  # same shape of circularity verbalize.py created for the sel_* family, which
+  # is what this whole phase exists to remove, so leaving it unexamined would
+  # move the problem rather than fix it. It does NOT block building or running:
+  # the hand labels are the yardstick here, not the model, and agreement against
+  # a human reference is meaningful whichever model wrote the key. What it
+  # blocks is the rollout, where the key grades configurations rather than being
+  # graded. Open question 1 in requirements.md carries the candidates.
+  #
+  # To try another model: edit `model.name` above and set `family: causal_lm`,
+  # or pass `--model meta-llama/Llama-3.3-70B-Instruct --family causal_lm`.
+  # Published instruction-following evidence, for what it is worth: Llama-3.3-70B
+  # reports IFEval 92.1, while Qwen2.5-Omni-7B publishes no TEXT IFEval at all
+  # (its 52.87 figure is VoiceBench, spoken instructions, and is not comparable)
+  # and sits below text-only Qwen2.5-7B on every reported text benchmark, which
+  # itself scores 72.64. Treat that as a direction, not a measurement: the
+  # hand-check sample is 10 windows and settles it properly.
+  #
+  # The prompt under tuning. Lives here, never in code; every run snapshots it
+  # to results/fusion/step_03b_llm_anchors/iterations.jsonl and records its
+  # sha256 in meta.json. Iterations may edit ONLY this block.
+  #
+  # Derived from p2's edit_script prompt (see p2.prompt below) so the lineage is
+  # traceable, with seven deliberate departures, each for a reason that does not
+  # apply on the fusion side:
+  #   1. No spoken-form hint. The model must verbalize each formula itself;
+  #      feeding it verbalize.py's output would reintroduce the dependency this
+  #      whole phase exists to remove. It also removes the failure that dominated
+  #      loc_qwen_bias, where 226 of 249 fabricated quotes were the hint echoed
+  #      back rather than transcript text.
+  #   2. The transcript is described as human-verified and accurate, not as ASR
+  #      output. p2's "may contain recognition errors, that is expected" licenses
+  #      loose matching against text that here is clean.
+  #   3. The quote is the MENTION ITSELF, not the words after it. p2 wanted a
+  #      splice point; we want the anchor span, which is what the hand labels are
+  #      compared against.
+  #   4. All four positive match types are defined, including named and deictic
+  #      references. p2's "reads it out or talks through its content" excludes
+  #      both, and they are two of the five categories the key records.
+  #   5. "Most real formulas on a slide are discussed" is dropped. It is a prior
+  #      planted in the prompt and it is not true here: the rule key marks 51.3%
+  #      discussed (1450 of 2824), and 48 of 65 in the hand-check sample.
+  #   6. The recall bias is dropped (the author, 2026-09-04). p2 says to include a
+  #      doubtful formula because recall was the target there. This key SETS
+  #      n_discussed, the denominator of recall_discussed for every
+  #      configuration, so a yes-biased key deflates every configuration's recall
+  #      including the published ones. Ground truth is calibrated, not tilted.
+  #   7. Word indices are requested. Not used to build the key, which always
+  #      resolves the quote in code; recorded only so group 4 can measure how
+  #      often the model's own counting agrees. The transcript deliberately
+  #      carries no index markers, so the model counts unaided.
+  # Quote cap is 15 words, not p2's 8: a mention span is longer than a splice
+  # point, and loc_qwen_bias over-quoted badly when told to be brief.
+  prompt: |
+    Below is (1) the transcript of part of a university mathematics lecture and
+    (2) a numbered list of the formulas written on the slide that was on screen
+    while that part was spoken.
+
+    The transcript is a human-verified record of what the speaker actually said.
+    It is accurate. It is written as plain lowercase words with no punctuation
+    and no mathematical notation, so a spoken formula appears as ordinary words,
+    for example "x squared plus one" or "the sum from n equals one to infinity".
+
+    The formulas are given as LaTeX only. Work out for yourself how each one
+    would be said aloud, then look for that in the transcript.
+
+    Your task, for EVERY formula in the list: decide whether the speaker
+    discusses it, and if so, mark exactly which words of the transcript are the
+    mention.
+
+    A formula counts as discussed if any of these hold:
+
+      fully_spoken       the speaker says essentially the whole formula
+      partially_spoken   the speaker says part of it, or talks through its
+                         content loosely, without reading it out in full
+      named_reference    the speaker refers to it by a name or a number rather
+                         than by its content, for example "by the corollary" or
+                         "equation three"
+      deictic_reference  the speaker points at it without naming or reading it,
+                         for example "this formula here", "as you can see"
+
+    Otherwise the formula is not discussed. Headers, labels and leftover
+    fragments usually are not.
+
+    Judge each formula on the evidence in the transcript. Do not lean toward yes
+    or no. If the speech does not support a mention, say not discussed.
+
+    Output EXACTLY one line per formula, in the order the formulas are listed,
+    including the ones that are not discussed.
+
+    For a formula that is not discussed:
+
+    FORMULA <number>: none
+
+    For a formula that is discussed:
+
+    FORMULA <number>: <match_type> | <start> <end> | "<quote>"
+
+    where:
+
+    - <match_type> is one of fully_spoken, partially_spoken, named_reference,
+      deictic_reference.
+
+    - "<quote>" is THE MENTION ITSELF, copied WORD FOR WORD from the transcript.
+      This is the most important part of your answer.
+      * Every word must appear in the transcript, in that order, with the same
+        spelling. Do not paraphrase, do not tidy the wording, do not turn any
+        part of it back into mathematical notation, and do not write out the
+        formula's spoken form unless those exact words are in the transcript.
+      * Quote the words WHERE THE FORMULA IS DISCUSSED, not the words after it.
+      * Keep it tight: about 3 to 15 words. Quote the mention, not the whole
+        sentence around it. If the mention runs longer than 15 words, quote its
+        first 15.
+      * No double-quote characters inside the quote.
+
+    - <start> and <end> are word positions in the transcript, counting the first
+      word of the transcript as 0. <start> is the position of the first word of
+      your quote, and <end> is the position of its last word PLUS ONE, so that
+      <end> minus <start> is the number of words in the quote. Count carefully.
+      Separate them with a single space, NOT with a pipe.
+
+    Worked example. If the transcript began
+
+      so we let x equal two here and then
+
+    and formula 2 were discussed at "x equal two", the two line shapes are:
+
+    FORMULA 1: none
+    FORMULA 2: fully_spoken | 3 6 | "x equal two"
+
+    Note the quote is transcript words, never LaTeX and never mathematical
+    notation. A line whose quote contains a backslash or a symbol like ^ or _ is
+    wrong by construction: those characters do not occur in the transcript.
+
+    Output only these lines. One line per formula, none left out, no formula
+    listed twice, no explanations and no other text.
+
+    Slide formulas:
+    {formulas}
+
+    Transcript:
+    {transcript}
+
+# ---- step 03c: few-shot anchors for the TRAIN split ------------------------
+# Spec: specs/2026-09-17-llm-train-anchors/ (roadmap Phase 28).
+#
+# Separate from llm_anchors: on purpose, and the separation is the point. That
+# block's prompt has been frozen at sha 4e74015394aa since 2026-09-04 and the
+# freeze is what keeps the 32 test windows honest, so the few-shot prompt that
+# this phase iterates lives here with its own iteration log. Nothing in
+# llm_anchors may be edited to serve this phase.
+#
+# Task groups 2 and 3 add the exemplars, the prompt and the decoding settings.
+# What is here is task group 1: the pool and the pilot.
+train_anchors:
+  split: train
+  # The label vocabulary, EXTENDED 2026-09-17. llm_anchors.match_types holds the
+  # five the frozen prompt defines, and stays exactly as it is: it is what a dev
+  # or test draft may emit, and editing it would change what those runs validate
+  # against. The two _disjoint values below are the author's, invented while
+  # post-editing dev, for a mention the speaker delivers in two or more separated
+  # stretches with other speech in between. 6 of his 203 discussed dev rows, 3%.
+  # The case that produced them, and the exemplar that carries one:
+  # MLS-BC0F9-1821450 is a single \begin{array} block holding two worked examples,
+  # and the speaker does the first, digresses, then does the second.
+  #
+  #   fully_spoken_disjoint      the whole formula is said, across separated stretches
+  #   partially_spoken_disjoint  part of it is said, across separated stretches
+  #
+  # ANCHOR CONVENTION for both: ONE enclosing span, first word of the first
+  # stretch to last word of the last. That is what the author's labels record, and it
+  # keeps the one-span-per-formula row shape every consumer already assumes; the
+  # _disjoint type is what tells a reader the span has gaps inside it.
+  # `discussed` is still "any type other than none".
+  match_types: [fully_spoken, partially_spoken, fully_spoken_disjoint,
+                partially_spoken_disjoint, named_reference, deictic_reference, none]
+  # The 277 train windows with >=1 ground truth formula and a non-empty ground
+  # truth transcript, same candidate rule as llm_anchors, different SOURCE: the
+  # eval set holds 61 dev and 32 test windows and no train window at all, so
+  # train is enumerated from step_01's windows through window_map instead.
+  pool_file: fusion/step_03c_train_anchors/handcheck/pool_train.json
+  # Hard expectations on the pool. Their job is to catch an empty or partial
+  # pool, which would otherwise let every downstream step succeed on nothing.
+  expected_pool:
+    windows: 277
+    formulas: 2056
+    recordings: 41
+  # The four few-shot exemplars, all DEV windows, each chosen for a phenomenon:
+  #   MLS-BC0F9-1821450  the wide span over a multi-line array block worked
+  #                      through for most of a 349-word transcript. Required by
+  #                      the author: it is the case the 15-word cap could not express.
+  #   MLS-2A8E1-0544450  a 55-word window mixing discussed and not discussed
+  #   MLS-FB9EE-0604000  carries a named_reference, which the runs produce rarely
+  #   MLS-15DA1-1472000  a dense slide, 15 formulas, most of them NOT discussed
+  # All four are from sample_dev_rest.json, so the committed 10-window
+  # sample_handcheck.json stays untouched and usable as an independent dev set.
+  # Cost about 2,920 tokens together, which puts the worst train window at about
+  # 9,790 input tokens against the 24,000 guard.
+  exemplars:
+    - MLS-BC0F9-1821450
+    - MLS-2A8E1-0544450
+    - MLS-FB9EE-0604000
+    - MLS-15DA1-1472000
+  # Their answers. Carries a required `status`: provisional_llama_draft until
+  # the author's post-edited labels arrive, post_edited after. build_exemplars.py
+  # refuses a file without one and the runner refuses a provisional block unless
+  # --provisional-exemplars is typed, because a pilot drafted from the draft's
+  # own answers measures the draft's habits rather than the prompt.
+  exemplar_labels_file: fusion/step_03c_train_anchors/handcheck/exemplar_labels.json
+  # the author's post-edited dev labels, the source the real exemplar answers are
+  # derived from (build_exemplars.py --from-handlabels). Tracked, unlike the rest
+  # of handcheck/: it carries verdicts and word indices only, no transcript text.
+  handlabels_file: fusion/step_03c_train_anchors/handcheck/handlabels_llama33_70b_dev_rest.json
+
+  # Quote ceiling, in WORDS. Not a target: the prompt asks for the whole stretch,
+  # first word of the mention to last, and this is only a rail that stops the
+  # model quoting a whole transcript back. Raised 120 -> 200 on 2026-09-18 once
+  # the author's dev labels could be measured: his 203 discussed spans reach 174
+  # words, p95 is 103, p99 is 152, and 9 of them (4.4%) exceed 120, including the
+  # exemplar MLS-BC0F9-1821450 at 149. max_new_tokens 4096 absorbs it.
+  quote_max_words: 200
+  max_new_tokens: 4096
+
+  # Fuzzy-match threshold for a model quote that is not found verbatim. Below it
+  # the row is FAILED and the formula is not discussed, because a formula cannot
+  # be discussed at a location that does not exist.
+  #
+  # LENGTH-SCALED, unlike llm_anchors' flat 0.82 (the author, 2026-09-18). 0.82 was
+  # calibrated when quotes were capped at 15 words, where it means one or two
+  # words off. At the 200-word ceiling this phase uses, 0.82 would let a 150-word
+  # quote be 27 words wrong and still anchor, possibly far from the real mention.
+  # A long quote that is genuinely copied scores very high; a loosely paraphrased
+  # one is the failure worth catching, so the bar rises with length:
+  #
+  #   <= short_words          -> base          (0.82, the frozen path's value)
+  #   >= long_words           -> ceiling       (0.92)
+  #   between                 -> linear in word count
+  # e.g. 20 words -> 0.820, 60 words -> 0.870, 100+ words -> 0.920
+  #
+  # Computed by the runner and passed INTO resolve_quote, which keeps its single
+  # min_sim argument, so the frozen step_03b is not touched.
+  resolve_min_similarity:
+    base: 0.82
+    short_words: 20
+    ceiling: 0.92
+    long_words: 100
+  # Hard refusal above this many input tokens, never truncation: a silently
+  # shortened transcript makes every formula after the cut look not-discussed.
+  # Measured worst case here is 9,327 (the 2,457-token exemplar block plus
+  # MLS-F74D1-2160450 at 6,870), so this refuses nothing today and exists so a
+  # future corpus cannot fail silently.
+  max_input_tokens: 24000
+  # Max prompt revisions on the pilot before a forced freeze.
+  iteration_budget: 8
+  temperature: 0.0           # greedy, per the project reproducibility rule
+  n_samples: 1               # no self-consistency voting
+  # Loaded by the prototype's text_model.py adapter under family causal_lm.
+  # ~141 GB bf16, so device_map auto shards it across both A100-80GB cards.
+  # GPT-4o is a later, separate decision (requirements.md open question 2).
+  model:
+    name: meta-llama/Llama-3.3-70B-Instruct
+    family: causal_lm
+    dtype: bfloat16
+    device_map: auto
+
+  # The few-shot prompt. Lives here, never in code; every run snapshots it to
+  # results/fusion/step_03c_train_anchors/iterations.jsonl and records its sha256
+  # in meta.json. A FORK of llm_anchors.prompt, which is frozen at sha
+  # 4e74015394aa and must not be edited, with five deliberate changes:
+  #   1. The 15-word cap becomes the whole stretch, first word of the mention to
+  #      last. the author's dev labels reach 174 words; the anchor span is derived
+  #      from the quote, so a cap made a worked-through formula unrepresentable.
+  #   2. The ceiling is NOT stated as a number (the author, 2026-09-18). A number
+  #      pulls output toward it. Instead a soft hint carrying his own two
+  #      figures: most mentions well under 30 words (his median is 9), but a
+  #      worked-through formula can run past a hundred (his mean is 24, max 174).
+  #      quote_max_words stays a rail the runner enforces after the fact; no
+  #      decoding parameter can bound a single quote.
+  #   3. The two _disjoint types are defined, with the ONE-QUOTE rule spelled
+  #      out, since this prompt is the only place a model learns they exist.
+  #   4. named_reference and deictic_reference get fuller definitions and more
+  #      examples than the frozen prompt gave them, because the four exemplars
+  #      demonstrate NEITHER (requirements.md open question 3), so the prose is
+  #      the only thing teaching them.
+  #   5. The frozen prompt's toy worked example is dropped; four real ones
+  #      replace it at {exemplars}.
+  # The model's own <start> <end> are still requested and still discarded: they
+  # are the index self-agreement diagnostic (validation.md).
+  prompt: |
+    Below is (1) the transcript of part of a university mathematics lecture and
+    (2) a numbered list of the formulas written on the slide that was on screen
+    while that part was spoken.
+
+    The transcript is a human-verified record of what the speaker actually said.
+    It is accurate. It is written as plain lowercase words with no punctuation
+    and no mathematical notation, so a spoken formula appears as ordinary words,
+    for example "x squared plus one" or "the sum from n equals one to infinity".
+
+    The formulas are given as LaTeX only. Work out for yourself how each one
+    would be said aloud, then look for that in the transcript.
+
+    Your task, for EVERY formula in the list: decide whether the speaker
+    discusses it, and if so, mark exactly which words of the transcript are the
+    mention.
+
+    A formula counts as discussed if any of these hold:
+
+      fully_spoken       the speaker says essentially the whole formula
+
+      partially_spoken   the speaker says part of it, or talks through its
+                         content loosely, without reading it out in full
+
+      fully_spoken_disjoint
+                         as fully_spoken, but delivered in two or more separate
+                         stretches with other talk in between, for example
+                         working through one part of the formula, digressing,
+                         then coming back to the rest
+
+      partially_spoken_disjoint
+                         as partially_spoken, delivered in two or more separate
+                         stretches
+
+      named_reference    the speaker points to it by a name, a number or a label
+                         instead of saying any of its content, for example "by
+                         the corollary", "equation three", "the identity from
+                         last week", "Cauchy's theorem". If any of the content is
+                         actually spoken, it is a spoken type instead, not this.
+
+      deictic_reference  the speaker points at it as an object on the slide
+                         without naming it or saying its content, relying on the
+                         listener seeing it, for example "this formula here", "as
+                         you can see up there", "the one on the right", "that
+                         expression". Again, if any of the content is spoken, use
+                         a spoken type instead.
+
+    Otherwise the formula is not discussed. Headers, labels and leftover
+    fragments usually are not.
+
+    Judge each formula on the evidence in the transcript. Do not lean toward yes
+    or no. If the speech does not support a mention, say not discussed.
+
+    Output EXACTLY one line per formula, in the order the formulas are listed,
+    including the ones that are not discussed.
+
+    For a formula that is not discussed:
+
+    FORMULA <number>: none
+
+    For a formula that is discussed:
+
+    FORMULA <number>: <match_type> | <start> <end> | "<quote>"
+
+    where:
+
+    - <match_type> is one of fully_spoken, partially_spoken,
+      fully_spoken_disjoint, partially_spoken_disjoint, named_reference,
+      deictic_reference.
+
+    - "<quote>" is THE MENTION ITSELF, copied WORD FOR WORD from the transcript.
+      This is the most important part of your answer.
+      * Every word must appear in the transcript, in that order, with the same
+        spelling. Do not paraphrase, do not tidy the wording, do not turn any
+        part of it back into mathematical notation, and do not write out the
+        formula's spoken form unless those exact words are in the transcript.
+      * Quote the WHOLE STRETCH where the formula is discussed, from the first
+        word of the mention to the last word of it. Stop where the speaker turns
+        to a different formula or a different subject.
+      * Most mentions are well under 30 words. But a formula the speaker works
+        through, deriving it or going through its cases one by one, can run to a
+        hundred words or more, and there you quote the whole of it rather than
+        just the opening.
+      * For a disjoint type, give ONE quote running from the first word of the
+        FIRST stretch to the last word of the LAST stretch, including the talk in
+        between. One quote per formula, always.
+      * No double-quote characters inside the quote.
+
+    - <start> and <end> are word positions in the transcript, counting the first
+      word of the transcript as 0. <start> is the position of the first word of
+      your quote, and <end> is the position of its last word PLUS ONE, so that
+      <end> minus <start> is the number of words in the quote. Count carefully.
+      Separate them with a single space, NOT with a pipe.
+
+    Note the quote is transcript words, never LaTeX and never mathematical
+    notation. A line whose quote contains a backslash or a symbol like ^ or _ is
+    wrong by construction: those characters do not occur in the transcript.
+
+    Here are worked examples from other lectures, answered in exactly the format
+    asked for above:
+
+    {exemplars}
+
+    Now answer for the one below. Output only the FORMULA lines. One line per
+    formula, none left out, no formula listed twice, no explanations and no other
+    text.
+
+    Slide formulas:
+    {formulas}
+
+    Transcript:
+    {transcript}
+
+  # The pilot the author reads before the full run is authorised.
+  pilot_file: fusion/step_03c_train_anchors/handcheck/pilot_train.json
+  pilot_windows: 10
+  # The subset of the full run he checks afterwards. 10 for now; validation.md
+  # open question 4 recommends raising it to 25 stratified plus 25 random.
+  verify_file: fusion/step_03c_train_anchors/handcheck/verify_train.json
+  verify_windows: 10
+
+
+# ---- step 03d: MODEL-SIDE FUSION comparison (dev) --------------------------
+# Spec: specs/2026-09-18-llm-direct-placement/. An out-of-band experiment, not a
+# roadmap phase, and it changes nothing about Phase 28.
+#
+# The inversion under test: in llm_anchors and train_anchors the model emits a
+# verbatim QUOTE and deterministic code splices the formula in at the span that
+# quote resolves to. Here THE MODEL PERFORMS THE SPLICE: it writes the
+# transcript out again with each discussed formula inserted as $...$ after the
+# last word of its mention. No quote, no resolution, no threshold.
+#
+# Superseded 2026-09-20 (the author): an earlier version of this block asked the
+# model to REPORT start and end indices against an index-marked transcript.
+# He chose model-performed splicing instead and dropped the [k] markers with it,
+# since a model that copies and inserts never needs to state a position, and the
+# markers would be 353 extra tokens to reproduce or suppress. Placement is
+# recovered afterwards by aligning the output against ref_words, which is exact
+# diffing: a copy that is not verbatim fails loudly rather than being accepted.
+#
+# The six discussed-criterion definitions are kept VERBATIM from
+# train_anchors.prompt (the author, 2026-09-18), so the criterion is byte-identical
+# and a difference in the discussed rate is attributable to the mechanism alone.
+direct_placement:
+  split: dev
+  # The committed 10-window seeded sample: 64 formulas, 3,489 transcript words,
+  # all 6 dev recordings, and the only dev pool no exemplar window touches.
+  window_list: fusion/step_03_llm_ground_truth_anchors/handcheck/sample_handcheck.json
+  expected:
+    windows: 10
+    formulas: 64
+  # the author's labels for THESE 10 windows are not in the repo yet: the tracked
+  # handlabels file covers the other 51 dev windows. Every ground-truth metric
+  # waits on this file; he asked to be reminded when the run is ready to read.
+  handlabels_file: fusion/step_03d_direct_placement/handcheck/handlabels_sample_handcheck.json
+  # The same four exemplar windows as train_anchors, re-rendered as FUSED
+  # transcripts so nothing teaches a field this output format does not have.
+  exemplars:
+    - MLS-BC0F9-1821450
+    - MLS-2A8E1-0544450
+    - MLS-FB9EE-0604000
+    - MLS-15DA1-1472000
+  exemplar_labels_file: fusion/step_03c_train_anchors/handcheck/handlabels_llama33_70b_dev_rest.json
+  exemplar_block_file: fusion/step_03d_direct_placement/handcheck/exemplar_block_dp.txt
+  # The reply is now a whole transcript plus formulas, not a few short lines.
+  # The 10 windows run to 740 words, about 1,000 tokens, plus the formulas, so
+  # 2048 is the rail. The index variant needed only 1024.
+  max_new_tokens: 2048
+  max_input_tokens: 24000
+  temperature: 0.0
+  n_samples: 1
+  # NO resolve_min_similarity and NO quote_max_words: there is no quote and no
+  # resolution step, and their absence here is the experiment.
+  model:
+    name: meta-llama/Llama-3.3-70B-Instruct
+    family: causal_lm
+    dtype: bfloat16
+    device_map: auto
+  # THE SECOND CONFIGURATION (task group 6, the author 2026-09-22). It is run from
+  # the command line rather than by editing the block above, so that one config
+  # file describes both runs and neither can silently become the other:
+  #
+  #   --model unsloth/Mistral-Small-3.2-24B-Instruct-2506 \
+  #   --family mistral3 --device-map cuda:0 --run-tag mistral_small_32_dp/i03
+  #
+  # unsloth, not mistralai: the official repo ships only tekken.json and cannot
+  # be loaded by transformers 5.13 without mistral_common. Same weights.
+  # 24B in bf16 is ~48 GB, so one card is enough; Llama-3.3-70B needs both.
+  # EVERYTHING ELSE IS HELD CONSTANT and must stay that way: same prompt, same
+  # exemplars, same 10 windows, max_new_tokens 2048, temperature 0. Each model
+  # keeps its own chat template, including Mistral's 2.3 KB default system
+  # prompt, because using a model as shipped is the comparison worth making;
+  # that difference is reported, not engineered away.
+  # ITERATIONS. i00-i02 are recorded in the plan; i03 (sha 497acd30bdc2) is the
+  # Llama run the author read. i04 (sha 72f409d343d2) fixes ONE defect found when
+  # the second model met it: the closing line still read "Output only the
+  # FORMULA lines", carried over unaltered from the train_anchors fork, where
+  # that IS the output format. Here it contradicts the three-part format the
+  # rest of the prompt specifies. Llama ignored it and followed the worked
+  # examples; Mistral obeyed it literally and returned the SPANS block alone,
+  # 159 tokens and no transcript, so nothing could be scored. Verified by
+  # probing one window twice with the same weights: as frozen, 210 characters
+  # and no TRANSCRIPT; with the line corrected, 1,462 characters and all three
+  # parts. NOTHING ELSE CHANGED.
+  #
+  # THE THIRD CONFIGURATION, a reasoning model (task group 7, the author 2026-09-22):
+  #
+  #   --model unsloth/Magistral-Small-2509 --family mistral3 --device-map cuda:0 \
+  #   --reasoning --max-new-tokens 16000 --run-tag magistral_small_2509_dp/i04
+  #
+  # Magistral-Small-2509 is Mistral-Small-3.2's reasoning sibling: same 24B,
+  # same architecture, same loader branch, so thinking against not-thinking is
+  # as close to the only difference as this project can get. It runs on the
+  # SAME prompt, i04, as the Mistral run, so those two are directly comparable.
+  #
+  # ONE THING IS NOT HELD CONSTANT and cannot be. max_new_tokens rises from
+  # 2048 to 16000, because the answer here is the whole transcript written out
+  # again AFTER an inner monologue, and the two do not fit in 2048. A budget
+  # this configuration cannot run without is not a setting choice, so it is
+  # passed on the command line and recorded in meta.json rather than changed
+  # here, leaving the other two runs at 2048.
+  #
+  # THE TRAIN PHASE, Phase 28 (specs/2026-09-24-train-anchors-dual-fusion/).
+  # The same runner, pointed at a different pool and a different results
+  # directory, so nothing about this block changes and the dev diagnostic runs
+  # stay where they are. Both configurations run over the 267 train windows of
+  # 2,000 words or fewer; the 10 longer ones are hand labelled, because in
+  # model-side fusion the output is as long as the input.
+  #
+  #   --window-list fusion/step_03e_train_dual_fusion/handcheck/pool_train_fusion.json \
+  #   --out-step step_03e_train_dual_fusion \
+  #   --model meta-llama/Llama-3.3-70B-Instruct --family causal_lm --device-map auto \
+  #   --max-new-tokens 2500 --run-tag llama33_70b_train/i04
+  #
+  #   --window-list fusion/step_03e_train_dual_fusion/handcheck/pool_train_fusion.json \
+  #   --out-step step_03e_train_dual_fusion \
+  #   --model unsloth/Magistral-Small-2509 --family mistral3 --device-map cuda:0 \
+  #   --reasoning --max-new-tokens 32000 --run-tag magistral_small_2509_train/i04
+  #
+  # 32000, NOT 16000, and the correction is worth recording because the first
+  # attempt failed on it. The cap was sized from the transcript's 1.05 tokens
+  # per word. REASONING TEXT IS NOT TRANSCRIPT TEXT: the monologue is dense with
+  # LaTeX and runs about 2.3 tokens per word, so on a window over ~1,000 words
+  # Magistral spends all 16,000 tokens thinking and never writes the answer. 14
+  # of the first 80 windows came back truncated, 7 of them with nothing at all
+  # beyond an unterminated [THINK] block. Their replies were dropped (the file
+  # is kept as raw_responses.jsonl.bak_16k) and the run restarted at 32000,
+  # which regenerates exactly those. A cap that is never reached costs nothing,
+  # because generation stops at the end-of-sequence token.
+  #
+  # The caps come from the longest window that runs, 1,839 words = 1,931 tokens.
+  # Magistral needs far more than its answer: its think block fits about
+  # 2,842 + 3.44 x words on the dev run, so that window projects to ~11,500
+  # tokens in all. Measured prompt sizes over the 267: max 7,062 tokens for
+  # Llama and 6,874 for Magistral, both well under max_input_tokens.
+  # Mistral-Small-3.2 is NOT part of this phase (the author, 2026-09-24): it copies
+  # the speech perfectly and calls only 13 of 64 formulas discussed, so as a
+  # labeller it decides nothing.
+  #
+  # --reasoning is a DECODING change, not a loading one. [THINK] and [/THINK]
+  # are special tokens, so skip_special_tokens=True would delete the markers
+  # and leave the monologue in the text, where nothing could tell it from the
+  # answer. The flag keeps the special tokens through decoding; the runner then
+  # removes the block, counts its words, and sweeps up the chat-format markers
+  # that decoding no longer strips.
+  #
+  # the author's call, 2026-09-22: Mistral runs on i04 and Llama is NOT re-run.
+  # The two configurations therefore differ in prompt as well as in model, and
+  # no difference between them can be attributed to the model alone. This is
+  # recorded in the document and beside every number, not buried here.
+  # Forked from train_anchors.prompt (sha d44050df08cb). The six category
+  # definitions are untouched; the task line and the whole output-format section
+  # are replaced. The trailing NOT INSERTED line is a checksum: with only a
+  # fused transcript to read, a formula the model FORGOT would be
+  # indistinguishable from one it judged not discussed, and this project keeps
+  # those apart everywhere else.
+  prompt: |
+    Below is (1) the transcript of part of a university mathematics lecture and
+    (2) a numbered list of the formulas written on the slide that was on screen
+    while that part was spoken.
+
+    The transcript is a human-verified record of what the speaker actually said.
+    It is accurate. It is written as plain lowercase words with no punctuation
+    and no mathematical notation, so a spoken formula appears as ordinary words,
+    for example "x squared plus one" or "the sum from n equals one to infinity".
+
+    The formulas are given as LaTeX only. Work out for yourself how each one
+    would be said aloud, then look for that in the transcript.
+
+    Your task: decide, for EVERY formula in the list, whether the speaker
+    discusses it, and then write the transcript out again with each discussed
+    formula inserted at the point where its mention finishes.
+
+    A formula counts as discussed if any of these hold:
+
+      fully_spoken       the speaker says essentially the whole formula
+
+      partially_spoken   the speaker says part of it, or talks through its
+                         content loosely, without reading it out in full
+
+      fully_spoken_disjoint
+                         as fully_spoken, but delivered in two or more separate
+                         stretches with other talk in between, for example
+                         working through one part of the formula, digressing,
+                         then coming back to the rest
+
+      partially_spoken_disjoint
+                         as partially_spoken, delivered in two or more separate
+                         stretches
+
+      named_reference    the speaker points to it by a name, a number or a label
+                         instead of saying any of its content, for example "by
+                         the corollary", "equation three", "the identity from
+                         last week", "Cauchy's theorem". If any of the content is
+                         actually spoken, it is a spoken type instead, not this.
+
+      deictic_reference  the speaker points at it as an object on the slide
+                         without naming it or saying its content, relying on the
+                         listener seeing it, for example "this formula here", "as
+                         you can see up there", "the one on the right", "that
+                         expression". Again, if any of the content is spoken, use
+                         a spoken type instead.
+
+    Otherwise the formula is not discussed. Headers, labels and leftover
+    fragments usually are not.
+
+    Judge each formula on the evidence in the transcript. Do not lean toward yes
+    or no. If the speech does not support a mention, say not discussed.
+
+    Answer in three parts, in this order.
+
+    First, the numbers of the formulas you did NOT insert, so it is clear they
+    were judged and not forgotten:
+
+    NOT INSERTED: <numbers separated by spaces, or the word none>
+
+    Second, after the word SPANS on its own line, one line for each formula you
+    DID insert, saying which words of the transcript its mention covers:
+
+    SPANS:
+    FORMULA <number>: <start> <end>
+
+    counting the first word of the transcript as 0 and counting only the
+    speaker's words. <start> is the position of the first word of the mention,
+    <end> is the position of its last word PLUS ONE, so <end> minus <start> is
+    the number of words the mention covers.
+
+    Third, after the word TRANSCRIPT on its own line, the whole transcript
+    written out again with the formulas inserted. This part is the answer; the
+    two above are a summary of it.
+
+    TRANSCRIPT:
+      * Copy the speech WORD FOR WORD. Every word of the transcript must
+        appear, in the same order, with the same spelling. Do not paraphrase,
+        do not tidy the wording, do not correct anything that sounds wrong, do
+        not leave anything out and do not add any word of your own. The only
+        thing you add is the formulas. Copy all of it, however long it is.
+      * Insert a discussed formula immediately AFTER the last word of its
+        mention, written between dollar signs, exactly as it appears in the
+        list above: $ ... $. Copy the LaTeX character for character.
+      * The formula is ADDED, never substituted. The spoken words of the
+        mention stay exactly where they are and the formula goes in after
+        them. For example, if the speaker says "t v is equal to lambda v",
+        your answer contains those six words AND then the formula, not the
+        formula instead of them.
+      * Do not write any linking words to make the result read smoothly. It
+        will read oddly, with mathematics sitting inside a sentence, and that
+        is correct.
+      * A formula the speaker does not discuss is simply not inserted anywhere.
+      * Insert each formula at most once, at its first mention.
+      * If the speaker works through a formula at length, deriving it or going
+        through its cases one by one, its mention runs to the end of that
+        working, so the formula goes in after the last word of it, not after
+        the opening words.
+
+    Output those three parts and nothing else. No explanations and no headings
+    other than the two shown.
+
+    Here are worked examples from other lectures, answered in exactly the format
+    asked for above:
+
+    {exemplars}
+
+    Now answer for the one below, in the same three parts and the same order as
+    the examples: NOT INSERTED, then SPANS, then the whole TRANSCRIPT written
+    out again with the discussed formulas inserted. No explanations and no other
+    text.
+
+    Slide formulas:
+    {formulas}
+
+    Transcript:
+    {transcript}
+
+    Answer:
+
+# ---- step 04: WER plumbing dress rehearsal ---------------------------------
+baseline:
+  # Cached Qwen2.5-Omni audio-only runs (dev/test splits, whole corpus) and
+  # the scoring config that produced them. Step 04 must reproduce the cached
+  # split-level WER EXACTLY through the new plumbing before any fusion metric
+  # may be trusted; it then derives the MLS-only baseline from the same cache.
+  omni_results_dir: results/models/qwen2_5_omni
+  scoring_config: configs/audio_bias_qwen25omni.yaml
+  splits: [dev, test]
+  # Window-level WER (concatenated utterances) can only be <= the sum of
+  # per-utterance distances (edit distance is subadditive over concatenation);
+  # the dress rehearsal asserts that and reports the relative difference.
+  # Investigated 2026-07-18: the gap is 2.35% of errors on dev-MLS and is the
+  # expected boundary effect — hyp words shifted across utterance boundaries
+  # (e.g. window MLS-BC0F9-2395500, utts 0253-0255: "my group z mod p z"
+  # appears one utterance late) are double-counted per-utterance (del+ins)
+  # but aligned once at window level. Window-level is the more faithful
+  # quantity for window-sized outputs; 5% is a generous tripwire above the
+  # observed 2.35%.
+  max_window_vs_utt_rel_diff: 0.05
+
+# ---- step 07: the arm scorer ------------------------------------------------
+scoring:
+  arms_dir: results/fusion/arms
+  # An inserted formula is PLACED correctly if its insertion point, mapped
+  # onto the reference word axis via edit-distance alignment, lies within
+  # placement_window_words of its anchor span (step 03). 15 words ~ one
+  # spoken clause either side; the P3 dump control must fail this massively.
+  placement_window_words: 15
+  # "dump score": fraction of inserted formulas sitting in the final
+  # dump_tail_fraction of the output — a cheap second signal for dumping.
+  dump_tail_fraction: 0.10
+  # run-on flag on the STRIPPED text, same convention as the repo's
+  # export_per_utt.py (hyp at least this many words longer than the ref).
+  runon_extra_words: 10
+  # CDM is only consulted for (output, gold) pairs that pass a cheap string
+  # similarity prefilter; below this, pairs are declared non-matching without
+  # rendering. Safe: CDM-equivalent notation variants are near-identical
+  # strings; genuinely different formulas score far below this.
+  cdm_candidate_min_similarity: 0.50
+
+# ---- step 08: P2 cascade fusion (prompt tuning -> freeze -> single run) -----
+p2:
+  model_config: configs/audio_bias_qwen25omni.yaml   # Qwen2.5-Omni-7B, bf16
+  batch_size: 4
+  max_new_tokens: 4096          # truncation is detected and reported per window
+  max_input_tokens: 24000       # hard assert; Omni context guard
+  iteration_budget: 8           # max dev prompt iterations before forced freeze
+  # QUALITY GATES — predefined 2026-07-18 BEFORE any P2 output existed; each
+  # anchored to a measured baseline (see step_07 README). Tuning stops when
+  # all pass on dev (or the budget is spent; then best tradeoff is reported).
+  # Test is run ONCE after freezing and reported as-is.
+  gates:
+    recall_discussed_min: 0.80      # dump control: 1.0 trivially; audio arms: 0
+    placement_acc_min: 0.70         # dump control: 0.066
+    hallucination_rate_max: 0.05    # dump control: 0.0
+    duplication_rate_max: 0.05      # dump control: 0.0
+    dump_tail_frac_max: 0.15        # dump control: 1.0
+    wer_stripped_max: 0.1042        # audio_only dev floor 0.09424 + 1.0 pt
+    runon_rate_max: 0.02            # audio_only dev floor 0.0
+  # Output protocol:
+  #  "rewrite"     = model returns the fused transcript itself (v1-v2; failed:
+  #                  invented LaTeX, rewrote speech)
+  #  "edit_script" = model returns INSERT-AFTER-quote directives, code splices
+  #                  them (v3-v5; speech verbatim by construction, but half
+  #                  the model's "verbatim" quotes don't exist in the text)
+  #  "select_locate" = model ONLY selects which formula numbers are discussed;
+  #                  placement is deterministic: each selected formula is
+  #                  spliced at the best fuzzy match of its spoken form
+  #                  (verbalizer) inside the BACKBONE TRANSCRIPT (never the
+  #                  reference). Speech verbatim + no invented LaTeX + no
+  #                  duplicates all hold by construction.
+  protocol: select_locate
+  # Quote matching for edit_script: exact substring first, else fuzzy with
+  # this minimum similarity; unmatched directives are skipped and counted.
+  quote_min_similarity: 0.85
+  # select_locate: a selected formula is only inserted if its verbalization
+  # matches somewhere in the transcript at >= this similarity (else skipped
+  # and counted — cannot place content the ASR never captured).
+  # 0.45 -> 0.40 at iteration i08 (last budgeted change): the selector already
+  # filters; the placer was discarding 8/290 of its picks.
+  locate_min_similarity: 0.40
+  # The prompt under tuning. Iterations may edit ONLY this block; every run
+  # snapshots it to results/fusion/step_08_p2/iterations.jsonl (audit trail).
+  # {formulas} = numbered list of the slide's formulas (parsed from the slide
+  # OCR by the same $...$ rule as everywhere else — input-side preprocessing).
+  # v1 -> v2 (2026-07-18): v1 gave raw slide text; the model invented its own
+  # LaTeX fragments instead of copying (halluc 0.81), skipped 23/61 windows,
+  # and "fixed" the speech (WER 14.9%).
+  # v2 -> v3 (2026-07-18): v2's copy-list prompt did not stop inline
+  # "mathifying" of every spoken symbol (halluc 0.80, recall 0.10, WER 14.0%).
+  # v3 switches to the edit_script protocol: the model never reproduces the
+  # transcript, so it cannot rewrite speech or invent LaTeX; it only decides
+  # WHICH listed formulas are discussed and WHERE.
+  prompt: |
+    Below is (1) the speech-recognition transcript of part of a university
+    mathematics lecture and (2) a numbered list of the formulas written on
+    the slide that was on screen. The transcript may contain recognition
+    errors; that is expected.
+
+    Your task: decide which of the listed formulas the speaker actually
+    discusses in this transcript. Each formula comes with a rough spoken form
+    to help you spot it. A formula counts as discussed if the speaker reads
+    it out or talks through its content, even loosely, partially, or with
+    recognition errors. Most real formulas on a slide are discussed at some
+    point; only headers, labels and leftover fragments are not.
+
+    IMPORTANT: if you are unsure whether a formula is discussed, INCLUDE it.
+    Leaving out a discussed formula is a serious error; including a doubtful
+    one is acceptable.
+
+    Answer with one single line in this exact format:
+    DISCUSSED: <the numbers of all discussed formulas, separated by spaces>
+    If none are discussed, answer exactly: DISCUSSED: NONE
+    No explanations.
+
+    Slide formulas:
+    {formulas}
+
+    Transcript:
+    {transcript}

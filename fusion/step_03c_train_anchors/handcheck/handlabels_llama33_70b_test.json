@@ -1,0 +1,2039 @@
+{
+ "run_tag": "llama33_70b/test",
+ "protocol": "post_edited",
+ "n_discussed_without_anchor": 0,
+ "n_discussed_bare_verdict": 0,
+ "n_discussed_end_only": 123,
+ "n_discussed_without_match_type": 122,
+ "n_discussed_start_only": 0,
+ "n_zero_width_start_dropped": 0,
+ "annotator": "the author",
+ "split": "test",
+ "source_docx": "anchors_llm_fused_test.docx",
+ "window_list": "fusion/step_03_llm_ground_truth_anchors/handcheck/sample_test.json",
+ "spec": "specs/2026-09-17-llm-train-anchors/",
+ "match_types": [
+  "fully_spoken",
+  "partially_spoken",
+  "fully_spoken_disjoint",
+  "partially_spoken_disjoint",
+  "named_reference",
+  "deictic_reference",
+  "none"
+ ],
+ "n_windows": 32,
+ "n_formulas": 323,
+ "n_discussed": 177,
+ "normalisations": {
+  "match_type_lowercased": {
+   "Fully_spoken_disjoint": 1,
+   "Partially_spoken": 7,
+   "Fully_spoken": 2
+  },
+  "not_discussed_written_as": "match_type \"none\", anchors null"
+ },
+ "windows": {
+  "MLS-A74A9-0391450": [
+   {
+    "discussed": true,
+    "match_type": "fully_spoken_disjoint",
+    "anchor_start": 73,
+    "anchor_end": 122
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-A74A9-0560450": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken_disjoint",
+    "anchor_start": 40,
+    "anchor_end": 295
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 146,
+    "anchor_end": 295
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 49,
+    "anchor_end": 68
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 82,
+    "anchor_end": 120
+   }
+  ],
+  "MLS-A74A9-0878450": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 110,
+    "anchor_end": 138
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 291,
+    "anchor_end": 295
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 52,
+    "anchor_end": 57
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 154,
+    "anchor_end": 158
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 216,
+    "anchor_end": 225
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 48,
+    "anchor_end": 102
+   }
+  ],
+  "MLS-A74A9-0994450": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 176,
+    "anchor_end": 201
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 48,
+    "anchor_end": 57
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 30,
+    "anchor_end": 43
+   }
+  ],
+  "MLS-A74A9-1065450": [
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 59,
+    "anchor_end": 65
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 43,
+    "anchor_end": 52
+   }
+  ],
+  "MLS-E7B23-0410000": [
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 130,
+    "anchor_end": 145
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 115,
+    "anchor_end": 127
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 188,
+    "anchor_end": 205
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 254,
+    "anchor_end": 266
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 115,
+    "anchor_end": 118
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-E7B23-0566000": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 204,
+    "anchor_end": 206
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 1,
+    "anchor_end": 5
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 85,
+    "anchor_end": 123
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 148,
+    "anchor_end": 153
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 222,
+    "anchor_end": 228
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 247,
+    "anchor_end": 252
+   }
+  ],
+  "MLS-E7B23-0570000": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 7,
+    "anchor_end": 8
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-E7B23-0670450": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 8,
+    "anchor_end": 21
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 28,
+    "anchor_end": 31
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 56,
+    "anchor_end": 67
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 137,
+    "anchor_end": 148
+   }
+  ],
+  "MLS-E7B23-0788455": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 55,
+    "anchor_end": 68
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 83,
+    "anchor_end": 91
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 49,
+    "anchor_end": 52
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 136,
+    "anchor_end": 148
+   }
+  ],
+  "MLS-E7B23-0978000": [
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 54,
+    "anchor_end": 59
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 23,
+    "anchor_end": 26
+   },
+   {
+    "discussed": true,
+    "match_type": "named_reference",
+    "anchor_start": 251,
+    "anchor_end": 254
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": null,
+    "anchor_end": 276
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 82,
+    "anchor_end": 107
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 190,
+    "anchor_end": 199
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 55,
+    "anchor_end": 63
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 178,
+    "anchor_end": 184
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 223,
+    "anchor_end": 238
+   }
+  ],
+  "MLS-E7B23-1177450": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 354,
+    "anchor_end": 381
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 91,
+    "anchor_end": 99
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 15,
+    "anchor_end": 16
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 163,
+    "anchor_end": 172
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 115,
+    "anchor_end": 122
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 256,
+    "anchor_end": 280
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 40,
+    "anchor_end": 64
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 357,
+    "anchor_end": 369
+   }
+  ],
+  "MLS-E7B23-1350450": [
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 119
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 17
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 52
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 171
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 304
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 270
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 30,
+    "anchor_end": 35
+   }
+  ],
+  "MLS-E7B23-1529000": [
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 190
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 251
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 296
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 182
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 228
+   }
+  ],
+  "MLS-E7B23-1769000": [
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 439
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 137
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 347
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 564
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 594
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 69
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 348
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 408
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 199
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 45
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 84
+   }
+  ],
+  "MLS-E7B23-2291000": [
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 403
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 41
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 84
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 158
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 650
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 1219
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 288
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 300
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 1202
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 1273
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 309
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 323
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 388
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 653
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 880
+   }
+  ],
+  "MLS-E7B23-2364465": [
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 142
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 100
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 88
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 146
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 70
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 73
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 132
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-E7B23-2576000": [
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 120
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 291
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 61
+   }
+  ],
+  "MLS-E7B23-2584000": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-E9A6D-0588450": [
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 436
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 351,
+    "anchor_end": 360
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 272
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 138
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 536
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 343
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 65
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 571
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 419
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-E9A6D-1072450": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 58
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 219
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 271
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 123
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 369
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 69
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 587
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 629
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 744
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 271
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 534
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 644
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 457
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-E9A6D-1090450": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-E9A6D-1984450": [
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 981
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 19
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 194
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 138
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 4
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 19
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-E9A6D-2039450": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 49
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 49
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-E9A6D-2511450": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 451
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 739
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 760
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 904
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 683
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 920
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-E9A6D-2726450": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 271
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 391
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 342
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-ED58D-0510450": [
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 134
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 161
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 446
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 182
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 993
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 470
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 993
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 716
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 446
+   }
+  ],
+  "MLS-ED58D-0768450": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 153
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 604
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 624
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 187
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 491
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 519
+   }
+  ],
+  "MLS-ED58D-1260450": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 568
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 379
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 204
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 747
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-ED58D-1261450": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-ED58D-1772450": [
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 20
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 395
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 740
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 465
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 130
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 17
+   }
+  ],
+  "MLS-ED58D-2191450": [
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 479
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 849
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 600
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 906
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 479
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 734
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 929
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 780
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 159
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 37
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 137
+   },
+   {
+    "discussed": true,
+    "match_type": null,
+    "anchor_start": null,
+    "anchor_end": 711
+   }
+  ]
+ }
+}

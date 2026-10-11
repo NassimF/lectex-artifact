@@ -1,0 +1,2126 @@
+{
+ "run_tag": "llama33_70b/dev_rest",
+ "protocol": "post_edited",
+ "annotator": "the author",
+ "split": "dev",
+ "source_docx": "LLama-ground-truth-dev-rest-complete.docx",
+ "window_list": "fusion/step_03_llm_ground_truth_anchors/handcheck/sample_dev_rest.json",
+ "spec": "specs/2026-09-17-llm-train-anchors/",
+ "match_types": [
+  "fully_spoken",
+  "partially_spoken",
+  "fully_spoken_disjoint",
+  "partially_spoken_disjoint",
+  "named_reference",
+  "deictic_reference",
+  "none"
+ ],
+ "n_windows": 51,
+ "n_formulas": 332,
+ "n_discussed": 203,
+ "normalisations": {
+  "match_type_lowercased": {
+   "Partially_spoken": 18,
+   "Fully_spoken": 19,
+   "Fully_spoken_disjoint": 2,
+   "Named_reference": 1
+  },
+  "not_discussed_written_as": "match_type \"none\", anchors null"
+ },
+ "windows": {
+  "MLS-15DA1-0392000": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 245,
+    "anchor_end": 251
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 190,
+    "anchor_end": 200
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 252,
+    "anchor_end": 262
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 216,
+    "anchor_end": 221
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 308,
+    "anchor_end": 316
+   }
+  ],
+  "MLS-15DA1-0816000": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 93,
+    "anchor_end": 96
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 17,
+    "anchor_end": 23
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 106,
+    "anchor_end": 112
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 140,
+    "anchor_end": 145
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 205,
+    "anchor_end": 210
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-15DA1-1066000": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 66,
+    "anchor_end": 69
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 181,
+    "anchor_end": 187
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 64,
+    "anchor_end": 68
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 45,
+    "anchor_end": 55
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 69,
+    "anchor_end": 79
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 195,
+    "anchor_end": 285
+   }
+  ],
+  "MLS-15DA1-1284000": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 98,
+    "anchor_end": 181
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-15DA1-1472000": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 241,
+    "anchor_end": 246
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 116,
+    "anchor_end": 122
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 42,
+    "anchor_end": 49
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-15DA1-1703000": [
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 237,
+    "anchor_end": 246
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 38,
+    "anchor_end": 51
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 63,
+    "anchor_end": 67
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 82,
+    "anchor_end": 191
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 257,
+    "anchor_end": 272
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 293,
+    "anchor_end": 310
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 293,
+    "anchor_end": 296
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-15DA1-1924000": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 52,
+    "anchor_end": 57
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 35,
+    "anchor_end": 40
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-15DA1-2281000": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 317,
+    "anchor_end": 328
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 338,
+    "anchor_end": 485
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 329,
+    "anchor_end": 331
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 486,
+    "anchor_end": 489
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 499,
+    "anchor_end": 504
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-15DA1-2524000": [
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 249,
+    "anchor_end": 261
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 175,
+    "anchor_end": 180
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 29,
+    "anchor_end": 41
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken_disjoint",
+    "anchor_start": 111,
+    "anchor_end": 261
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 283,
+    "anchor_end": 287
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 28,
+    "anchor_end": 31
+   }
+  ],
+  "MLS-2A8E1-0197450": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 55,
+    "anchor_end": 56
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-2A8E1-0383450": [
+   {
+    "discussed": true,
+    "match_type": "fully_spoken_disjoint",
+    "anchor_start": 199,
+    "anchor_end": 272
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 312,
+    "anchor_end": 319
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 64,
+    "anchor_end": 73
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 143,
+    "anchor_end": 146
+   }
+  ],
+  "MLS-2A8E1-0519450": [
+   {
+    "discussed": true,
+    "match_type": "fully_spoken_disjoint",
+    "anchor_start": 90,
+    "anchor_end": 221
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 40,
+    "anchor_end": 51
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 9,
+    "anchor_end": 15
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 19,
+    "anchor_end": 28
+   }
+  ],
+  "MLS-2A8E1-0544450": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 31,
+    "anchor_end": 54
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 1,
+    "anchor_end": 5
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-2A8E1-0776450": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 19,
+    "anchor_end": 170
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 196,
+    "anchor_end": 205
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 292,
+    "anchor_end": 305
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 333,
+    "anchor_end": 368
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 373,
+    "anchor_end": 418
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-2A8E1-0817450": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 29,
+    "anchor_end": 40
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-2A8E1-0826455": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-2A8E1-0891450": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 94,
+    "anchor_end": 95
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-2A8E1-0990450": [
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 202,
+    "anchor_end": 207
+   }
+  ],
+  "MLS-792FC-0424000": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 197,
+    "anchor_end": 259
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 4,
+    "anchor_end": 35
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 208,
+    "anchor_end": 210
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 305,
+    "anchor_end": 314
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 96,
+    "anchor_end": 126
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 68,
+    "anchor_end": 73
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-792FC-0506000": [
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 52,
+    "anchor_end": 74
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 153,
+    "anchor_end": 160
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 133,
+    "anchor_end": 139
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 43,
+    "anchor_end": 45
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 98,
+    "anchor_end": 132
+   }
+  ],
+  "MLS-792FC-0651000": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 23,
+    "anchor_end": 59
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 179,
+    "anchor_end": 205
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 214,
+    "anchor_end": 244
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 277,
+    "anchor_end": 285
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 245,
+    "anchor_end": 275
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 245,
+    "anchor_end": 275
+   }
+  ],
+  "MLS-792FC-0786000": [
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 118,
+    "anchor_end": 184
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 103,
+    "anchor_end": 110
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 22,
+    "anchor_end": 29
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 122,
+    "anchor_end": 131
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 280,
+    "anchor_end": 317
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 50,
+    "anchor_end": 68
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 245,
+    "anchor_end": 262
+   }
+  ],
+  "MLS-792FC-0933000": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 34,
+    "anchor_end": 45
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 98,
+    "anchor_end": 101
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 123,
+    "anchor_end": 126
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-792FC-1083000": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 149,
+    "anchor_end": 156
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 100,
+    "anchor_end": 108
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 212,
+    "anchor_end": 219
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 203,
+    "anchor_end": 207
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 240,
+    "anchor_end": 252
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 187,
+    "anchor_end": 198
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 57,
+    "anchor_end": 61
+   }
+  ],
+  "MLS-792FC-1227000": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 23,
+    "anchor_end": 38
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 165,
+    "anchor_end": 203
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 224,
+    "anchor_end": 253
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 146,
+    "anchor_end": 151
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 50,
+    "anchor_end": 51
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 80,
+    "anchor_end": 107
+   }
+  ],
+  "MLS-BC0F9-0161000": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 47,
+    "anchor_end": 50
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 164,
+    "anchor_end": 166
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 181,
+    "anchor_end": 193
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 98,
+    "anchor_end": 142
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 193,
+    "anchor_end": 198
+   }
+  ],
+  "MLS-BC0F9-0545000": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 109,
+    "anchor_end": 194
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken_disjoint",
+    "anchor_start": 28,
+    "anchor_end": 77
+   }
+  ],
+  "MLS-BC0F9-0729500": [
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 23,
+    "anchor_end": 31
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 33,
+    "anchor_end": 41
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 100,
+    "anchor_end": 252
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 82,
+    "anchor_end": 89
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 54,
+    "anchor_end": 67
+   }
+  ],
+  "MLS-BC0F9-1017450": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 181,
+    "anchor_end": 194
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 207,
+    "anchor_end": 315
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-BC0F9-1277450": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 59,
+    "anchor_end": 73
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 206,
+    "anchor_end": 217
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 173,
+    "anchor_end": 188
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 5,
+    "anchor_end": 14
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 21,
+    "anchor_end": 26
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 186,
+    "anchor_end": 348
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 140,
+    "anchor_end": 180
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 30,
+    "anchor_end": 40
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-BC0F9-1439450": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 25,
+    "anchor_end": 30
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 112,
+    "anchor_end": 113
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 47,
+    "anchor_end": 51
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 37,
+    "anchor_end": 42
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 118,
+    "anchor_end": 122
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 57,
+    "anchor_end": 97
+   }
+  ],
+  "MLS-BC0F9-1622500": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 68,
+    "anchor_end": 74
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 155,
+    "anchor_end": 172
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 134,
+    "anchor_end": 143
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 182,
+    "anchor_end": 187
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 144,
+    "anchor_end": 152
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 173,
+    "anchor_end": 176
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 9,
+    "anchor_end": 12
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 108,
+    "anchor_end": 119
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 122,
+    "anchor_end": 131
+   }
+  ],
+  "MLS-BC0F9-1821450": [
+   {
+    "discussed": true,
+    "match_type": "fully_spoken_disjoint",
+    "anchor_start": 100,
+    "anchor_end": 249
+   }
+  ],
+  "MLS-BC0F9-1948000": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 14,
+    "anchor_end": 34
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 63,
+    "anchor_end": 73
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 88,
+    "anchor_end": 117
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 209,
+    "anchor_end": 218
+   }
+  ],
+  "MLS-BC0F9-2104450": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 35,
+    "anchor_end": 41
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 56,
+    "anchor_end": 68
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 87,
+    "anchor_end": 169
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 185,
+    "anchor_end": 213
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 229,
+    "anchor_end": 240
+   }
+  ],
+  "MLS-BC0F9-2247450": [
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 42,
+    "anchor_end": 56
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 100,
+    "anchor_end": 203
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 15,
+    "anchor_end": 38
+   }
+  ],
+  "MLS-BC0F9-2545450": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 39,
+    "anchor_end": 48
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 58,
+    "anchor_end": 232
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-C00E5-0050450": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-C00E5-0155450": [
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 107,
+    "anchor_end": 154
+   }
+  ],
+  "MLS-C00E5-0252450": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 32,
+    "anchor_end": 53
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 184,
+    "anchor_end": 187
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 134,
+    "anchor_end": 143
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 121,
+    "anchor_end": 126
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 89,
+    "anchor_end": 99
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 170,
+    "anchor_end": 177
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 112,
+    "anchor_end": 116
+   }
+  ],
+  "MLS-C00E5-0302450": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 37,
+    "anchor_end": 39
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 109,
+    "anchor_end": 112
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-C00E5-0338450": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 24,
+    "anchor_end": 29
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 6,
+    "anchor_end": 9
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-C00E5-0834450": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken_disjoint",
+    "anchor_start": 284,
+    "anchor_end": 327
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 406,
+    "anchor_end": 414
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 231,
+    "anchor_end": 265
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 422,
+    "anchor_end": 429
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 171,
+    "anchor_end": 210
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 23,
+    "anchor_end": 68
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 381,
+    "anchor_end": 394
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 137,
+    "anchor_end": 142
+   }
+  ],
+  "MLS-C00E5-0938450": [
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 145,
+    "anchor_end": 149
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 14,
+    "anchor_end": 15
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 248,
+    "anchor_end": 250
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 129,
+    "anchor_end": 139
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 157,
+    "anchor_end": 168
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-FB9EE-0386000": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 46,
+    "anchor_end": 51
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   }
+  ],
+  "MLS-FB9EE-0516000": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 120,
+    "anchor_end": 130
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 287,
+    "anchor_end": 294
+   }
+  ],
+  "MLS-FB9EE-0604000": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 134,
+    "anchor_end": 162
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 87,
+    "anchor_end": 94
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 15,
+    "anchor_end": 25
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 173,
+    "anchor_end": 194
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 32,
+    "anchor_end": 51
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 110,
+    "anchor_end": 112
+   }
+  ],
+  "MLS-FB9EE-1046000": [
+   {
+    "discussed": true,
+    "match_type": "named_reference",
+    "anchor_start": 328,
+    "anchor_end": 344
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 73,
+    "anchor_end": 79
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 263,
+    "anchor_end": 321
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 377,
+    "anchor_end": 381
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": false,
+    "match_type": "none",
+    "anchor_start": null,
+    "anchor_end": null
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 354,
+    "anchor_end": 365
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 107,
+    "anchor_end": 194
+   }
+  ],
+  "MLS-FB9EE-1139000": [
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 31,
+    "anchor_end": 34
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 60,
+    "anchor_end": 144
+   }
+  ],
+  "MLS-FB9EE-1319000": [
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 45,
+    "anchor_end": 102
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 28,
+    "anchor_end": 33
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 385,
+    "anchor_end": 389
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 114,
+    "anchor_end": 118
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 327,
+    "anchor_end": 367
+   },
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 298,
+    "anchor_end": 308
+   }
+  ],
+  "MLS-FB9EE-1450000": [
+   {
+    "discussed": true,
+    "match_type": "fully_spoken",
+    "anchor_start": 99,
+    "anchor_end": 101
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 93,
+    "anchor_end": 96
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 86,
+    "anchor_end": 246
+   },
+   {
+    "discussed": true,
+    "match_type": "partially_spoken",
+    "anchor_start": 86,
+    "anchor_end": 168
+   }
+  ]
+ }
+}

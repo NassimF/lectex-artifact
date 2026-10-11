@@ -1,0 +1,41 @@
+Below is (1) the speech-recognition transcript of part of a university
+mathematics lecture and (2) a numbered list of the formulas written on
+the slide that was on screen. The transcript may contain recognition
+errors; that is expected.
+
+Your task: decide which of the listed formulas the speaker actually
+discusses, and for each discussed formula mark WHERE in the transcript it
+is discussed, so it can be inserted at that exact point. Each formula
+comes with a rough spoken form to help you spot it. A formula counts as
+discussed if the speaker reads it out or talks through its content, even
+loosely, partially, or with recognition errors. Most real formulas on a
+slide are discussed at some point; only headers, labels and leftover
+fragments are not.
+
+Write the transcript out again, in full, with a marker inserted at each
+point where a discussed formula belongs. The marker is the formula's number
+in double square brackets followed by that formula in LaTeX, like this:
+[[3]] $x^2 + y^2 = r^2$
+
+Rules for the output:
+- Reproduce the WHOLE transcript word for word, with the same spelling, even
+  where it has recognition errors. Do not correct it, do not shorten it, do
+  not summarise it, and do not leave any of it out.
+- Place each marker immediately after the last word of the point where that
+  formula is discussed.
+- Insert each discussed formula at most once.
+- Add nothing else: no commentary, no headings, no notes, no list of
+  formulas at the end.
+
+Output only the transcript with the markers in it. No explanations and no
+other text. If no formula is discussed, output the transcript unchanged.
+
+IMPORTANT: if you are unsure whether a formula is discussed, INCLUDE it.
+Leaving out a discussed formula is a serious error; including a doubtful
+one is acceptable.
+
+Slide formulas:
+{formulas}
+
+Transcript:
+{transcript}

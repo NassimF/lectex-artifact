@@ -1,0 +1,3123 @@
+{
+ "generated_at": "2026-10-10T05:03:12",
+ "what_this_is": "ABLATION of the quote-resolution step. Same model, same transcript, same candidates, same windows, same labels, same tolerance, same scorer as qwen32b_quote15; the model splices the formulas itself and no quotation is resolved. NOTHING FROM THIS GOES IN THE PAPER (the author, 2026-10-10).",
+ "ablates": "qwen32b_quote15",
+ "model": "Qwen/Qwen2.5-32B-Instruct",
+ "prompt_sha256_12": "ce15440e05e3",
+ "prompt": "Below is (1) the speech-recognition transcript of part of a university\nmathematics lecture and (2) a numbered list of the formulas written on\nthe slide that was on screen. The transcript may contain recognition\nerrors; that is expected.\n\nYour task: decide which of the listed formulas the speaker actually\ndiscusses, and for each discussed formula mark WHERE in the transcript it\nis discussed, so it can be inserted at that exact point. Each formula\ncomes with a rough spoken form to help you spot it. A formula counts as\ndiscussed if the speaker reads it out or talks through its content, even\nloosely, partially, or with recognition errors. Most real formulas on a\nslide are discussed at some point; only headers, labels and leftover\nfragments are not.\n\nWrite the transcript out again, in full, with a marker inserted at each\npoint where a discussed formula belongs. The marker is the formula's number\nin double square brackets followed by that formula in LaTeX, like this:\n[[3]] $x^2 + y^2 = r^2$\n\nRules for the output:\n- Reproduce the WHOLE transcript word for word, with the same spelling, even\n  where it has recognition errors. Do not correct it, do not shorten it, do\n  not summarise it, and do not leave any of it out.\n- Place each marker immediately after the last word of the point where that\n  formula is discussed.\n- Insert each discussed formula at most once.\n- Add nothing else: no commentary, no headings, no notes, no list of\n  formulas at the end.\n\nOutput only the transcript with the markers in it. No explanations and no\nother text. If no formula is discussed, output the transcript unchanged.\n\nIMPORTANT: if you are unsure whether a formula is discussed, INCLUDE it.\nLeaving out a discussed formula is a serious error; including a doubtful\none is acceptable.\n\nSlide formulas:\n{formulas}\n\nTranscript:\n{transcript}\n",
+ "placement": {
+  "n_placed": 178,
+  "n_correct": 80,
+  "precision_over_placed": 0.4494,
+  "recall_over_placeable": 0.2847,
+  "recall_over_discussed": 0.1905,
+  "f1": 0.3486,
+  "median_abs_error_words": 26.0,
+  "error_quartiles": [
+   2.0,
+   26.0,
+   122.5
+  ],
+  "n_within_20_words": 88,
+  "n_beyond_100_words": 46,
+  "by_split": {
+   "dev": {
+    "n_placed": 111,
+    "n_correct": 50,
+    "precision": 0.4505
+   },
+   "test": {
+    "n_placed": 67,
+    "n_correct": 30,
+    "precision": 0.4478
+   }
+  },
+  "tolerance_words": 15,
+  "n_placeable": 281,
+  "n_discussed": 420
+ },
+ "speech": {
+  "n_words_deleted": 5,
+  "n_windows_altered": 3,
+  "n_windows": 93,
+  "median_copy_coverage": 1.0,
+  "our_words_total": 34719,
+  "note": "Zero by construction under both protocols in the fusion table, since the placer never rewrites speech. Live here. A row that places better while deleting speech is a trade for this project's deliverable, not a win."
+ },
+ "recovery": {
+  "marker": 216,
+  "unknown_number": 0,
+  "duplicate_marker": 6,
+  "latex_without_marker": 0,
+  "unmappable": 0
+ },
+ "latex_fidelity": {
+  "n_exact": 157,
+  "n_altered": 21,
+  "note": "Measured separately because the marker already settles identity. In the September experiment this comparison WAS the identity test, and it made the same three formulas count as both forgotten and invented."
+ },
+ "runaway": {
+  "n_windows": 1,
+  "median_tail_words": 0,
+  "max_tail_words": 1
+ },
+ "run": {
+  "n_windows": 93,
+  "n_truncated": 0,
+  "n_stopped_on_loop": 0,
+  "wall_clock_s": 3984.3,
+  "decoding": {
+   "strategy": "greedy",
+   "do_sample": false,
+   "seed": 1234,
+   "max_new_tokens": 4096
+  }
+ },
+ "circularity": {
+  "agrees": {
+   "correct": 43,
+   "n": 62,
+   "accuracy": 0.6935
+  },
+  "disagrees": {
+   "correct": 24,
+   "n": 78,
+   "accuracy": 0.3077
+  },
+  "swing": 0.3858,
+  "threshold": 0.8,
+  "note": "A configuration that does not quote cannot reproduce the draft's phrasing, so its swing between the halves is difficulty alone. This is a third such configuration beside placer_control and qwen32b, which are the two the published difficulty baseline of +27.8 points averages."
+ },
+ "buckets": {
+  "scored": 178,
+  "not_placed": 103
+ },
+ "scored_rows": [
+  {
+   "window_id": "MLS-15DA1-0564000",
+   "gold_index": 6,
+   "split": "dev",
+   "gold_latex": "\\lambda",
+   "our_latex": "\\[\\begin{align*}&\\text{Let}T:V\\to V\\text{be a linear transformation of}c\\text{vector space}V\\text{over}R.\\\\&\\text{DEF:}A\\text{vector}\\underline{\\nu}\\in V\\text{is an eigenvector of}T\\text{if}T_{\\underline{\\nu}}=\\lambda\\underline{\\nu}\\text{for some}\\underline{\\nu}\\in R.\\\\&\\quad\\lambda\\in R\\text{is an eigenvalue of}T\\text{if}T_{\\underline{\\nu}}=\\lambda\\underline{\\nu}\\text{for some}\\underline{\\nu}\\in U\\setminus\\{0\\}.\\\\&\\text{Prop:}\\lambda\\text{is an eigenvalue of}T\\Leftrightarrow\\operatorname{Ker}(T-x_{1})\\neq\\varnothing\\tag{c=identity transformation}\\\\\\quad\\text{Percef:}\\lambda\\text{is eigenvalue of}T\\Leftrightarrow T_{\\underline{\\nu}}=\\lambda\\underline{\\nu}\\text{for some}\\underline{\\nu}\\neq0\\\\&\\quad\\iff(T-x_{1})\\underline{\\nu}=\\varnothing\\text{for some}\\underline{\\nu}\\neq0.\\\\&\\quad\\iff\\operatorname{Ker}(T-x_{1})\\neq\\{\\varnothing\\}.\\end{align*}\\]",
+   "model_latex": "$\\[\\begin{align*}&\\text{Let}T:V\\to V\\text{be a linear transformation of}c\\text{vector space}V\\text{over}R.\\\\&\\text{DEF:}A\\text{vector}\\underline{\\nu}\\in V\\text{is an eigenvector of}T\\text{if}T_{\\underline{\\nu}}=\\lambda\\underline{\\nu}\\text{for some}\\underline{\\nu}\\in R.\\\\&\\quad\\lambda\\in R\\text{is an eigenvalue of}T\\text{if}T_{\\underline{\\nu}}=\\lambda\\underline{\\nu}\\text{for some}\\underline{\\nu}\\in U\\setminus\\{0\\}.\\\\&\\text{Prop:}\\lambda\\text{is an eigenvalue of}T\\Leftrightarrow\\operatorname{Ker}(T-x_{1})\\neq\\varnothing\\tag{c=identity transformation}\\\\\\quad\\text{Percef:}\\lambda\\text{is eigenvalue of}T\\Leftrightarrow T_{\\underline{\\nu}}=\\lambda\\underline{\\nu}\\text{for some}\\underline{\\nu}\\neq0\\\\&\\quad\\iff(T-x_{1})\\underline{\\nu}=\\varnothing\\text{for some}\\underline{\\nu}\\neq0.\\\\&\\quad\\iff\\operatorname{Ker}(T-x_{1})\\neq\\{\\varnothing\\}.\\end{align*}\\]$",
+   "placed_at": 245,
+   "anchor": [
+    27,
+    27
+   ],
+   "abs_error_words": 218,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-15DA1-1066000",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "A, B",
+   "our_latex": "\\[\\begin{align*}DEF&The~characteristic~polynomial~of~A\\in M_{n}(R)~is~\\mathcal{X}_{A}(t)=\\det(A-tI_{n})\\\\The~characteristic~polynomial~of~T:V\\to V~is~\\mathcal{X}_{T}(t)=\\mathcal{X}_{A}(t)~for~some~means~A\\\\Nb(t):~\\mathcal{X}_{T}(t)~is~well-defined:~If~A,B~represent~T~web~different~bases,~then~B=P^{\\prime}AP\\\\~\\mathcal{X}_{B}(t)=\\det(B-tI_{n})=\\det(P^{-1}AP-tI_{n})\\\\&=\\det(P^{-1}(A-tI_{n})P)\\\\&=\\det(A-tI_{n})=\\mathcal{X}_{A}(t).\\end{align*}\\]",
+   "model_latex": "\\[\\begin{align*}DEF&The~characteristic~polynomial~of~A\\in M_{n}(R)~is~\\mathcal{X}_{A}(t)=\\det(A-tI_{n})\\\\The~characteristic~polynomial~of~T:V\\to V~is~\\mathcal{X}_{T}(t)=\\mathcal{X}_{A}(t)~for~some~means~A\\\\Nb(t):~\\mathcal{X}_{T}(t)~is~well-defined:~If~A,B~represent~T~web~different~bases,~then~B=P^{\\prime}AP\\\\~\\mathcal{X}_{B}(t)=\\det(B-tI_{n})=\\det(P^{-1}AP-tI_{n})\\\\&=\\det(P^{-1}(A-tI_{n})P)\\\\&=\\det(A-tI_{n})=\\mathcal{X}_{A}(t).\\end{align*}\\]",
+   "placed_at": 55,
+   "anchor": [
+    70,
+    70
+   ],
+   "abs_error_words": 15,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-15DA1-1703000",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "1, \\cos \\theta \\pm i \\sin \\theta",
+   "our_latex": "\\[\\begin{align*}Matrix of T:\\quad A&=\\begin{pmatrix}\\cos\\theta&\\sin\\theta&0\\\\\\sin\\theta&\\cos\\theta&0\\\\0&0&1\\end{pmatrix}\\\\X_{A}(t)&=\\det\\begin{pmatrix}\\cos\\theta-t&-\\sin\\theta&0\\\\\\sin\\theta&\\cos\\theta-t&0\\\\0&0&1-t\\end{pmatrix}=\\begin{pmatrix}1-t\\end{pmatrix}\\left(\\left(\\cos\\theta-t\\right)^{2}+\\left(\\sin\\theta\\right)^{2}\\right)\\\\&=1-t\\left(t^{2}-2t\\cos\\theta+1\\right).\\\\Res\\alpha_{s}&\\alpha_{A}(t)\\text{are}1,\\cos\\theta\\pm i\\sin\\theta\\\\&\\therefore p\\sin\\theta\\neq0\\pmod{\\theta\\neq\\pi,0}\\text{for}1\\text{is the only eigenvalue over}R\\\\&p\\theta=\\pi\\text{for}1,\\cos\\theta=-1\\text{are the象values.}\\end{align*}\\]",
+   "model_latex": "$Matrix of T:\\quad A=\\begin{pmatrix}\\cos\\theta&\\sin\\theta&0\\\\\\sin\\theta&\\cos\\theta&0\\\\0&0&1\\end{pmatrix}$",
+   "placed_at": 102,
+   "anchor": [
+    243,
+    243
+   ],
+   "abs_error_words": 141,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-15DA1-1703000",
+   "gold_index": 4,
+   "split": "dev",
+   "gold_latex": "X_{A}(t)",
+   "our_latex": "\\[\\begin{align*}Matrix of T:\\quad A&=\\begin{pmatrix}\\cos\\theta&\\sin\\theta&0\\\\\\sin\\theta&\\cos\\theta&0\\\\0&0&1\\end{pmatrix}\\\\X_{A}(t)&=\\det\\begin{pmatrix}\\cos\\theta-t&-\\sin\\theta&0\\\\\\sin\\theta&\\cos\\theta-t&0\\\\0&0&1-t\\end{pmatrix}=\\begin{pmatrix}1-t\\end{pmatrix}\\left(\\left(\\cos\\theta-t\\right)^{2}+\\left(\\sin\\theta\\right)^{2}\\right)\\\\&=1-t\\left(t^{2}-2t\\cos\\theta+1\\right).\\\\Res\\alpha_{s}&\\alpha_{A}(t)\\text{are}1,\\cos\\theta\\pm i\\sin\\theta\\\\&\\therefore p\\sin\\theta\\neq0\\pmod{\\theta\\neq\\pi,0}\\text{for}1\\text{is the only eigenvalue over}R\\\\&p\\theta=\\pi\\text{for}1,\\cos\\theta=-1\\text{are the象values.}\\end{align*}\\]",
+   "model_latex": "$Matrix of T:\\quad A=\\begin{pmatrix}\\cos\\theta&\\sin\\theta&0\\\\\\sin\\theta&\\cos\\theta&0\\\\0&0&1\\end{pmatrix}$",
+   "placed_at": 102,
+   "anchor": [
+    66,
+    66
+   ],
+   "abs_error_words": 36,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-15DA1-1703000",
+   "gold_index": 9,
+   "split": "dev",
+   "gold_latex": "\\theta=\\pi",
+   "our_latex": "\\[\\begin{align*}Matrix of T:\\quad A&=\\begin{pmatrix}\\cos\\theta&\\sin\\theta&0\\\\\\sin\\theta&\\cos\\theta&0\\\\0&0&1\\end{pmatrix}\\\\X_{A}(t)&=\\det\\begin{pmatrix}\\cos\\theta-t&-\\sin\\theta&0\\\\\\sin\\theta&\\cos\\theta-t&0\\\\0&0&1-t\\end{pmatrix}=\\begin{pmatrix}1-t\\end{pmatrix}\\left(\\left(\\cos\\theta-t\\right)^{2}+\\left(\\sin\\theta\\right)^{2}\\right)\\\\&=1-t\\left(t^{2}-2t\\cos\\theta+1\\right).\\\\Res\\alpha_{s}&\\alpha_{A}(t)\\text{are}1,\\cos\\theta\\pm i\\sin\\theta\\\\&\\therefore p\\sin\\theta\\neq0\\pmod{\\theta\\neq\\pi,0}\\text{for}1\\text{is the only eigenvalue over}R\\\\&p\\theta=\\pi\\text{for}1,\\cos\\theta=-1\\text{are the象values.}\\end{align*}\\]",
+   "model_latex": "$Matrix of T:\\quad A=\\begin{pmatrix}\\cos\\theta&\\sin\\theta&0\\\\\\sin\\theta&\\cos\\theta&0\\\\0&0&1\\end{pmatrix}$",
+   "placed_at": 102,
+   "anchor": [
+    292,
+    292
+   ],
+   "abs_error_words": 190,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-15DA1-1851000",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "A, B \\in M_{n}(\\mathbb{R})",
+   "our_latex": "\\[\\begin{align*}&= (1-t)(t-2t\\cos\\theta+1).\\\\ \\text{Reets of} X_{n}(t)&\\text{are}1,\\cos\\theta\\pm i\\sin\\theta\\\\ &\\therefore f\\sin\\theta\\neq0(\\theta\\neq\\pi,\\theta)\\text{for}1\\text{is the only beyond one over}R\\\\ &f\\otimes-\\pi\\text{for}1,\\cos\\theta=-1\\text{are the values.}\\\\ \\text{Recall:} \\text{Trace of a matrix} \\quad T(A)&=\\sum_{i=1}^{n}a_{ii}\\quad(\\text{sum of diagonal elements}).\\\\ \\text{Lemma:} \\quad T(AB)&=\\operatorname{Tr}(BA)\\text{for all} A,B\\in M_{n}(\\mathbb{R}).\\\\ \\text{Proces:} \\quad T(AB)&=\\sum_{j}(AB)_{ji}=\\sum_{i}\\left(\\sum_{j}a_{ij}b_{ji}\\right)\\\\&=\\sum_{j}\\left(\\sum_{i}b_{ji}a_{ij}\\right)\\\\&=\\operatorname{Tr}(BA).\\end{align*}\\]",
+   "model_latex": "$\\text{Trace of a matrix} \\quad T(A)=\\sum_{i=1}^{n}a_{ii}\\quad(\\text{sum of diagonal elements}).$",
+   "placed_at": 55,
+   "anchor": [
+    71,
+    71
+   ],
+   "abs_error_words": 16,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-15DA1-2281000",
+   "gold_index": 4,
+   "split": "dev",
+   "gold_latex": "b_{i j}",
+   "our_latex": "\\[\\begin{align*}P_{ROOF}:\\quad X_{A}(0)&=det(A)\\quad\\text{so}\\quad det(A)\\quad\\text{is constant term.} \\\\X_{A}(t)&=det(B)\\quad\\text{where}\\quad B=\\begin{pmatrix}a_{1}-t&a_{12}&\\cdots&a_{nn}\\\\a_{21}&a_{22}-t&\\cdots&\\vdots\\\\\\vdots&\\ddots&\\ddots&\\vdots\\\\a_{n1}&\\cdots&a_{nn}&a_{nn-t}\\end{pmatrix}\\\\&=\\sum_{G\\in S_{n}}Sign(G)b_{1(G)}\\cdots b_{n(G)}.\\\\b_{ij}&\\text{doesn't depend on}t\\notin j\\\\b_{ij}&\\text{is a polynomial of degree}1\\text{in}t\\neq i=j.\\end{align*}\\]",
+   "model_latex": "$\\[\\begin{align*}P_{ROOF}:\\quad X_{A}(0)&=det(A)\\quad\\text{so}\\quad det(A)\\quad\\text{is constant term.} \\\\X_{A}(t)&=det(B)\\quad\\text{where}\\quad B=\\begin{pmatrix}a_{1}-t&a_{12}&\\cdots&a_{nn}\\\\a_{21}&a_{22}-t&\\cdots&\\vdots\\\\\\vdots&\\ddots&\\ddots&\\vdots\\\\a_{n1}&\\cdots&a_{nn}&a_{nn-t}\\end{pmatrix}\\\\&=\\sum_{G\\in S_{n}}Sign(G)b_{1(G)}\\cdots b_{n(G)}.\\\\b_{ij}&\\text{doesn't depend on}t\\notin j\\\\b_{ij}&\\text{is a polynomial of degree}1\\text{in}t\\neq i=j.\\end{align*}\\]$",
+   "placed_at": 323,
+   "anchor": [
+    466,
+    466
+   ],
+   "abs_error_words": 143,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-15DA1-2524000",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "(-1)^{n}",
+   "our_latex": "\\[\\begin{align*}&by~is~a~polynomial~of~degree~1~in~t~=~0.\\\\&\\therefore~b_{160}---b_{n60}~=~a~polynomial~of~degree~at~most~\\#\\{i:s(i)=i\\}\\\\&\\quad i~has~n~fixed~points\\\\&\\quad6\\neq i~has~at~most~n-2~fixed~points.\\\\&X_{n}(t)=\\prod_{i=1}^{n}b_{ii}~+~(Poly~of~degree~\\{n-2\\}).\\\\&\\quad=\\prod_{i=1}^{n}(a_{ii}-t)~+~(Poly~of~degree~\\{n-2\\})\\\\&\\quad=(-1)^{n}t^{n}+(-1)^{n-1}(\\sum_{i}a_{ii})t^{n-1}+(Poly~of~degree~\\{n-2\\})\\\\&\\quad\\therefore~X_{n}(t)~=~poly~of~degree~n~with~kcd~coeff:(-1)^{n}\\\\&\\quad next~to~lead~coeff:(-1)^{n-1}tr(A)\\\\&\\quad constant~coeff:det(A).\\end{align*}\\]",
+   "model_latex": "\\[\\begin{align*}&by~is~a~polynomial~of~degree~1~in~t~=~0.\\\\&\\therefore~b_{160}---b_{n60}~=~a~polynomial~of~degree~at~most~\\#\\{i:s(i)=i\\}\\\\&\\quad i~has~n~fixed~points\\\\&\\quad6\\neq i~has~at~most~n-2~fixed~points.\\\\&X_{n}(t)=\\prod_{i=1}^{n}b_{ii}~+~(Poly~of~degree~\\{n-2\\}).\\\\&\\quad=\\prod_{i=1}^{n}(a_{ii}-t)~+~(Poly~of~degree~\\{n-2\\})\\\\&\\quad=(-1)^{n}t^{n}+(-1)^{n-1}(\\sum_{i}a_{ii})t^{n-1}+(Poly~of~degree~\\{n-2\\})\\\\&\\quad\\therefore~X_{n}(t)~=~poly~of~degree~n~with~kcd~coeff:(-1)^{n}\\\\&\\quad next~to~lead~coeff:(-1)^{n-1}tr(A)\\\\&\\quad constant~coeff:det(A).\\end{align*}\\]",
+   "placed_at": 308,
+   "anchor": [
+    175,
+    175
+   ],
+   "abs_error_words": 133,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-15DA1-2524000",
+   "gold_index": 10,
+   "split": "dev",
+   "gold_latex": "n-2",
+   "our_latex": "\\[\\begin{align*}&by~is~a~polynomial~of~degree~1~in~t~=~0.\\\\&\\therefore~b_{160}---b_{n60}~=~a~polynomial~of~degree~at~most~\\#\\{i:s(i)=i\\}\\\\&\\quad i~has~n~fixed~points\\\\&\\quad6\\neq i~has~at~most~n-2~fixed~points.\\\\&X_{n}(t)=\\prod_{i=1}^{n}b_{ii}~+~(Poly~of~degree~\\{n-2\\}).\\\\&\\quad=\\prod_{i=1}^{n}(a_{ii}-t)~+~(Poly~of~degree~\\{n-2\\})\\\\&\\quad=(-1)^{n}t^{n}+(-1)^{n-1}(\\sum_{i}a_{ii})t^{n-1}+(Poly~of~degree~\\{n-2\\})\\\\&\\quad\\therefore~X_{n}(t)~=~poly~of~degree~n~with~kcd~coeff:(-1)^{n}\\\\&\\quad next~to~lead~coeff:(-1)^{n-1}tr(A)\\\\&\\quad constant~coeff:det(A).\\end{align*}\\]",
+   "model_latex": "\\[\\begin{align*}&by~is~a~polynomial~of~degree~1~in~t~=~0.\\\\&\\therefore~b_{160}---b_{n60}~=~a~polynomial~of~degree~at~most~\\#\\{i:s(i)=i\\}\\\\&\\quad i~has~n~fixed~points\\\\&\\quad6\\neq i~has~at~most~n-2~fixed~points.\\\\&X_{n}(t)=\\prod_{i=1}^{n}b_{ii}~+~(Poly~of~degree~\\{n-2\\}).\\\\&\\quad=\\prod_{i=1}^{n}(a_{ii}-t)~+~(Poly~of~degree~\\{n-2\\})\\\\&\\quad=(-1)^{n}t^{n}+(-1)^{n-1}(\\sum_{i}a_{ii})t^{n-1}+(Poly~of~degree~\\{n-2\\})\\\\&\\quad\\therefore~X_{n}(t)~=~poly~of~degree~n~with~kcd~coeff:(-1)^{n}\\\\&\\quad next~to~lead~coeff:(-1)^{n-1}tr(A)\\\\&\\quad constant~coeff:det(A).\\end{align*}\\]",
+   "placed_at": 308,
+   "anchor": [
+    25,
+    25
+   ],
+   "abs_error_words": 283,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-2A8E1-0132450",
+   "gold_index": 2,
+   "split": "dev",
+   "gold_latex": "\\infty",
+   "our_latex": "\\[i f\\quad \\mathbb{P}(T_{\\infty}<\\infty)>0\\]",
+   "model_latex": "$i f\\quad \\mathbb{P}(T_{\\infty}<\\infty)>0$",
+   "placed_at": 271,
+   "anchor": [
+    112,
+    112
+   ],
+   "abs_error_words": 159,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-2A8E1-0197450",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "\\infty",
+   "our_latex": "\\[\\begin{array}{l}\\frac{\\text{Thm}}{(\\text{a})}\\text{If}\\quad\\displaystyle\\sum_{i=k}^{\\infty}\\frac{1}{\\lambda_{i}}<\\infty\\text{then}\\mathbb{P}(T_{\\infty}<\\infty)=1\\\\- \\quad \\text{explosion occurs when probability}\\\\(\\text{b})\\text{If}\\quad\\displaystyle\\sum_{i=k}^{\\infty}\\frac{1}{\\lambda_{i}}=\\infty\\text{then}\\mathbb{P}(T_{\\infty}=\\infty)=1\\\\- \\quad \\text{the probability that explosion}\\\\ \\text{occurs is}0.\\end{array}\\]",
+   "model_latex": "$\\[\\begin{array}{l}\\frac{\\text{Thm}}{(\\text{a})}\\text{If}\\quad\\displaystyle\\sum_{i=k}^{\\infty}\\frac{1}{\\lambda_{i}}<\\infty\\text{then}\\mathbb{P}(T_{\\infty}<\\infty)=1\\\\- \\quad \\text{explosion occurs when probability}\\\\(\\text{b})\\text{If}\\quad\\displaystyle\\sum_{i=k}^{\\infty}\\frac{1}{\\lambda_{i}}=\\infty\\text{then}\\mathbb{P}(T_{\\infty}=\\infty)=1\\\\- \\quad \\text{the probability that explosion}\\\\ \\text{occurs is}0.\\end{array}\\]$",
+   "placed_at": 146,
+   "anchor": [
+    56,
+    56
+   ],
+   "abs_error_words": 90,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-2A8E1-0383450",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "\\begin{aligned} \\mathbb{E}\\left[T_{\\infty}\\right]=\\mathbb{E}\\left[\\sum_{i=1}^{\\infty} z_{i}\\right] & =\\sum_{i=1}^{\\infty} \\mathbb{E}\\left[z_{i}\\right] \\\\ & =\\sum_{i=1}^{\\infty} 1 / \\lambda_{i-1} \\\\ & =\\sum_{i=0}^{\\infty} \\frac{1}{\\lambda_{i}} \\end{aligned}",
+   "our_latex": "\\[\\begin{array}{l}\\mathbb{E}[T_{\\infty}]=\\mathbb{E}\\left[\\sum_{i=1}^{\\infty}Z_{i}\\right]=\\sum_{i=1}^{\\infty}\\mathbb{E}[Z_{i}]\\\\=\\sum_{i=1}^{\\infty}\\frac{1}{\\lambda_{i-1}}\\\\=\\sum_{i=0}^{\\infty}\\frac{1}{\\lambda_{i}}\\end{array}\\]",
+   "model_latex": "$\\[\\begin{array}{l}\\mathbb{E}[T_{\\infty}]=\\mathbb{E}\\left[\\sum_{i=1}^{\\infty}Z_{i}\\right]=\\sum_{i=1}^{\\infty}\\mathbb{E}[Z_{i}]\\\\=\\sum_{i=1}^{\\infty}\\frac{1}{\\lambda_{i-1}}\\\\=\\sum_{i=0}^{\\infty}\\frac{1}{\\lambda_{i}}\\end{array}\\]$",
+   "placed_at": 347,
+   "anchor": [
+    265,
+    265
+   ],
+   "abs_error_words": 82,
+   "correct": false,
+   "match_kind": "fully_spoken_disjoint",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-2A8E1-0519450",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "\\begin{aligned} \\mathbb{E}\\left[e^{-T_{\\infty}}\\right] \\leq & \\mathbb{E}\\left[\\exp \\left(-\\sum_{i=1}^{n} z_{i}\\right)\\right] \\\\ = & \\prod_{i=1}^{n} \\mathbb{E}\\left[\\exp \\left(-z_{i}\\right)\\right] \\\\ & \\text { msf of } z_{i}, \\mathbb{E}\\left[e \\theta z_{i}\\right], \\\\ & \\text { evaluated at } \\theta=-1 . \\end{aligned}",
+   "our_latex": "\\[\\begin{array}{l} \\text{For any } n,\\\\ \\mathbb{E}[e^{-T_{0}}]\\leq\\mathbb{E}[\\exp(-\\sum_{i=1}^{n} z_{i})]\\\\ =\\prod_{i=1}^{n}\\mathbb{E}[\\exp(-z_{i})]\\\\ \\uparrow\\\\ \\text{mgf g} z_{i},\\mathbb{E}[e^{0}z_{i}],\\\\ \\text{evaluated at} \\theta = -1. \\end{array}\\]",
+   "model_latex": "\\[\\begin{array}{l} \\text{For any } n,\\\\ \\mathbb{E}[e^{-T_{0}}]\\leq\\mathbb{E}[\\exp(-\\sum_{i=1}^{n} z_{i})]\\\\ =\\prod_{i=1}^{n}\\mathbb{E}[\\exp(-z_{i})]\\\\ \\uparrow\\\\ \\text{mgf g} z_{i},\\mathbb{E}[e^{0}z_{i}],\\\\ \\text{evaluated at} \\theta = -1. \\end{array}\\]",
+   "placed_at": 123,
+   "anchor": [
+    218,
+    218
+   ],
+   "abs_error_words": 95,
+   "correct": false,
+   "match_kind": "fully_spoken_disjoint",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-2A8E1-0544450",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "\\mathbb{E}\\left[\\exp \\left(-z_{i+1}\\right)\\right]=\\frac{\\lambda_{i}}{\\lambda_{i}+1}=\\left(1+1 / \\lambda_{i}\\right)^{-1}",
+   "our_latex": "\\[E[\\exp(-2i+1)]=\\frac{\\lambda_{i}}{\\lambda_{i}+1}=\\left(1+\\frac{1}{\\lambda_{i}}\\right)^{-1}\\]",
+   "model_latex": "$E[\\exp(-2i+1)]=\\frac{\\lambda_{i}}{\\lambda_{i}+1}=\\left(1+\\frac{1}{\\lambda_{i}}\\right)^{-1}$",
+   "placed_at": 49,
+   "anchor": [
+    48,
+    48
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-2A8E1-0776450",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "-\\log \\mathbb{E}\\left[e^{-T_{a}}\\right] \\geqslant \\sum_{i=0}^{\\infty} \\log \\left(1+\\frac{1}{\\lambda_{i}}\\right)",
+   "our_latex": "\\[-\\log\\left[e^{-T a}\\right]\\geq\\sum\\limits_{i=0}^{\\infty}\\log(1+\\frac{1}{\\lambda_{i}})\\]",
+   "model_latex": "$-\\log\\left[e^{-T a}\\right]\\geq\\sum\\limits_{i=0}^{\\infty}\\log(1+\\frac{1}{\\lambda_{i}})$",
+   "placed_at": 167,
+   "anchor": [
+    163,
+    163
+   ],
+   "abs_error_words": 4,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-2A8E1-0776450",
+   "gold_index": 5,
+   "split": "dev",
+   "gold_latex": "\\log \\left(1+\\frac{1}{\\lambda_{i}}\\right) \\geq \\frac{\\log / 2)}{\\lambda_{i}} \\forall i \\geqslant I",
+   "our_latex": "\\[-\\log\\left[e^{-T a}\\right]\\geq\\sum\\limits_{i=0}^{\\infty}\\log(1+\\frac{1}{\\lambda_{i}})\\]",
+   "model_latex": "$-\\log\\left[e^{-T a}\\right]\\geq\\sum\\limits_{i=0}^{\\infty}\\log(1+\\frac{1}{\\lambda_{i}})$",
+   "placed_at": 167,
+   "anchor": [
+    354,
+    354
+   ],
+   "abs_error_words": 187,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-2A8E1-0776450",
+   "gold_index": 6,
+   "split": "dev",
+   "gold_latex": "\\text { - } \\log \\mathbb{E}\\left[e^{-T_{\\infty}}\\right] \\geq \\sum_{i \\geq I} \\frac{\\log (2)}{\\lambda_{i}}",
+   "our_latex": "\\[-\\log\\vert E\\vert e^{-T_{\\infty}}\\geq\\sum_{i\\geq I}\\frac{\\log(i)}{\\lambda i}\\]",
+   "model_latex": "$-\\log\\vert E\\vert e^{-T_{\\infty}}\\geq\\sum_{i\\geq I}\\frac{\\log(i)}{\\lambda i}$",
+   "placed_at": 437,
+   "anchor": [
+    403,
+    403
+   ],
+   "abs_error_words": 34,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-2A8E1-0817450",
+   "gold_index": 4,
+   "split": "dev",
+   "gold_latex": "\\mathbb{E}\\left[e^{-T_{\\infty}}\\right]=0",
+   "our_latex": "\\[E[e^{-T a}]=0\\]",
+   "model_latex": "$E[e^{-T a}]=0$",
+   "placed_at": 44,
+   "anchor": [
+    40,
+    40
+   ],
+   "abs_error_words": 4,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-2A8E1-0891450",
+   "gold_index": 2,
+   "split": "dev",
+   "gold_latex": "P_{n}",
+   "our_latex": "\\[\\text{generation}n,\\text{then}(P_{n})_{n\\geq0}\\text{is}a\\]",
+   "model_latex": "\\[generationn,then(P_{n})_{n\\geq0}is a\\]",
+   "placed_at": 85,
+   "anchor": [
+    85,
+    85
+   ],
+   "abs_error_words": 0,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-2A8E1-0990450",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "s=G(s)",
+   "our_latex": "\\[\\text{non-negative solution of }s=G(s).\\]",
+   "model_latex": "$\\text{non-negative solution of }s=G(s).$",
+   "placed_at": 204,
+   "anchor": [
+    211,
+    211
+   ],
+   "abs_error_words": 7,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0124000",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "[\\boldsymbol{A}, \\boldsymbol{B}]=\\mathrm{i} \\boldsymbol{C}",
+   "our_latex": "\\[(\\boldsymbol{A}-\\mathrm{i}\\boldsymbol{s}_{0}\\boldsymbol{B})\\boldsymbol{\\psi}=0\\]",
+   "model_latex": "$(\\boldsymbol{A}-\\mathrm{i}\\boldsymbol{s}_{0}\\boldsymbol{B})\\boldsymbol{\\psi}=0$",
+   "placed_at": 250,
+   "anchor": [
+    48,
+    48
+   ],
+   "abs_error_words": 202,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0124000",
+   "gold_index": 3,
+   "split": "dev",
+   "gold_latex": "\\boldsymbol{s}_{0},\\left(\\boldsymbol{A}-\\mathrm{i} \\boldsymbol{s}_{0} \\boldsymbol{B}\\right) \\psi=\\mathbf{0}",
+   "our_latex": "\\[(\\boldsymbol{A}-\\mathrm{i}\\boldsymbol{s}_{0}\\boldsymbol{B})\\boldsymbol{\\psi}=0\\]",
+   "model_latex": "$(\\boldsymbol{A}-\\mathrm{i}\\boldsymbol{s}_{0}\\boldsymbol{B})\\boldsymbol{\\psi}=0$",
+   "placed_at": 250,
+   "anchor": [
+    249,
+    249
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0124000",
+   "gold_index": 7,
+   "split": "dev",
+   "gold_latex": "\\|(A-\\mathrm{i} s B) \\psi\\|^{2}=\\mathbb{E}_{\\psi}\\left(A^{2}\\right)+s \\mathbb{E}_{\\psi}(C)+s^{2} \\mathbb{E}_{\\psi}\\left(B^{2}\\right)",
+   "our_latex": "\\[\\begin{align*}\\textcircled{1}(A-\\text{is}B)^{*}(A-\\text{is}B)&=A^{2}+sC+s^{2}B^{2}\\\\\\textcircled{2}\\|(A-\\text{is}B)\\psi\\|^{2}&=\\mathbb{E}_{\\psi}(A^{2})+s\\mathbb{E}_{\\psi}(C)+s^{2}\\mathbb{E}_{\\psi}(B^{2})\\\\\\textcircled{3}\\mathbb{E}_{\\psi}(A^{2})\\mathbb{E}_{\\psi}(B^{2})&\\geq\\frac{1}{4}(\\mathbb{E}_{\\psi}(C))^{2}\\end{align*}\\]",
+   "model_latex": "$\\begin{align*}\\textcircled{1}(A-\\text{is}B)^{*}(A-\\text{is}B)&=A^{2}+sC+s^{2}B^{2}\\\\\\textcircled{2}\\|(A-\\text{is}B)\\psi\\|^{2}&=\\mathbb{E}_{\\psi}(A^{2})+s\\mathbb{E}_{\\psi}(C)+s^{2}\\mathbb{E}_{\\psi}(B^{2})\\\\\\textcircled{3}\\mathbb{E}_{\\psi}(A^{2})\\mathbb{E}_{\\psi}(B^{2})&\\geq\\frac{1}{4}(\\mathbb{E}_{\\psi}(C))^{2}\\end{align*}$",
+   "placed_at": 125,
+   "anchor": [
+    179,
+    179
+   ],
+   "abs_error_words": 54,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0300000",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "\\begin{aligned} (A-\\mathrm{i} s B)^{*}(A-\\mathrm{i} s B) & =(A+\\mathrm{i} s B)(A-\\mathrm{i} s B) \\\\ & =A^{2}-\\mathrm{i} s(A B-B A)+s^{2} B^{2} \\\\ & =A^{2}+s C+s^{2} B^{2} \\end{aligned}",
+   "our_latex": "\\[\\begin{align*}1.\\quad(A-\\text{is}B)^{*}(A-\\text{is}B)&=(A+\\text{is}B)(A-\\text{is}B)\\\\&=A^{2}-\\text{is}(AB-BA)+s^{2}B^{2}\\\\&=A^{2}+sC+s^{2}B^{2}\\end{align*}\\]",
+   "model_latex": "\\[\\begin{align*}1.\\quad(A-\\text{is}B)^{*}(A-\\text{is}B)&=(A+\\text{is}B)(A-\\text{is}B)\\\\&=A^{2}-\\text{is}(AB-BA)+s^{2}B^{2}\\\\&=A^{2}+sC+s^{2}B^{2}\\end{align*}\\]",
+   "placed_at": 84,
+   "anchor": [
+    196,
+    196
+   ],
+   "abs_error_words": 112,
+   "correct": false,
+   "match_kind": "fully_spoken_disjoint",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0300000",
+   "gold_index": 2,
+   "split": "dev",
+   "gold_latex": "\\|(\\boldsymbol{A}-\\mathrm{i} s \\boldsymbol{B}) \\psi\\|^{2} \\geq 0",
+   "our_latex": "\\[\\|(\\boldsymbol{A}-\\mathrm{is}\\boldsymbol{B})\\boldsymbol{\\psi}\\|^{2}\\geq0\\]",
+   "model_latex": "\\[\\|(\\boldsymbol{A}-\\mathrm{is}\\boldsymbol{B})\\boldsymbol{\\psi}\\|^{2}\\geq0\\]",
+   "placed_at": 434,
+   "anchor": [
+    433,
+    433
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0424000",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "0=\\mathbb{E}_{\\psi}\\left(A^{2}\\right)+s_{0} \\mathbb{E}_{\\psi}(C)+s_{0}^{2} \\mathbb{E}_{\\psi}\\left(B^{2}\\right)=\\left\\|\\left(A-\\mathrm{i} s_{0} B\\right) \\psi\\right\\|^{2}",
+   "our_latex": "\\[0=\\mathbb{E}_{\\psi}(\\boldsymbol{A}^{2})+\\boldsymbol{s}_{0}\\mathbb{E}_{\\psi}(\\boldsymbol{C})+\\boldsymbol{s}_{0}^{2}\\mathbb{E}_{\\psi}(\\boldsymbol{B}^{2})=\\|(\\boldsymbol{A}-\\mathrm{i}\\boldsymbol{s}_{0}\\boldsymbol{B})\\boldsymbol{\\psi}\\|^{2}\\]",
+   "model_latex": "$0=\\mathbb{E}_{\\psi}(\\boldsymbol{A}^{2})+\\boldsymbol{s}_{0}\\mathbb{E}_{\\psi}(\\boldsymbol{C})+\\boldsymbol{s}_{0}^{2}\\mathbb{E}_{\\psi}(\\boldsymbol{B}^{2})=\\|(\\boldsymbol{A}-\\mathrm{i}\\boldsymbol{s}_{0}\\boldsymbol{B})\\boldsymbol{\\psi}\\|^{2}$",
+   "placed_at": 234,
+   "anchor": [
+    265,
+    265
+   ],
+   "abs_error_words": 31,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0424000",
+   "gold_index": 2,
+   "split": "dev",
+   "gold_latex": "\\Rightarrow \\mathbb{E}_{\\psi}\\left(A^{2}\\right)+s \\mathbb{E}_{\\psi}(C)+s^{2} \\mathbb{E}_{\\psi}\\left(B^{2}\\right) \\geq 0",
+   "our_latex": "\\[\\bullet\\Rightarrow\\mathbb{E}_{\\psi}(\\boldsymbol{A}^{2})+\\boldsymbol{s}\\mathbb{E}_{\\psi}(\\boldsymbol{C})+\\boldsymbol{s}^{2}\\mathbb{E}_{\\psi}(\\boldsymbol{B}^{2})\\geq0.\\]",
+   "model_latex": "$\\bullet\\Rightarrow\\mathbb{E}_{\\psi}(\\boldsymbol{A}^{2})+\\boldsymbol{s}\\mathbb{E}_{\\psi}(\\boldsymbol{C})+\\boldsymbol{s}^{2}\\mathbb{E}_{\\psi}(\\boldsymbol{B}^{2})\\geq0.$",
+   "placed_at": 47,
+   "anchor": [
+    46,
+    46
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0424000",
+   "gold_index": 3,
+   "split": "dev",
+   "gold_latex": "\\boldsymbol{s}_{0}",
+   "our_latex": "\\[0=\\mathbb{E}_{\\psi}(\\boldsymbol{A}^{2})+\\boldsymbol{s}_{0}\\mathbb{E}_{\\psi}(\\boldsymbol{C})+\\boldsymbol{s}_{0}^{2}\\mathbb{E}_{\\psi}(\\boldsymbol{B}^{2})=\\|(\\boldsymbol{A}-\\mathrm{i}\\boldsymbol{s}_{0}\\boldsymbol{B})\\boldsymbol{\\psi}\\|^{2}\\]",
+   "model_latex": "$0=\\mathbb{E}_{\\psi}(\\boldsymbol{A}^{2})+\\boldsymbol{s}_{0}\\mathbb{E}_{\\psi}(\\boldsymbol{C})+\\boldsymbol{s}_{0}^{2}\\mathbb{E}_{\\psi}(\\boldsymbol{B}^{2})=\\|(\\boldsymbol{A}-\\mathrm{i}\\boldsymbol{s}_{0}\\boldsymbol{B})\\boldsymbol{\\psi}\\|^{2}$",
+   "placed_at": 234,
+   "anchor": [
+    219,
+    219
+   ],
+   "abs_error_words": 15,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0424000",
+   "gold_index": 4,
+   "split": "dev",
+   "gold_latex": "\\left(\\boldsymbol{A}-\\mathrm{i} \\boldsymbol{s}_{0} \\boldsymbol{B}\\right) \\psi=\\mathbf{0}",
+   "our_latex": "\\[(A-\\mathrm{i}s_{0}B)\\psi=0\\]",
+   "model_latex": "$(A-\\mathrm{i}s_{0}B)\\psi=0$",
+   "placed_at": 266,
+   "anchor": [
+    317,
+    317
+   ],
+   "abs_error_words": 51,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0424000",
+   "gold_index": 5,
+   "split": "dev",
+   "gold_latex": "\\left(\\mathbb{E}_{\\psi}(C)\\right)^{2}-4 \\mathbb{E}_{\\psi}\\left(A^{2}\\right) \\mathbb{E}_{\\psi}\\left(B^{2}\\right) \\leq 0",
+   "our_latex": "\\[(\\mathbb{E}_{\\psi}(\\boldsymbol{C}))^{2}-4\\mathbb{E}_{\\psi}(\\boldsymbol{A}^{2})\\mathbb{E}_{\\psi}(\\boldsymbol{B}^{2})\\leq0\\]",
+   "model_latex": "$(\\mathbb{E}_{\\psi}(\\boldsymbol{C}))^{2}-4\\mathbb{E}_{\\psi}(\\boldsymbol{A}^{2})\\mathbb{E}_{\\psi}(\\boldsymbol{B}^{2})\\leq0$",
+   "placed_at": 138,
+   "anchor": [
+    137,
+    137
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0424000",
+   "gold_index": 6,
+   "split": "dev",
+   "gold_latex": "b^{2}-4 a c",
+   "our_latex": "\\[(b^{2}-4ac)\\]",
+   "model_latex": "$(b^{2}-4ac)$",
+   "placed_at": 93,
+   "anchor": [
+    84,
+    84
+   ],
+   "abs_error_words": 9,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0506000",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "\\Delta_{\\psi}(X) \\Delta_{\\psi}(P) \\geq \\frac{1}{2} \\hbar",
+   "our_latex": "\\[\\Delta_{\\psi}(X)\\Delta_{\\psi}(P)\\geq\\frac{1}{2}\\hbar\\]",
+   "model_latex": "$\\Delta_{\\psi}(X)\\Delta_{\\psi}(P)\\geq\\frac{1}{2}\\hbar$",
+   "placed_at": 71,
+   "anchor": [
+    70,
+    70
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0506000",
+   "gold_index": 2,
+   "split": "dev",
+   "gold_latex": "\\mu, \\gamma \\in \\mathbb{C}",
+   "our_latex": "\\[\\mu,\\gamma\\in\\mathbb{C}\\]",
+   "model_latex": "$\\mu,\\gamma\\in\\mathbb{C}$",
+   "placed_at": 176,
+   "anchor": [
+    131,
+    131
+   ],
+   "abs_error_words": 45,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0506000",
+   "gold_index": 3,
+   "split": "dev",
+   "gold_latex": "\\psi",
+   "our_latex": "\\[\\Delta_{\\psi}(X)\\Delta_{\\psi}(P)\\geq\\frac{1}{2}\\hbar\\]",
+   "model_latex": "$\\Delta_{\\psi}(X)\\Delta_{\\psi}(P)\\geq\\frac{1}{2}\\hbar$",
+   "placed_at": 71,
+   "anchor": [
+    41,
+    41
+   ],
+   "abs_error_words": 30,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0506000",
+   "gold_index": 4,
+   "split": "dev",
+   "gold_latex": "\\psi(x)=\\exp \\left[\\frac{1}{2 s_{0} \\hbar}(x-\\mu)^{2}+\\gamma\\right],",
+   "our_latex": "\\[\\psi(x)=\\exp\\left[\\frac{1}{2s_0\\hbar}(x-\\mu)^2+\\gamma\\right],\\]",
+   "model_latex": "$\\psi(x)=\\exp\\left[\\frac{1}{2s_0\\hbar}(x-\\mu)^2+\\gamma\\right],$",
+   "placed_at": 176,
+   "anchor": [
+    125,
+    125
+   ],
+   "abs_error_words": 51,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0651000",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "A=X-\\mathbb{E}_{\\psi}(X) \\mathbb{1}, \\quad B=P-\\mathbb{E}_{\\psi}(P) \\mathbb{1}",
+   "our_latex": "\\[\\boldsymbol{A}=\\boldsymbol{X}-\\mathbb{E}_{\\psi}(\\boldsymbol{X})\\mathbb{1},\\quad\\boldsymbol{B}=\\boldsymbol{P}-\\mathbb{E}_{\\psi}(\\boldsymbol{P})\\mathbb{1}\\]",
+   "model_latex": "$\\boldsymbol{A}=\\boldsymbol{X}-\\mathbb{E}_{\\psi}(\\boldsymbol{X})\\mathbb{1},\\quad\\boldsymbol{B}=\\boldsymbol{P}-\\mathbb{E}_{\\psi}(\\boldsymbol{P})\\mathbb{1}$",
+   "placed_at": 59,
+   "anchor": [
+    58,
+    58
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0651000",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "[A, B]=[X, P]-\\mathbb{E}_{\\psi}(P)[X, \\mathbb{1}]-\\mathbb{E}_{\\psi}(X)([\\mathbb{1}, B])=[X, P]=\\mathrm{i} \\hbar \\mathbb{1}",
+   "our_latex": "\\[[A,B]=[X,P]-\\mathbb{E}_{\\psi}(P)[X,\\mathbb{1}]-\\mathbb{E}_{\\psi}(X)([\\mathbb{1},B])=[X,P]=\\mathbf{i}\\hbar\\mathbb{1}\\]",
+   "model_latex": "$[A,B]=[X,P]-\\mathbb{E}_{\\psi}(P)[X,\\mathbb{1}]-\\mathbb{E}_{\\psi}(X)([\\mathbb{1},B])=[X,P]=\\mathbf{i}\\hbar\\mathbb{1}$",
+   "placed_at": 211,
+   "anchor": [
+    204,
+    204
+   ],
+   "abs_error_words": 7,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0651000",
+   "gold_index": 2,
+   "split": "dev",
+   "gold_latex": "\\boldsymbol{C}=-\\mathrm{i}[\\boldsymbol{A}, \\boldsymbol{B}]=\\hbar \\mathbb{1}",
+   "our_latex": "\\[C=-\\mathrm{i}[A,B]=\\hbar\\mathbb{1}\\]",
+   "model_latex": "$C=-\\mathrm{i}[A,B]=\\hbar\\mathbb{1}$",
+   "placed_at": 244,
+   "anchor": [
+    243,
+    243
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0651000",
+   "gold_index": 3,
+   "split": "dev",
+   "gold_latex": "\\mathbb{E}_{\\psi}(C)=\\hbar",
+   "our_latex": "\\[\\mathbb{E}_{\\psi}(C)=\\hbar\\]",
+   "model_latex": "$\\mathbb{E}_{\\psi}(C)=\\hbar$",
+   "placed_at": 297,
+   "anchor": [
+    284,
+    284
+   ],
+   "abs_error_words": 13,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0651000",
+   "gold_index": 4,
+   "split": "dev",
+   "gold_latex": "\\mathbb{E}_{\\psi}\\left(A^{2}\\right) \\mathbb{E}_{\\psi}\\left(B^{2}\\right) \\geq \\frac{1}{4}\\left(\\mathbb{E}_{\\psi}(C)\\right)^{2} \\Rightarrow",
+   "our_latex": "\\[\\mathbb{E}_{\\psi}(\\boldsymbol{A}^{2})\\mathbb{E}_{\\psi}(\\boldsymbol{B}^{2})\\geq\\frac{1}{4}(\\mathbb{E}_{\\psi}(\\boldsymbol{C}))^{2}\\Rightarrow\\]",
+   "model_latex": "$\\mathbb{E}_{\\psi}(\\boldsymbol{A}^{2})\\mathbb{E}_{\\psi}(\\boldsymbol{B}^{2})\\geq\\frac{1}{4}(\\mathbb{E}_{\\psi}(\\boldsymbol{C}))^{2}\\Rightarrow$",
+   "placed_at": 327,
+   "anchor": [
+    274,
+    274
+   ],
+   "abs_error_words": 53,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0651000",
+   "gold_index": 5,
+   "split": "dev",
+   "gold_latex": "\\mathbb{E}_{\\psi}\\left(A^{2}\\right)=\\left(\\Delta_{\\psi}(X)\\right)^{2}, \\mathbb{E}_{\\psi}\\left(B^{2}\\right)=\\left(\\Delta_{\\psi}(P)\\right)^{2}",
+   "our_latex": "\\[\\mathbb{E}_{\\psi}(\\boldsymbol{A}^{2})=(\\Delta_{\\psi}(\\boldsymbol{X}))^{2},\\mathbb{E}_{\\psi}(\\boldsymbol{B}^{2})=(\\Delta_{\\psi}(\\boldsymbol{P}))^{2}.\\]",
+   "model_latex": "$\\mathbb{E}_{\\psi}(\\boldsymbol{A}^{2})=(\\Delta_{\\psi}(\\boldsymbol{X}))^{2},\\mathbb{E}_{\\psi}(\\boldsymbol{B}^{2})=(\\Delta_{\\psi}(\\boldsymbol{P}))^{2}.$",
+   "placed_at": 275,
+   "anchor": [
+    274,
+    274
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0786000",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "0=\\left(A-\\mathrm{i} s_{0} B\\right) \\psi=\\left(x-\\mathrm{i} s_{0}(-\\mathrm{i} \\hbar) \\frac{\\mathrm{d}}{\\mathrm{d} x}-\\mu\\right) \\psi",
+   "our_latex": "\\[\\mathbf{0}=(\\mathbf{A}-\\mathbf{i}\\mathbf{s}_{0}\\mathbf{B})\\boldsymbol{\\psi}=\\left(\\mathbf{x}-\\mathbf{i}\\mathbf{s}_{0}(-\\mathbf{i}\\hbar)\\frac{\\mathbf{d}}{\\mathbf{d}\\mathbf{x}}-\\boldsymbol{\\mu}\\right)\\boldsymbol{\\psi}\\]",
+   "model_latex": "$\\mathbf{0}=(\\mathbf{A}-\\mathbf{i}\\mathbf{s}_{0}\\mathbf{B})\\boldsymbol{\\psi}=\\left(\\mathbf{x}-\\mathbf{i}\\mathbf{s}_{0}(-\\mathbf{i}\\hbar)\\frac{\\mathbf{d}}{\\mathbf{d}\\mathbf{x}}-\\boldsymbol{\\mu}\\right)\\boldsymbol{\\psi}$",
+   "placed_at": 327,
+   "anchor": [
+    178,
+    178
+   ],
+   "abs_error_words": 149,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0786000",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "P=-\\mathrm{i} \\hbar \\frac{\\mathrm{d}}{\\mathrm{d} X} \\Rightarrow",
+   "our_latex": "\\[P=-\\mathbf{i}\\hbar\\frac{\\mathrm{d}}{\\mathrm{d}x}\\Rightarrow\\]",
+   "model_latex": "$P=-\\mathbf{i}\\hbar\\frac{\\mathrm{d}}{\\mathrm{d}x}\\Rightarrow$",
+   "placed_at": 327,
+   "anchor": [
+    106,
+    106
+   ],
+   "abs_error_words": 221,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0786000",
+   "gold_index": 3,
+   "split": "dev",
+   "gold_latex": "\\left(\\boldsymbol{A}-\\mathrm{i} \\boldsymbol{s}_{0} \\boldsymbol{B}\\right) \\psi=\\mathbf{0}",
+   "our_latex": "\\[(\\boldsymbol{A}-\\mathrm{i}\\boldsymbol{s}_{0}\\boldsymbol{B})\\boldsymbol{\\psi}=0\\]",
+   "model_latex": "$(\\boldsymbol{A}-\\mathrm{i}\\boldsymbol{s}_{0}\\boldsymbol{B})\\boldsymbol{\\psi}=0$",
+   "placed_at": 327,
+   "anchor": [
+    126,
+    126
+   ],
+   "abs_error_words": 201,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0786000",
+   "gold_index": 4,
+   "split": "dev",
+   "gold_latex": "\\log \\psi(x)=\\frac{1}{2 s_{0} \\hbar}(x-\\mu)^{2}+\\gamma, \\quad \\gamma \\in \\mathbb{C}",
+   "our_latex": "\\[\\log\\psi(x)=\\frac{1}{2s_0\\hbar}(x-\\mu)^2+\\gamma,\\qquad\\gamma\\in\\mathbb{C}\\]",
+   "model_latex": "$\\log\\psi(x)=\\frac{1}{2s_0\\hbar}(x-\\mu)^2+\\gamma,\\qquad\\gamma\\in\\mathbb{C}$",
+   "placed_at": 305,
+   "anchor": [
+    304,
+    304
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0786000",
+   "gold_index": 5,
+   "split": "dev",
+   "gold_latex": "\\mu=\\mathbb{E}_{\\psi}(X)-\\mathrm{i} \\boldsymbol{S}_{0} \\mathbb{E}_{\\psi}(P)",
+   "our_latex": "\\[\\mu=\\mathbb{E}_{\\psi}(X)-\\mathrm{i}s_{0}\\mathbb{E}_{\\psi}(P)\\]",
+   "model_latex": "$\\mu=\\mathbb{E}_{\\psi}(X)-\\mathrm{i}s_{0}\\mathbb{E}_{\\psi}(P)$",
+   "placed_at": 327,
+   "anchor": [
+    64,
+    64
+   ],
+   "abs_error_words": 263,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0786000",
+   "gold_index": 6,
+   "split": "dev",
+   "gold_latex": "\\psi^{\\prime}=\\frac{1}{s_{0} \\hbar}(x-\\mu) \\psi",
+   "our_latex": "\\[\\psi^{\\prime}=\\frac{1}{\\mathbf{s}_{0}\\hbar}(\\mathbf{x}-\\mu)\\psi\\]",
+   "model_latex": "$\\psi^{\\prime}=\\frac{1}{\\mathbf{s}_{0}\\hbar}(\\mathbf{x}-\\mu)\\psi$",
+   "placed_at": 255,
+   "anchor": [
+    254,
+    254
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0933000",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "[X, P]=\\mathrm{i} \\hbar \\mathbb{1}",
+   "our_latex": "\\[[X,P]=\\mathbf{i}\\hbar\\mathbb{1}\\]",
+   "model_latex": "\\[[X,P]=\\mathbf{i}\\hbar\\mathbb{1}\\]",
+   "placed_at": 55,
+   "anchor": [
+    43,
+    43
+   ],
+   "abs_error_words": 12,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0933000",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "\\Delta_{\\psi}(P)",
+   "our_latex": "\\[\\Delta_{\\psi}(P)\\]",
+   "model_latex": "\\[\\Delta_{\\psi}(P)\\]",
+   "placed_at": 333,
+   "anchor": [
+    99,
+    99
+   ],
+   "abs_error_words": 234,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-0933000",
+   "gold_index": 2,
+   "split": "dev",
+   "gold_latex": "\\Delta_{\\psi}(X)",
+   "our_latex": "\\[\\Delta_{\\psi}(X)\\]",
+   "model_latex": "\\[\\Delta_{\\psi}(X)\\]",
+   "placed_at": 333,
+   "anchor": [
+    124,
+    124
+   ],
+   "abs_error_words": 209,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-1083000",
+   "gold_index": 3,
+   "split": "dev",
+   "gold_latex": "\\boldsymbol{P}=-\\mathrm{i} \\hbar \\frac{\\mathbf{d}}{\\mathbf{d} \\boldsymbol{x}}",
+   "our_latex": "\\[P=-\\mathbf{i}\\hbar\\frac{\\mathbf{d}}{\\mathbf{d}x}\\]",
+   "model_latex": "$P=-\\mathbf{i}\\hbar\\frac{\\mathbf{d}}{\\mathbf{d}x}$",
+   "placed_at": 209,
+   "anchor": [
+    216,
+    216
+   ],
+   "abs_error_words": 7,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-1083000",
+   "gold_index": 5,
+   "split": "dev",
+   "gold_latex": "\\left|\\mathrm{e}^{\\mathrm{i} p x / \\hbar}\\right|=1",
+   "our_latex": "\\[|\\mathbf{e}^{\\mathrm{i}p x/\\hbar}|=1\\]",
+   "model_latex": "$|\\mathbf{e}^{\\mathrm{i}p x/\\hbar}|=1$",
+   "placed_at": 247,
+   "anchor": [
+    249,
+    249
+   ],
+   "abs_error_words": 2,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-1083000",
+   "gold_index": 6,
+   "split": "dev",
+   "gold_latex": "\\mathrm{e}^{\\mathrm{i} p \\boldsymbol{x} / \\hbar}",
+   "our_latex": "\\[\\mathrm{e}^{\\mathrm{i}px/\\hbar}\\]",
+   "model_latex": "$\\mathrm{e}^{\\mathrm{i}px/\\hbar}$",
+   "placed_at": 186,
+   "anchor": [
+    195,
+    195
+   ],
+   "abs_error_words": 9,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-1227000",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "\\Delta_{\\psi}\\left(A_{1}\\right) \\Delta_{\\psi}\\left(A_{2}\\right) \\geq \\frac{1}{2}\\left|\\mathbb{E}_{\\psi}\\left(-\\mathrm{i}\\left[A_{1}, A_{2}\\right]\\right)\\right|",
+   "our_latex": "\\[\\Delta_{\\psi}(\\boldsymbol{A}_{1})\\Delta_{\\psi}(\\boldsymbol{A}_{2})\\geq\\frac{1}{2}|\\mathbb{E}_{\\psi}(-\\mathrm{i}[\\boldsymbol{A}_{1},\\boldsymbol{A}_{2}])|\\]",
+   "model_latex": "$\\Delta_{\\psi}(\\boldsymbol{A}_{1})\\Delta_{\\psi}(\\boldsymbol{A}_{2})\\geq\\frac{1}{2}|\\mathbb{E}_{\\psi}(-\\mathrm{i}[\\boldsymbol{A}_{1},\\boldsymbol{A}_{2}])|$",
+   "placed_at": 192,
+   "anchor": [
+    192,
+    192
+   ],
+   "abs_error_words": 0,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-1227000",
+   "gold_index": 3,
+   "split": "dev",
+   "gold_latex": "\\boldsymbol{A}=\\boldsymbol{A}_{1}-\\mathbb{E}_{\\psi}\\left(\\boldsymbol{A}_{1}\\right) \\mathbb{1}, \\boldsymbol{B}=\\boldsymbol{A}_{2}-\\mathbb{E}_{\\psi}\\left(\\boldsymbol{A}_{2}\\right) \\mathbb{1}",
+   "our_latex": "\\[\\boldsymbol{A}=\\boldsymbol{A}_{1}-\\mathbb{E}_{\\psi}(\\boldsymbol{A}_{1})\\mathbb{1},\\boldsymbol{B}=\\boldsymbol{A}_{2}-\\mathbb{E}_{\\psi}(\\boldsymbol{A}_{2})\\mathbb{1}\\]",
+   "model_latex": "$\\boldsymbol{A}=\\boldsymbol{A}_{1}-\\mathbb{E}_{\\psi}(\\boldsymbol{A}_{1})\\mathbb{1},\\boldsymbol{B}=\\boldsymbol{A}_{2}-\\mathbb{E}_{\\psi}(\\boldsymbol{A}_{2})\\mathbb{1}$",
+   "placed_at": 252,
+   "anchor": [
+    239,
+    239
+   ],
+   "abs_error_words": 13,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-792FC-1227000",
+   "gold_index": 7,
+   "split": "dev",
+   "gold_latex": "\\psi_{0}(x)=a_{0} \\mathrm{e}^{-m \\omega x^{2} / 2 \\hbar}",
+   "our_latex": "\\[\\psi_{0}(x)=a_{0}\\mathrm{e}^{-m\\omega x^{2}/2\\hbar}\\]",
+   "model_latex": "$\\psi_{0}(x)=a_{0}\\mathrm{e}^{-m\\omega x^{2}/2\\hbar}$",
+   "placed_at": 103,
+   "anchor": [
+    102,
+    102
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-A74A9-0391450",
+   "gold_index": 0,
+   "split": "test",
+   "gold_latex": "\\frac{\\mathrm{d} y}{\\mathrm{~d} x}=f(y), \\quad \\frac{\\mathrm{d} y}{\\mathrm{~d} x}=f(x, y)",
+   "our_latex": "\\[\\underbrace{\\frac{\\mathrm{d}y}{\\mathrm{d}x}}=f(y),\\quad\\underbrace{\\frac{\\mathrm{d}y}{\\mathrm{d}x}}=f(x,y),\\]",
+   "model_latex": "$\\underbrace{\\frac{\\mathrm{d}y}{\\mathrm{d}x}}=f(y),\\quad\\underbrace{\\frac{\\mathrm{d}y}{\\mathrm{d}x}}=f(x,y),$",
+   "placed_at": 107,
+   "anchor": [
+    113,
+    113
+   ],
+   "abs_error_words": 6,
+   "correct": true,
+   "match_kind": "fully_spoken_disjoint",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-A74A9-0560450",
+   "gold_index": 0,
+   "split": "test",
+   "gold_latex": "\\Omega \\subset \\mathbb{R}^{3}",
+   "our_latex": "\\[\\Omega\\subset\\mathbb{R}^{3}\\]",
+   "model_latex": "$\\Omega\\subset\\mathbb{R}^{3}$",
+   "placed_at": 53,
+   "anchor": [
+    305,
+    305
+   ],
+   "abs_error_words": 252,
+   "correct": false,
+   "match_kind": "partially_spoken_disjoint",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-A74A9-0560450",
+   "gold_index": 2,
+   "split": "test",
+   "gold_latex": "\\rho=\\rho(\\mathbf{x}, t), \\quad \\mathbf{u}=\\mathbf{u}(\\mathbf{x}, t),",
+   "our_latex": "\\[\\rho=\\rho(\\mathbf{x},t),\\quad\\mathbf{u}=\\mathbf{u}(\\mathbf{x},t),\\]",
+   "model_latex": "$\\rho=\\rho(\\mathbf{x},t),\\quad\\mathbf{u}=\\mathbf{u}(\\mathbf{x},t),$",
+   "placed_at": 87,
+   "anchor": [
+    77,
+    77
+   ],
+   "abs_error_words": 10,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-A74A9-0560450",
+   "gold_index": 3,
+   "split": "test",
+   "gold_latex": "\\rho_{0}=\\rho_{0}(\\mathbf{x}), \\quad \\mathbf{u}_{0}=\\mathbf{u}(\\mathbf{x}), \\quad \\mathbf{f}=\\mathbf{f}(\\mathbf{x}, t),",
+   "our_latex": "\\[\\rho_0 = \\rho_0(\\mathbf{x}),\\quad\\mathbf{u}_0 = \\mathbf{u}(\\mathbf{x}),\\quad\\mathbf{f} = \\mathbf{f}(\\mathbf{x}, t),\\]",
+   "model_latex": "$\\rho_0 = \\rho_0(\\mathbf{x}),\\quad\\mathbf{u}_0 = \\mathbf{u}(\\mathbf{x}),\\quad\\mathbf{f} = \\mathbf{f}(\\mathbf{x}, t),$",
+   "placed_at": 101,
+   "anchor": [
+    128,
+    128
+   ],
+   "abs_error_words": 27,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-A74A9-0878450",
+   "gold_index": 2,
+   "split": "test",
+   "gold_latex": "y^{\\prime \\prime}(x) \\approx \\frac{y(x+h)-2 y(x)+y(x-h)}{h^{2}} \\quad \\text { as } h \\rightarrow 0 .",
+   "our_latex": "\\[y''(x)\\approx\\frac{y(x+h)-2y(x)+y(x-h)}{h^2}\\qquad\\text{as}h\\to0.\\]",
+   "model_latex": "$y''(x)\\approx\\frac{y(x+h)-2y(x)+y(x-h)}{h^2}\\qquad\\text{as}h\\to0.$",
+   "placed_at": 303,
+   "anchor": [
+    295,
+    295
+   ],
+   "abs_error_words": 8,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-A74A9-0878450",
+   "gold_index": 5,
+   "split": "test",
+   "gold_latex": "y^{\\prime}(x) \\approx \\frac{y(x+h)-y(x)}{h} \\quad \\text { as } h \\rightarrow 0 .",
+   "our_latex": "\\[y^{\\prime}(x)\\approx\\frac{y(x+h)-y(x)}{h}\\qquad\\text{as}h\\to0.\\]",
+   "model_latex": "$y^{\\prime}(x)\\approx\\frac{y(x+h)-y(x)}{h}\\qquad\\text{as}h\\to0.$",
+   "placed_at": 239,
+   "anchor": [
+    225,
+    225
+   ],
+   "abs_error_words": 14,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-A74A9-0878450",
+   "gold_index": 6,
+   "split": "test",
+   "gold_latex": "y^{\\prime}(x)=\\lim _{h \\rightarrow 0} \\frac{y(x+h)-y(x)}{h} .",
+   "our_latex": "\\[y^{\\prime}(x)=\\lim_{h\\to0}\\frac{y(x+h)-y(x)}{h}.\\]",
+   "model_latex": "$y^{\\prime}(x)=\\lim_{h\\to0}\\frac{y(x+h)-y(x)}{h}.$",
+   "placed_at": 71,
+   "anchor": [
+    104,
+    104
+   ],
+   "abs_error_words": 33,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-A74A9-0994450",
+   "gold_index": 0,
+   "split": "test",
+   "gold_latex": "\\frac{y\\left(x_{k}+h\\right)-y\\left(x_{k}\\right)}{h} \\approx f\\left(x_{k}, y\\left(x_{k}\\right)\\right), \\quad y\\left(x_{0}\\right)=y_{0}, \\quad x_{k}=x_{0}+k h,",
+   "our_latex": "\\[\\begin{array}{r l}&{\\frac{y(x_{k}+h)-y(x_{k})}{h}\\approx f(x_{k},y(x_{\\bar{k}})),\\qquad y(x_{0})=y_{0},\\qquad x_{k}=x_{0}+k h,}\\\\ &{\\mathrm{f o r~}k=0,1,\\ldots.}\\end{array}\\]",
+   "model_latex": "$\\begin{array}{r l}&{\\frac{y(x_{k}+h)-y(x_{k})}{h}\\approx f(x_{k},y(x_{\\bar{k}})),\\qquad y(x_{0})=y_{0},\\qquad x_{k}=x_{0}+k h,}\\\\ &{\\mathrm{f o r~}k=0,1,\\ldots.}\\end{array}$",
+   "placed_at": 281,
+   "anchor": [
+    197,
+    197
+   ],
+   "abs_error_words": 84,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-A74A9-0994450",
+   "gold_index": 2,
+   "split": "test",
+   "gold_latex": "y\\left(x_{0}\\right)=y_{0}",
+   "our_latex": "\\[y(x_{0})=y_{0}\\]",
+   "model_latex": "$y(x_{0})=y_{0}$",
+   "placed_at": 52,
+   "anchor": [
+    60,
+    60
+   ],
+   "abs_error_words": 8,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-A74A9-0994450",
+   "gold_index": 3,
+   "split": "test",
+   "gold_latex": "y^{\\prime}(x)=f(x, y(x))",
+   "our_latex": "\\[y^{\\prime}(x)=f(x,y(x))\\]",
+   "model_latex": "$y^{\\prime}(x)=f(x,y(x))$",
+   "placed_at": 34,
+   "anchor": [
+    47,
+    47
+   ],
+   "abs_error_words": 13,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-A74A9-1065450",
+   "gold_index": 0,
+   "split": "test",
+   "gold_latex": "13 \\times 10^{9}",
+   "our_latex": "\\[t h a n13\\times10^{9}\\mathrm{y e a r s.L a r g e s t}N\\mathrm{-b o d y s i m u l a t i o n e v e r:r e q u i r e d t h e e q u i v a l e n t o f}\\]",
+   "model_latex": "$t h a n13\\times10^{9}\\mathrm{y e a r s.L a r g e s t}N\\mathrm{-b o d y s i m u l a t i o n e v e r:r e q u i r e d t h e e q u i v a l e n t o f}$",
+   "placed_at": 39,
+   "anchor": [
+    59,
+    59
+   ],
+   "abs_error_words": 20,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-A74A9-1065450",
+   "gold_index": 1,
+   "split": "test",
+   "gold_latex": "6720^{3} \\approx 303 \\times 10^{9}",
+   "our_latex": "\\[\\mathrm{M i l l e n n i u m-X X L~p r o j e c t:~}6720^{3}\\approx303\\times10^{9}\\mathrm{p a r t i c l e s~o v e r~t h e~e q u i v a l e n t~o f~m o r e}.\\]",
+   "model_latex": "$\\mathrm{M i l l e n n i u m-X X L~p r o j e c t:~}6720^{3}\\approx303\\times10^{9}\\mathrm{p a r t i c l e s~o v e r~t h e~e q u i v a l e n t~o f~m o r e}$",
+   "placed_at": 39,
+   "anchor": [
+    49,
+    49
+   ],
+   "abs_error_words": 10,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-BC0F9-0161000",
+   "gold_index": 3,
+   "split": "dev",
+   "gold_latex": "\\begin{aligned} g \\tilde k & \\Leftrightarrow k^{-1} g \\in H \\\\ & \\Leftrightarrow \\quad g H=k H \\end{aligned}",
+   "our_latex": "\\[g \\sim k \\quad \\Leftrightarrow \\quad k^{-1} g \\in H\\]",
+   "model_latex": "$g \\sim k \\quad \\Leftrightarrow \\quad k^{-1} g \\in H$",
+   "placed_at": 121,
+   "anchor": [
+    139,
+    139
+   ],
+   "abs_error_words": 18,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-0427450",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "G / H=\\mathbb{Z} / n \\mathbb{Z}=\\{\\overline{0}, \\overline{1}, \\ldots, \\overline{n-1}\\}",
+   "our_latex": "\\[\\text{set} \\quad f \\text{left cards}: G/H = \\{ m / k = \\{ \\overline{0}, 1, \\ldots, n-1 \\} \\}_{\\substack{\\text{held cards}}}\\]",
+   "model_latex": "$\\text{set} \\quad f \\text{left cards}: G/H = \\{ m / k = \\{ \\overline{0}, 1, \\ldots, n-1 \\} \\}_{\\substack{\\text{held cards}}}$",
+   "placed_at": 267,
+   "anchor": [
+    266,
+    266
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-0427450",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "G=(\\mathbb{Z}, 0,+)",
+   "our_latex": "\\[G=(\\mathbb{Z},0,+)\\]",
+   "model_latex": "$G=(\\mathbb{Z},0,+)$",
+   "placed_at": 30,
+   "anchor": [
+    29,
+    29
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-0427450",
+   "gold_index": 2,
+   "split": "dev",
+   "gold_latex": "H=\\langle n\\rangle=n \\mathbb{Z}",
+   "our_latex": "\\[H = \\langle m \\rangle = m \\prod\\]",
+   "model_latex": "$H = \\langle m \\rangle = m \\prod$",
+   "placed_at": 47,
+   "anchor": [
+    46,
+    46
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-0427450",
+   "gold_index": 3,
+   "split": "dev",
+   "gold_latex": "\\bar{x} \\cdot \\bar{y}=\\overline{x \\cdot y}",
+   "our_latex": "\\[\\overline{x} \\cdot \\overline{y} = \\overline{x \\cdot y}\\]",
+   "model_latex": "$\\overline{x} \\cdot \\overline{y} = \\overline{x \\cdot y}$",
+   "placed_at": 392,
+   "anchor": [
+    391,
+    391
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-0427450",
+   "gold_index": 4,
+   "split": "dev",
+   "gold_latex": "\\bar{x}+\\bar{y}:=\\overline{x+y}",
+   "our_latex": "\\[\\overline{x} \\cdot \\overline{y} = \\overline{x \\cdot y}\\]",
+   "model_latex": "$\\overline{x} \\cdot \\overline{y} = \\overline{x \\cdot y}$",
+   "placed_at": 392,
+   "anchor": [
+    367,
+    367
+   ],
+   "abs_error_words": 25,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-0545000",
+   "gold_index": 6,
+   "split": "dev",
+   "gold_latex": "\\begin{array}{l} \\bar{x}+\\bar{y}=\\overline{1}+\\overline{3}=\\overline{4} \\\\ \\bar{x}+\\bar{y}=\\overline{22}+\\frac{\\bar{y}}{28}=\\overline{22+38}=\\overline{60}=\\overline{56+4}=\\overline{4} \\end{array}",
+   "our_latex": "\\[\\overline{x+y}=\\overline{22+38}=\\overline{22+38}=\\overline{60}=\\overline{56+4}=\\overline{4}\\]",
+   "model_latex": "$\\overline{x+y}=\\overline{22+38}=\\overline{22+38}=\\overline{60}=\\overline{56+4}=\\overline{4}$",
+   "placed_at": 198,
+   "anchor": [
+    182,
+    182
+   ],
+   "abs_error_words": 16,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-0545000",
+   "gold_index": 7,
+   "split": "dev",
+   "gold_latex": "n=7, \\quad \\bar{x}=\\overline{1}=\\overline{22}, \\bar{y}=\\overline{3}=\\overline{38}",
+   "our_latex": "\\[\\overline{x+y}=\\overline{22+38}=\\overline{22+38}=\\overline{60}=\\overline{56+4}=\\overline{4}\\]",
+   "model_latex": "$\\overline{x+y}=\\overline{22+38}=\\overline{22+38}=\\overline{60}=\\overline{56+4}=\\overline{4}$",
+   "placed_at": 198,
+   "anchor": [
+    70,
+    70
+   ],
+   "abs_error_words": 128,
+   "correct": false,
+   "match_kind": "fully_spoken_disjoint",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-0729500",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "\\bar{y}=\\bar{y}^{\\prime}",
+   "our_latex": "\\[\\overline{x}+\\overline{y}=\\overline{x+y}\\]",
+   "model_latex": "$\\overline{x}+\\overline{y}=\\overline{x+y}$",
+   "placed_at": 125,
+   "anchor": [
+    51,
+    51
+   ],
+   "abs_error_words": 74,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-1017450",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "\\bar{x}, \\bar{y}, \\bar{z} \\in \\mathbb{N} / n \\mathbb{N}",
+   "our_latex": "\\[\\text{For} x, y, z \\in \\mathbb{R}/ \\mathbb{Z}\\]",
+   "model_latex": "",
+   "placed_at": 181,
+   "anchor": [
+    182,
+    182
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-BC0F9-1017450",
+   "gold_index": 2,
+   "split": "dev",
+   "gold_latex": "\\begin{aligned} \\bar{x}(\\bar{y}+\\bar{z}) & =\\bar{x}(\\overline{y+z})=\\overline{x(y+z)} \\\\ & =\\overline{x y+x z} \\\\ & =\\overline{x y}+\\overline{x z}=\\bar{x} \\bar{y}+\\bar{x} \\bar{z} \\\\ \\bar{x}(\\bar{y} \\bar{z}) & =\\cdots \\quad(\\bar{x} \\bar{y}) \\bar{z} \\\\ \\bar{x} \\bar{y} & =\\cdots \\cdot \\bar{y} \\bar{x} \\end{aligned}",
+   "our_latex": "\\[\\overline{x}(\\overline{y+\\overline{z}})=\\overline{x}(\\overline{y+z})=\\overline{x(\\overline{y+z})}\\]",
+   "model_latex": "",
+   "placed_at": 233,
+   "anchor": [
+    294,
+    294
+   ],
+   "abs_error_words": 61,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-BC0F9-1277450",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "(x, n)=1 \\Rightarrow a x+b n=1",
+   "our_latex": "\\[\\overline{a}\\overline{x}=\\overline{1} \\quad \\Rightarrow \\quad a x+b n=1 \\quad \\text{for all} n\\in \\mathbb{Z}.\\]",
+   "model_latex": "\\[\\overline{a}\\overline{x}=\\overline{1} \\quad \\Rightarrow \\quad a x+b n=1 \\quad \\text{for all} n\\in \\mathbb{Z}.\\]",
+   "placed_at": 164,
+   "anchor": [
+    214,
+    214
+   ],
+   "abs_error_words": 50,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-1277450",
+   "gold_index": 6,
+   "split": "dev",
+   "gold_latex": "\\begin{array}{l} \\Rightarrow \\bar{a} \\bar{x}=\\overline{1} \\\\ \\Rightarrow \\bar{x}^{-1}=\\bar{a} \\end{array}",
+   "our_latex": "\\[\\overline{a}\\overline{x}=\\overline{1} \\quad \\Rightarrow \\quad a x+b n=1 \\quad \\text{for all} n\\in \\mathbb{Z}.\\]",
+   "model_latex": "\\[\\overline{a}\\overline{x}=\\overline{1} \\quad \\Rightarrow \\quad a x+b n=1 \\quad \\text{for all} n\\in \\mathbb{Z}.\\]",
+   "placed_at": 164,
+   "anchor": [
+    177,
+    177
+   ],
+   "abs_error_words": 13,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-1439450",
+   "gold_index": 6,
+   "split": "dev",
+   "gold_latex": "h c f(x, n)=1, h c f(y, n)=1 \\Rightarrow h c f(x y, n)=1",
+   "our_latex": "\\[h c f(x,u) = 1, h c f(y,u) = 1 \\Rightarrow h c f(xy,u) = 1\\]",
+   "model_latex": "\\[h c f(x,u) = 1, h c f(y,u) = 1 \\Rightarrow h c f(xy,u) = 1\\]",
+   "placed_at": 97,
+   "anchor": [
+    92,
+    92
+   ],
+   "abs_error_words": 5,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-1622500",
+   "gold_index": 7,
+   "split": "dev",
+   "gold_latex": "\\mathbb{Z} / n \\mathbb{Z}",
+   "our_latex": "\\[\\mathrm{in} \\mathbb{Z}/n \\mathbb{Z}\\]",
+   "model_latex": "$\\mathrm{in} \\mathbb{Z}/n \\mathbb{Z}$",
+   "placed_at": 74,
+   "anchor": [
+    171,
+    171
+   ],
+   "abs_error_words": 97,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-1622500",
+   "gold_index": 8,
+   "split": "dev",
+   "gold_latex": "\\mathbb{Z} / p \\mathbb{Z}",
+   "our_latex": "\\[\\mathrm{in} \\mathbb{Z}/n \\mathbb{Z}\\]",
+   "model_latex": "$\\mathrm{in} \\mathbb{Z}/n \\mathbb{Z}$",
+   "placed_at": 74,
+   "anchor": [
+    11,
+    11
+   ],
+   "abs_error_words": 63,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-1948000",
+   "gold_index": 3,
+   "split": "dev",
+   "gold_latex": "\\phi(p)=p-1 \\quad",
+   "our_latex": "\\[\\phi(p)=p-1\\]",
+   "model_latex": "$\\phi(p)=p-1$",
+   "placed_at": 77,
+   "anchor": [
+    69,
+    69
+   ],
+   "abs_error_words": 8,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-1948000",
+   "gold_index": 4,
+   "split": "dev",
+   "gold_latex": "\\phi\\left(p^{k}\\right)=p^{k}-p^{k-1}",
+   "our_latex": "\\[\\phi(p)=p-1\\]",
+   "model_latex": "$\\phi(p)=p-1$",
+   "placed_at": 77,
+   "anchor": [
+    107,
+    107
+   ],
+   "abs_error_words": 30,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-2104450",
+   "gold_index": 5,
+   "split": "dev",
+   "gold_latex": "g^{|G|}=e",
+   "our_latex": "\\[\\text{and}g^{|G|} = e\\text{for any}G\\]",
+   "model_latex": "",
+   "placed_at": 206,
+   "anchor": [
+    206,
+    206
+   ],
+   "abs_error_words": 0,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-BC0F9-2104450",
+   "gold_index": 7,
+   "split": "dev",
+   "gold_latex": "x^{p-1} \\equiv 1 \\bmod p",
+   "our_latex": "\\[x^{p-1}\\equiv1\\mod p\\]",
+   "model_latex": "",
+   "placed_at": 66,
+   "anchor": [
+    233,
+    233
+   ],
+   "abs_error_words": 167,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-BC0F9-2247450",
+   "gold_index": 3,
+   "split": "dev",
+   "gold_latex": "\\begin{array}{l} h c f(n, x)=1 \\\\ \\Rightarrow \\bar{x} \\in(\\mathbb{Z} / n \\mathbb{Z})^{*} \\\\ \\Rightarrow \\quad \\bar{x}^{\\phi(n)}=\\bar{1} \\text { as }\\left|(\\mathbb{Z} / n \\mathbb{Z})^{*}\\right|=\\phi(n) \\\\ \\Rightarrow x^{\\phi(n)} \\equiv 1 \\bmod n \\\\ \\end{array}",
+   "our_latex": "\\[\\begin{align*}&\\text{Proof:}hcf(p,x)=1\\\\&\\Rightarrow\\overline{x}\\in(\\mathbb{Z}/p\\mathbb{Z})^{*}\\\\&\\Longrightarrow(\\overline{x})^{p-1}=T\\quad\\text{and}\\quad|(\\mathbb{Z}/p\\mathbb{Z})^{*}|=p-1\\\\&\\Longrightarrow x^{p-1}\\equiv1\\mod p\\\\&\\xrightarrow{\\text{Euler's Theorem}}n\\geq2,x\\in\\mathbb{Z},hcf(n,x)=1\\\\&\\Longrightarrow x^{\\phi(m)}\\equiv1\\mod n\\\\&\\Longrightarrow hcf(n,x)=1\\quad(\\mathbb{Z}/n\\mathbb{Z})^{*}\\\\&\\Longrightarrow\\overline{x}\\phi(n)=T\\quad\\text{and}\\quad|(\\mathbb{Z}/n\\mathbb{Z})^{*}|=\\phi(n)\\\\&\\Longrightarrow x^{\\phi(m)}\\equiv1\\bmod n\\end{align*}\\]",
+   "model_latex": "$\\begin{align*}&\\text{Proof:}hcf(p,x)=1\\\\&\\Rightarrow\\overline{x}\\in(\\mathbb{Z}/p\\mathbb{Z})^{*}\\\\&\\Longrightarrow(\\overline{x})^{p-1}=T\\quad\\text{and}\\quad|(\\mathbb{Z}/p\\mathbb{Z})^{*}|=p-1\\\\&\\Longrightarrow x^{p-1}\\equiv1\\mod p\\\\&\\xrightarrow{\\text{Euler's Theorem}}n\\geq2,x\\in\\mathbb{Z},hcf(n,x)=1\\\\&\\Longrightarrow x^{\\phi(m)}\\equiv1\\mod n\\\\&\\Longrightarrow hcf(n,x)=1\\quad(\\mathbb{Z}/n\\mathbb{Z})^{*}\\\\&\\Longrightarrow\\overline{x}\\phi(n)=T\\quad\\text{and}\\quad|(\\mathbb{Z}/n\\mathbb{Z})^{*}|=\\phi(n)\\\\&\\Longrightarrow x^{\\phi(m)}\\equiv1\\bmod n\\end{align*}$",
+   "placed_at": 54,
+   "anchor": [
+    201,
+    201
+   ],
+   "abs_error_words": 147,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-2395500",
+   "gold_index": 4,
+   "split": "dev",
+   "gold_latex": "\\left\\{x, x^{-1}\\right\\}",
+   "our_latex": "\\[\\begin{array}{l}(p-1)!=1\\cdot2\\cdot3\\cdots(p+1)\\\\ \\text{pair} \\quad \\{x,x^{-1}\\}\\quad \\text{if}x \\neq x^{-1}\\text{then they cancel}\\\\ \\text{in the product}\\end{array}\\]",
+   "model_latex": "$\\begin{array}{l}(p-1)!=1\\cdot2\\cdot3\\cdots(p+1)\\\\ \\text{pair} \\quad \\{x,x^{-1}\\}\\quad \\text{if}x \\neq x^{-1}\\text{then they cancel}\\\\ \\text{in the product}\\end{array}$",
+   "placed_at": 175,
+   "anchor": [
+    165,
+    165
+   ],
+   "abs_error_words": 10,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-2395500",
+   "gold_index": 5,
+   "split": "dev",
+   "gold_latex": "x \\neq x^{-1}",
+   "our_latex": "\\[\\begin{array}{l}(p-1)!=1\\cdot2\\cdot3\\cdots(p+1)\\\\ \\text{pair} \\quad \\{x,x^{-1}\\}\\quad \\text{if}x \\neq x^{-1}\\text{then they cancel}\\\\ \\text{in the product}\\end{array}\\]",
+   "model_latex": "$\\begin{array}{l}(p-1)!=1\\cdot2\\cdot3\\cdots(p+1)\\\\ \\text{pair} \\quad \\{x,x^{-1}\\}\\quad \\text{if}x \\neq x^{-1}\\text{then they cancel}\\\\ \\text{in the product}\\end{array}$",
+   "placed_at": 175,
+   "anchor": [
+    169,
+    169
+   ],
+   "abs_error_words": 6,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-BC0F9-2545450",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "\\bar{x}=\\bar{x}^{-1}",
+   "our_latex": "\\[\\langle=\\rangle\\quad\\overline{x}^{2}=1\\]",
+   "model_latex": "$\\langle=\\rangle\\quad\\overline{x}^{2}=1$",
+   "placed_at": 67,
+   "anchor": [
+    47,
+    47
+   ],
+   "abs_error_words": 20,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-C00E5-0155450",
+   "gold_index": 5,
+   "split": "dev",
+   "gold_latex": "x_{t}=k+\\#\\left\\{n \\geqslant 1: \\sum_{i=1}^{n} z_{i} \\leq t\\right\\}",
+   "our_latex": "\\[\\begin{array}{l} process\\ (x_{t})_{t\\geq0}\\ \\text{defined by}\\\\ x_{t}=k+\\#\\{n\\geq1:\\sum_{i=1}^{n} z_{i}\\leq t\\} \\end{array}\\]",
+   "model_latex": "$\\begin{array}{l} process\\ (x_{t})_{t\\geq0}\\ \\text{defined by}\\\\ x_{t}=k+\\#\\{n\\geq1:\\sum_{i=1}^{n} z_{i}\\leq t\\} \\end{array}$",
+   "placed_at": 280,
+   "anchor": [
+    150,
+    150
+   ],
+   "abs_error_words": 130,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-C00E5-0252450",
+   "gold_index": 2,
+   "split": "dev",
+   "gold_latex": "K \\tilde U\\{1,2, \\ldots, n\\}",
+   "our_latex": "\\[M:=\\min\\{E_{1},E_{2},\\ldots,E_{n}\\}\\]",
+   "model_latex": "$M:=\\min\\{E_{1},E_{2},\\ldots,E_{n}\\}$",
+   "placed_at": 264,
+   "anchor": [
+    140,
+    140
+   ],
+   "abs_error_words": 124,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-C00E5-0252450",
+   "gold_index": 4,
+   "split": "dev",
+   "gold_latex": "M:=\\min \\left\\{E_{1}, E_{2}, \\ldots, E_{n}\\right\\} \\text {, }",
+   "our_latex": "\\[M:=\\min\\{E_{1},E_{2},\\ldots,E_{n}\\}\\]",
+   "model_latex": "$M:=\\min\\{E_{1},E_{2},\\ldots,E_{n}\\}$",
+   "placed_at": 264,
+   "anchor": [
+    97,
+    97
+   ],
+   "abs_error_words": 167,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-C00E5-0302450",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "(\\lambda)",
+   "our_latex": "\\[\\mathrm{Exp}(\\lambda)\\;\\mathrm{time},\\mathrm{independently}\\;\\mathrm{and}\\]",
+   "model_latex": "$\\mathrm{Exp}(\\lambda)\\;\\mathrm{time},\\mathrm{independently}\\;\\mathrm{and}$",
+   "placed_at": 34,
+   "anchor": [
+    35,
+    35
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-C00E5-0302450",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "(n \\lambda)",
+   "our_latex": "\\[Exp(n\\lambda)~\\text{time}.\\]",
+   "model_latex": "$Exp(n\\lambda)~\\text{time}.$",
+   "placed_at": 105,
+   "anchor": [
+    107,
+    107
+   ],
+   "abs_error_words": 2,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-C00E5-0338450",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "\\lambda",
+   "our_latex": "\\[\\text{birthtime gets a new Exp}(\\lambda)\\text{time}\\]",
+   "model_latex": "$\\text{birthtime gets a new Exp}(\\lambda)\\text{time}$",
+   "placed_at": 62,
+   "anchor": [
+    28,
+    28
+   ],
+   "abs_error_words": 34,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-C00E5-0651450",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "T=u",
+   "our_latex": "\\[\\begin{aligned}m(t)&=\\mathbb{E}[Y_{t}]\\\\&=\\mathbb{E}[Y_{t}\\mathbb{1}_{\\{T\\leq t\\}}]+\\mathbb{E}[Y_{t}\\mathbb{1}_{[T>t]}]\\\\&=\\int_{0}^{t}\\mathbb{E}[Y_{t}\\mid T=u]\\lambda e^{-\\lambda u}du\\\\&\\quad+\\mathbb{P}(T>t)\\end{aligned}\\]",
+   "model_latex": "$\\[\\begin{aligned}m(t)&=\\mathbb{E}[Y_{t}]\\\\&=\\mathbb{E}[Y_{t}\\mathbb{1}_{\\{T\\leq t\\}}]+\\mathbb{E}[Y_{t}\\mathbb{1}_{[T>t]}]\\\\&=\\int_{0}^{t}\\mathbb{E}[Y_{t}\\mid T=u]\\lambda e^{-\\lambda u}du\\\\&\\quad+\\mathbb{P}(T>t)\\end{aligned}\\]$",
+   "placed_at": 715,
+   "anchor": [
+    568,
+    568
+   ],
+   "abs_error_words": 147,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-C00E5-0651450",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "\\begin{aligned} m(t)= & \\mathbb{E}\\left[y_{t}\\right] \\\\ = & \\mathbb{E}\\left[y_{t} \\mathbb{1}_{\\{T \\leq t\\}}\\right]+\\mathbb{E}\\left[y_{t} \\mathbb{1}\\{T>t\\}\\right] \\\\ = & \\int_{0}^{t} \\mathbb{E}\\left[Y_{t} \\mid T=u\\right] \\lambda e^{-\\lambda u} d u \\\\ & +\\mathbb{P}(T>t) \\end{aligned}",
+   "our_latex": "\\[\\begin{aligned}m(t)&=\\mathbb{E}[Y_{t}]\\\\&=\\mathbb{E}[Y_{t}\\mathbb{1}_{\\{T\\leq t\\}}]+\\mathbb{E}[Y_{t}\\mathbb{1}_{[T>t]}]\\\\&=\\int_{0}^{t}\\mathbb{E}[Y_{t}\\mid T=u]\\lambda e^{-\\lambda u}du\\\\&\\quad+\\mathbb{P}(T>t)\\end{aligned}\\]",
+   "model_latex": "$\\[\\begin{aligned}m(t)&=\\mathbb{E}[Y_{t}]\\\\&=\\mathbb{E}[Y_{t}\\mathbb{1}_{\\{T\\leq t\\}}]+\\mathbb{E}[Y_{t}\\mathbb{1}_{[T>t]}]\\\\&=\\int_{0}^{t}\\mathbb{E}[Y_{t}\\mid T=u]\\lambda e^{-\\lambda u}du\\\\&\\quad+\\mathbb{P}(T>t)\\end{aligned}\\]$",
+   "placed_at": 715,
+   "anchor": [
+    492,
+    492
+   ],
+   "abs_error_words": 223,
+   "correct": false,
+   "match_kind": "fully_spoken_disjoint",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-C00E5-0834450",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "\\lambda e^{\\lambda t} m(t)+e^{\\lambda t} m^{\\prime}(t)=2 \\lambda m(t) e^{\\lambda t}",
+   "our_latex": "\\[\\lambda e^{\\lambda t}m(t)+e^{\\lambda t}m^{\\prime}(t)=2\\lambda m(t)e^{\\lambda t}\\]",
+   "model_latex": "$\\lambda e^{\\lambda t}m(t)+e^{\\lambda t}m^{\\prime}(t)=2\\lambda m(t)e^{\\lambda t}$",
+   "placed_at": 426,
+   "anchor": [
+    304,
+    304
+   ],
+   "abs_error_words": 122,
+   "correct": false,
+   "match_kind": "partially_spoken_disjoint",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-C00E5-0834450",
+   "gold_index": 2,
+   "split": "dev",
+   "gold_latex": "e^{\\lambda t} m(t)=2 \\lambda \\int_{0}^{t} m(s) e^{\\lambda s} d s+1",
+   "our_latex": "\\[\\lambda e^{\\lambda t}m(t)+e^{\\lambda t}m^{\\prime}(t)=2\\lambda m(t)e^{\\lambda t}\\]",
+   "model_latex": "$\\lambda e^{\\lambda t}m(t)+e^{\\lambda t}m^{\\prime}(t)=2\\lambda m(t)e^{\\lambda t}$",
+   "placed_at": 426,
+   "anchor": [
+    246,
+    246
+   ],
+   "abs_error_words": 180,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-C00E5-0834450",
+   "gold_index": 4,
+   "split": "dev",
+   "gold_latex": "m(t)=2 \\lambda \\int_{0}^{t} m (s) e^{-\\lambda t} e^{\\lambda s} d s+e^{-\\lambda t}",
+   "our_latex": "\\[\\lambda e^{\\lambda t}m(t)+e^{\\lambda t}m^{\\prime}(t)=2\\lambda m(t)e^{\\lambda t}\\]",
+   "model_latex": "$\\lambda e^{\\lambda t}m(t)+e^{\\lambda t}m^{\\prime}(t)=2\\lambda m(t)e^{\\lambda t}$",
+   "placed_at": 426,
+   "anchor": [
+    193,
+    193
+   ],
+   "abs_error_words": 233,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-C00E5-0834450",
+   "gold_index": 5,
+   "split": "dev",
+   "gold_latex": "m(t)=\\int_{0}^{t} 2 m(t-n) \\lambda e^{-\\lambda n} d n+e^{-\\lambda t}",
+   "our_latex": "\\[\\lambda e^{\\lambda t}m(t)+e^{\\lambda t}m^{\\prime}(t)=2\\lambda m(t)e^{\\lambda t}\\]",
+   "model_latex": "$\\lambda e^{\\lambda t}m(t)+e^{\\lambda t}m^{\\prime}(t)=2\\lambda m(t)e^{\\lambda t}$",
+   "placed_at": 426,
+   "anchor": [
+    52,
+    52
+   ],
+   "abs_error_words": 374,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-C00E5-0834450",
+   "gold_index": 6,
+   "split": "dev",
+   "gold_latex": "m^{\\prime}(t)=\\lambda m(t)",
+   "our_latex": "\\[\\lambda e^{\\lambda t}m(t)+e^{\\lambda t}m^{\\prime}(t)=2\\lambda m(t)e^{\\lambda t}\\]",
+   "model_latex": "$\\lambda e^{\\lambda t}m(t)+e^{\\lambda t}m^{\\prime}(t)=2\\lambda m(t)e^{\\lambda t}$",
+   "placed_at": 426,
+   "anchor": [
+    371,
+    371
+   ],
+   "abs_error_words": 55,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-0410000",
+   "gold_index": 2,
+   "split": "test",
+   "gold_latex": "(a+b) c=a c+b c, \\text { for all } a, b, c \\in \\mathbb{F} .",
+   "our_latex": "\\[(a+b)c=ac+bc,\\text{for all}a,b,c\\in\\mathbb{F}.\\]",
+   "model_latex": "$(a+b)c=ac+bc,\\text{for all}a,b,c\\in\\mathbb{F}.$",
+   "placed_at": 225,
+   "anchor": [
+    212,
+    212
+   ],
+   "abs_error_words": 13,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-0410000",
+   "gold_index": 3,
+   "split": "test",
+   "gold_latex": "1+1+\\cdots+1(p \\text { times })=0",
+   "our_latex": "\\[1+1+\\cdots+1(p\\text{times})=0\\]",
+   "model_latex": "$1+1+\\cdots+1(p\\text{times})=0$",
+   "placed_at": 415,
+   "anchor": [
+    272,
+    272
+   ],
+   "abs_error_words": 143,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-0566000",
+   "gold_index": 2,
+   "split": "test",
+   "gold_latex": "0=\\underbrace{1+\\ldots+1}_{\\text {p times }}=(\\underbrace{1+\\ldots+1}_{\\text {a times }})(\\underbrace{1+\\ldots+1}_{\\text {b times }})",
+   "our_latex": "\\[\\text{Tuer}0=1+\\ldots+1=(1+\\ldots+1)(1+\\ldots+1)\\]",
+   "model_latex": "$\\text{Tuer}0=1+\\ldots+1=(1+\\ldots+1)(1+\\ldots+1)$",
+   "placed_at": 109,
+   "anchor": [
+    108,
+    108
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-0566000",
+   "gold_index": 6,
+   "split": "test",
+   "gold_latex": "p=a b",
+   "our_latex": "\\[\\text{Suppose} p = ab\\text{where } l < a, b < p.\\]",
+   "model_latex": "$\\text{Suppose} p = ab\\text{where } l < a, b < p.$",
+   "placed_at": 45,
+   "anchor": [
+    242,
+    242
+   ],
+   "abs_error_words": 197,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-0670450",
+   "gold_index": 0,
+   "split": "test",
+   "gold_latex": "0: \\mathbb{Q}, \\mathbb{Q}[i], \\mathbb{R}, \\mathbb{C}",
+   "our_latex": "\\[p:\\mathbb{F}_p=\\{0,1,\\cdots,p-1\\}\\]",
+   "model_latex": "",
+   "placed_at": 167,
+   "anchor": [
+    31,
+    31
+   ],
+   "abs_error_words": 136,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-E7B23-0670450",
+   "gold_index": 3,
+   "split": "test",
+   "gold_latex": "\\{a+b i: a, b \\in \\mathbb{Q}\\}",
+   "our_latex": "\\[=\\{a+b i:a,b\\in Q\\}\\]",
+   "model_latex": "",
+   "placed_at": 82,
+   "anchor": [
+    82,
+    82
+   ],
+   "abs_error_words": 0,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-E7B23-0670450",
+   "gold_index": 4,
+   "split": "test",
+   "gold_latex": "p: \\mathbb{F}_{p}=\\{0,1, \\cdots, p-1\\}",
+   "our_latex": "\\[p:\\mathbb{F}_p=\\{0,1,\\cdots,p-1\\}\\]",
+   "model_latex": "",
+   "placed_at": 167,
+   "anchor": [
+    163,
+    163
+   ],
+   "abs_error_words": 4,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-E7B23-0788455",
+   "gold_index": 1,
+   "split": "test",
+   "gold_latex": "\\mathbb{F} \\times V \\rightarrow V",
+   "our_latex": "\\[\\mathbb{F}\\times V\\to V\\]",
+   "model_latex": "",
+   "placed_at": 84,
+   "anchor": [
+    84,
+    84
+   ],
+   "abs_error_words": 0,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-E7B23-0788455",
+   "gold_index": 2,
+   "split": "test",
+   "gold_latex": "\\mathrm{F}",
+   "our_latex": "\\[\\mathbb{F}\\times V\\to V\\]",
+   "model_latex": "",
+   "placed_at": 84,
+   "anchor": [
+    45,
+    45
+   ],
+   "abs_error_words": 39,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-E7B23-0978000",
+   "gold_index": 4,
+   "split": "test",
+   "gold_latex": "a_{1} s_{1}+\\cdots+a_{n} s_{n}=0 \\Rightarrow a_{1}=\\cdots=a_{n}=0 .",
+   "our_latex": "\\[a_{1}s_{1}+\\cdots+a_{n}s_{n}=0\\Rightarrow a_{1}=\\cdots=a_{n}=0.\\]",
+   "model_latex": "$a_{1}s_{1}+\\cdots+a_{n}s_{n}=0\\Rightarrow a_{1}=\\cdots=a_{n}=0.$",
+   "placed_at": 96,
+   "anchor": [
+    95,
+    95
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-0978000",
+   "gold_index": 8,
+   "split": "test",
+   "gold_latex": "v=a_{1} s_{1}+\\cdots+a_{n} s_{n}",
+   "our_latex": "\\[v=a_{1}s_{1}+\\cdots+a_{n}s_{n}.\\]",
+   "model_latex": "$v=a_{1}s_{1}+\\cdots+a_{n}s_{n}.$",
+   "placed_at": 226,
+   "anchor": [
+    225,
+    225
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-1177450",
+   "gold_index": 0,
+   "split": "test",
+   "gold_latex": "S=\\left\\{e_{1}, e_{2}, \\cdots\\right\\}",
+   "our_latex": "\\[S=\\left\\{e_{1},e_{2},\\cdots\\right\\}\\]",
+   "model_latex": "$S=\\left\\{e_{1},e_{2},\\cdots\\right\\}$",
+   "placed_at": 453,
+   "anchor": [
+    368,
+    368
+   ],
+   "abs_error_words": 85,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-1177450",
+   "gold_index": 3,
+   "split": "test",
+   "gold_latex": "V=\\mathbb{R}^{\\mathbb{N}}=\\left\\{\\left(a_{1}, a_{2}, a_{3}, \\cdots\\right) \\mid a_{i} \\in \\mathbb{R}\\right\\},",
+   "our_latex": "\\[V=\\mathbb{R}^{\\mathbb{N}}=\\{(a_1,a_2,a_3,\\cdots)|a_i\\in\\mathbb{R}\\},\\]",
+   "model_latex": "$V=\\mathbb{R}^{\\mathbb{N}}=\\{(a_1,a_2,a_3,\\cdots)|a_i\\in\\mathbb{R}\\},$",
+   "placed_at": 193,
+   "anchor": [
+    173,
+    173
+   ],
+   "abs_error_words": 20,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-1177450",
+   "gold_index": 6,
+   "split": "test",
+   "gold_latex": "\\{(1,0, \\cdots, 0), \\cdots,(0, \\cdots, 0,1)\\}",
+   "our_latex": "\\[e_{1}=(1,0,0,\\cdots)\\]",
+   "model_latex": "$e_{1}=(1,0,0,\\cdots)$",
+   "placed_at": 453,
+   "anchor": [
+    64,
+    64
+   ],
+   "abs_error_words": 389,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-1177450",
+   "gold_index": 7,
+   "split": "test",
+   "gold_latex": "e_{1}=(1,0,0, \\cdots), \\cdots",
+   "our_latex": "\\[e_{1}=(1,0,0,\\cdots)\\]",
+   "model_latex": "$e_{1}=(1,0,0,\\cdots)$",
+   "placed_at": 453,
+   "anchor": [
+    362,
+    362
+   ],
+   "abs_error_words": 91,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-1350450",
+   "gold_index": 0,
+   "split": "test",
+   "gold_latex": "\\left(a_{1} e_{1}+\\cdots+a_{n} e_{n}\\right)(j)=O(j)",
+   "our_latex": "\\[\\begin{array}{l} \\text{Suppose} a_{1}e_{1}+\\cdots+a_{n}e_{n}=\\bigcirc\\text{for some} a_{1},\\ldots,a_{n}\\in\\mathbb{R}. \\\\ \\text{Here} (a_{1}e_{1}+\\cdots+a_{n}e_{n})(j)=O(j) \\\\ i.e. q j=O,\\text{for any} j\\in\\mathbb{N}. \\\\ \\text{Let} f=(i_{1},1,1,\\ldots)\\in V.\\text{well} f\\notin\\operatorname{Span}(S)=W. \\end{array}\\]",
+   "model_latex": "$\\[\\begin{array}{l} \\text{Suppose} a_{1}e_{1}+\\cdots+a_{n}e_{n}=\\bigcirc\\text{for some} a_{1},\\ldots,a_{n}\\in\\mathbb{R}. \\\\ \\text{Here} (a_{1}e_{1}+\\cdots+a_{n}e_{n})(j)=O(j) \\\\ i.e. q j=O,\\text{for any} j\\in\\mathbb{N}. \\\\ \\text{Let} f=(i_{1},1,1,\\ldots)\\in V.\\text{well} f\\notin\\operatorname{Span}(S)=W. \\end{array}\\]$",
+   "placed_at": 124,
+   "anchor": [
+    123,
+    123
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-1350450",
+   "gold_index": 2,
+   "split": "test",
+   "gold_latex": "a_{1}, \\ldots, a_{n} \\in \\mathbb{R}",
+   "our_latex": "\\[\\begin{array}{l} \\text{Suppose} a_{1}e_{1}+\\cdots+a_{n}e_{n}=\\bigcirc\\text{for some} a_{1},\\ldots,a_{n}\\in\\mathbb{R}. \\\\ \\text{Here} (a_{1}e_{1}+\\cdots+a_{n}e_{n})(j)=O(j) \\\\ i.e. q j=O,\\text{for any} j\\in\\mathbb{N}. \\\\ \\text{Let} f=(i_{1},1,1,\\ldots)\\in V.\\text{well} f\\notin\\operatorname{Span}(S)=W. \\end{array}\\]",
+   "model_latex": "$\\[\\begin{array}{l} \\text{Suppose} a_{1}e_{1}+\\cdots+a_{n}e_{n}=\\bigcirc\\text{for some} a_{1},\\ldots,a_{n}\\in\\mathbb{R}. \\\\ \\text{Here} (a_{1}e_{1}+\\cdots+a_{n}e_{n})(j)=O(j) \\\\ i.e. q j=O,\\text{for any} j\\in\\mathbb{N}. \\\\ \\text{Let} f=(i_{1},1,1,\\ldots)\\in V.\\text{well} f\\notin\\operatorname{Span}(S)=W. \\end{array}\\]$",
+   "placed_at": 124,
+   "anchor": [
+    62,
+    62
+   ],
+   "abs_error_words": 62,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-1350450",
+   "gold_index": 4,
+   "split": "test",
+   "gold_latex": "f \\notin \\operatorname{Span}(S)=W",
+   "our_latex": "\\[\\begin{array}{l} \\text{Suppose} a_{1}e_{1}+\\cdots+a_{n}e_{n}=\\bigcirc\\text{for some} a_{1},\\ldots,a_{n}\\in\\mathbb{R}. \\\\ \\text{Here} (a_{1}e_{1}+\\cdots+a_{n}e_{n})(j)=O(j) \\\\ i.e. q j=O,\\text{for any} j\\in\\mathbb{N}. \\\\ \\text{Let} f=(i_{1},1,1,\\ldots)\\in V.\\text{well} f\\notin\\operatorname{Span}(S)=W. \\end{array}\\]",
+   "model_latex": "$\\[\\begin{array}{l} \\text{Suppose} a_{1}e_{1}+\\cdots+a_{n}e_{n}=\\bigcirc\\text{for some} a_{1},\\ldots,a_{n}\\in\\mathbb{R}. \\\\ \\text{Here} (a_{1}e_{1}+\\cdots+a_{n}e_{n})(j)=O(j) \\\\ i.e. q j=O,\\text{for any} j\\in\\mathbb{N}. \\\\ \\text{Let} f=(i_{1},1,1,\\ldots)\\in V.\\text{well} f\\notin\\operatorname{Span}(S)=W. \\end{array}\\]$",
+   "placed_at": 124,
+   "anchor": [
+    301,
+    301
+   ],
+   "abs_error_words": 177,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-1350450",
+   "gold_index": 6,
+   "split": "test",
+   "gold_latex": "j \\in \\mathbb{N}",
+   "our_latex": "\\[\\begin{array}{l} \\text{Suppose} a_{1}e_{1}+\\cdots+a_{n}e_{n}=\\bigcirc\\text{for some} a_{1},\\ldots,a_{n}\\in\\mathbb{R}. \\\\ \\text{Here} (a_{1}e_{1}+\\cdots+a_{n}e_{n})(j)=O(j) \\\\ i.e. q j=O,\\text{for any} j\\in\\mathbb{N}. \\\\ \\text{Let} f=(i_{1},1,1,\\ldots)\\in V.\\text{well} f\\notin\\operatorname{Span}(S)=W. \\end{array}\\]",
+   "model_latex": "$\\[\\begin{array}{l} \\text{Suppose} a_{1}e_{1}+\\cdots+a_{n}e_{n}=\\bigcirc\\text{for some} a_{1},\\ldots,a_{n}\\in\\mathbb{R}. \\\\ \\text{Here} (a_{1}e_{1}+\\cdots+a_{n}e_{n})(j)=O(j) \\\\ i.e. q j=O,\\text{for any} j\\in\\mathbb{N}. \\\\ \\text{Let} f=(i_{1},1,1,\\ldots)\\in V.\\text{well} f\\notin\\operatorname{Span}(S)=W. \\end{array}\\]$",
+   "placed_at": 124,
+   "anchor": [
+    45,
+    45
+   ],
+   "abs_error_words": 79,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-1529000",
+   "gold_index": 2,
+   "split": "test",
+   "gold_latex": "\\begin{array}{l} T\\left(v+v^{\\prime}\\right)=T(v)+T\\left(v^{\\prime}\\right) \\\\ T(a v)=a T(v) \\end{array}",
+   "our_latex": "\\[\\begin{array}{c} T(v+v^{\\prime})=T(v)+T(v^{\\prime}) \\\\ T(a v)=a T(v) \\end{array}\\]",
+   "model_latex": "",
+   "placed_at": 294,
+   "anchor": [
+    294,
+    294
+   ],
+   "abs_error_words": 0,
+   "correct": true,
+   "match_kind": null,
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-E7B23-1529000",
+   "gold_index": 3,
+   "split": "test",
+   "gold_latex": "\\mathbb{F}",
+   "our_latex": "\\[a\\in\\mathbb{F}\\]",
+   "model_latex": "$a\\in\\mathbb{F}$",
+   "placed_at": 178,
+   "anchor": [
+    178,
+    178
+   ],
+   "abs_error_words": 0,
+   "correct": true,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-1529000",
+   "gold_index": 4,
+   "split": "test",
+   "gold_latex": "a \\in \\mathbb{F}, v, v^{\\prime} \\in V",
+   "our_latex": "\\[a\\in\\mathbb{F}\\]",
+   "model_latex": "$a\\in\\mathbb{F}$",
+   "placed_at": 178,
+   "anchor": [
+    223,
+    223
+   ],
+   "abs_error_words": 45,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-1769000",
+   "gold_index": 0,
+   "split": "test",
+   "gold_latex": "S, T \\in \\operatorname{Hom}(V, W)",
+   "our_latex": "\\[T\\in\\operatorname{Hom}(V,W)\\]",
+   "model_latex": "$T\\in\\operatorname{Hom}(V,W)$",
+   "placed_at": 380,
+   "anchor": [
+    462,
+    462
+   ],
+   "abs_error_words": 82,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-1769000",
+   "gold_index": 3,
+   "split": "test",
+   "gold_latex": "V \\stackrel{S, T}{\\rightarrow} w",
+   "our_latex": "\\[V\\xrightarrow{S T}w\\]",
+   "model_latex": "$V\\xrightarrow{S T}w$",
+   "placed_at": 512,
+   "anchor": [
+    368,
+    368
+   ],
+   "abs_error_words": 144,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-1769000",
+   "gold_index": 7,
+   "split": "test",
+   "gold_latex": "\\operatorname{Hom}(V, W)",
+   "our_latex": "\\[T\\in\\operatorname{Hom}(V,W)\\]",
+   "model_latex": "$T\\in\\operatorname{Hom}(V,W)$",
+   "placed_at": 380,
+   "anchor": [
+    369,
+    369
+   ],
+   "abs_error_words": 11,
+   "correct": true,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-1769000",
+   "gold_index": 9,
+   "split": "test",
+   "gold_latex": "e_{n}=(0, \\cdots, 1,0, \\cdots) \\mapsto x^{n-1}",
+   "our_latex": "\\[e_{n}=(0,\\cdots,1,0,\\cdots)\\mapsto x^{n-1}\\]",
+   "model_latex": "$e_{n}=(0,\\cdots,1,0,\\cdots)\\mapsto x^{n-1}$",
+   "placed_at": 209,
+   "anchor": [
+    208,
+    208
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-1769000",
+   "gold_index": 10,
+   "split": "test",
+   "gold_latex": "f(x) \\mapsto x f(x)",
+   "our_latex": "\\[f(x)\\mapsto x f(x)\\]",
+   "model_latex": "$f(x)\\mapsto x f(x)$",
+   "placed_at": 49,
+   "anchor": [
+    48,
+    48
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-2291000",
+   "gold_index": 4,
+   "split": "test",
+   "gold_latex": "T\\left(e_{j}\\right)=a_{1 j} e_{1}^{\\prime}+\\cdots+a_{m j} e_{m}^{\\prime} .",
+   "our_latex": "\\[T(e_{i})=a_{1i}e_{1}^{\\prime}+\\cdots+a_{mi}e_{m}^{\\prime}.\\]",
+   "model_latex": "$T(e_{i})=a_{1i}e_{1}^{\\prime}+\\cdots+a_{mi}e_{m}^{\\prime}.$",
+   "placed_at": 445,
+   "anchor": [
+    650,
+    650
+   ],
+   "abs_error_words": 205,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-2291000",
+   "gold_index": 7,
+   "split": "test",
+   "gold_latex": "\\mathcal{B}=\\left\\{e_{1}, \\cdots, e_{n}\\right\\}",
+   "our_latex": "\\[\\mathcal{B}=\\{e_{1},\\cdots,e_{n}\\}\\]",
+   "model_latex": "$\\mathcal{B}=\\{e_{1},\\cdots,e_{n}\\}$",
+   "placed_at": 308,
+   "anchor": [
+    307,
+    307
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-2291000",
+   "gold_index": 9,
+   "split": "test",
+   "gold_latex": "\\mathcal{B}^{\\prime \\prime}[S \\circ T]_{\\mathcal{B}}={ }_{\\mathcal{B}^{\\prime \\prime}}[S]_{\\mathcal{B}^{\\prime} \\mathcal{B}^{\\prime}}[T]_{\\mathcal{B}}",
+   "our_latex": "\\[{\\mathcal{B}}^{\\prime\\prime}[S\\circ T]_{\\mathcal{B}}={\\mathcal{B}}^{\\prime\\prime}[S]_{\\mathcal{B}^{\\prime}}\\;{\\mathcal{B}}^{\\prime}[T]_{\\mathcal{B}}\\]",
+   "model_latex": "${\\mathcal{B}}^{\\prime\\prime}[S\\circ T]_{\\mathcal{B}}={\\mathcal{B}}^{\\prime\\prime}[S]_{\\mathcal{B}^{\\prime}}\\;{\\mathcal{B}}^{\\prime}[T]_{\\mathcal{B}}$",
+   "placed_at": 1337,
+   "anchor": [
+    1294,
+    1294
+   ],
+   "abs_error_words": 43,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-2291000",
+   "gold_index": 11,
+   "split": "test",
+   "gold_latex": "\\mathcal{B}^{\\prime}=\\left\\{e_{1}^{\\prime}, \\cdots, e_{m}^{\\prime}\\right\\}",
+   "our_latex": "\\[\\mathcal{B}^{\\prime}=\\{e_{1}^{\\prime},\\cdots,e_{m}^{\\prime}\\}\\]",
+   "model_latex": "$\\mathcal{B}^{\\prime}=\\{e_{1}^{\\prime},\\cdots,e_{m}^{\\prime}\\}$",
+   "placed_at": 330,
+   "anchor": [
+    329,
+    329
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-2291000",
+   "gold_index": 14,
+   "split": "test",
+   "gold_latex": "{ }_{\\mathcal{B}^{\\prime}}[a T]_{\\mathcal{B}}=a\\left({ }_{\\mathcal{B}^{\\prime}}[T]_{\\mathcal{B}}\\right) \\text { and }{ }_{\\mathcal{B}^{\\prime}}[T+S]_{\\mathcal{B}}={ }_{\\mathcal{B}^{\\prime}}[T]_{\\mathcal{B}}+{ }_{\\mathcal{B}^{\\prime}}[S]_{\\mathcal{B}} .",
+   "our_latex": "\\[\\mathcal{B}^{\\prime}[aT]_{\\mathcal{B}}=a(_{\\mathcal{B}}^{\\prime}[T]_{\\mathcal{B}})\\text{and}_{\\mathcal{B}^{\\prime}}[T+S]_{\\mathcal{B}}=_{\\mathcal{B}^{\\prime}}[T]_{\\mathcal{B}}+\\mathcal{B}^{\\prime}[S]_{\\mathcal{B}}.\\]",
+   "model_latex": "$\\mathcal{B}^{\\prime}[aT]_{\\mathcal{B}}=a(_{\\mathcal{B}}^{\\prime}[T]_{\\mathcal{B}})\\text{and}_{\\mathcal{B}^{\\prime}}[T+S]_{\\mathcal{B}}=_{\\mathcal{B}^{\\prime}}[T]_{\\mathcal{B}}+\\mathcal{B}^{\\prime}[S]_{\\mathcal{B}}.$",
+   "placed_at": 827,
+   "anchor": [
+    886,
+    886
+   ],
+   "abs_error_words": 59,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-2364465",
+   "gold_index": 1,
+   "split": "test",
+   "gold_latex": "T \\mapsto_{\\mathcal{B}^{\\prime}}[T]_{\\mathcal{B}}",
+   "our_latex": "\\[T\\mapsto_{\\mathcal{B}^{\\prime}}[T]_{\\mathcal{B}}\\]",
+   "model_latex": "$T\\mapsto_{\\mathcal{B}^{\\prime}}[T]_{\\mathcal{B}}$",
+   "placed_at": 117,
+   "anchor": [
+    97,
+    97
+   ],
+   "abs_error_words": 20,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-2364465",
+   "gold_index": 4,
+   "split": "test",
+   "gold_latex": "\\mathcal{B}",
+   "our_latex": "\\[T\\mapsto_{\\mathcal{B}^{\\prime}}[T]_{\\mathcal{B}}\\]",
+   "model_latex": "$T\\mapsto_{\\mathcal{B}^{\\prime}}[T]_{\\mathcal{B}}$",
+   "placed_at": 117,
+   "anchor": [
+    69,
+    69
+   ],
+   "abs_error_words": 48,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-2364465",
+   "gold_index": 5,
+   "split": "test",
+   "gold_latex": "\\mathcal{B}^{\\prime}",
+   "our_latex": "\\[T\\mapsto_{\\mathcal{B}^{\\prime}}[T]_{\\mathcal{B}}\\]",
+   "model_latex": "$T\\mapsto_{\\mathcal{B}^{\\prime}}[T]_{\\mathcal{B}}$",
+   "placed_at": 117,
+   "anchor": [
+    72,
+    72
+   ],
+   "abs_error_words": 45,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E7B23-2576000",
+   "gold_index": 2,
+   "split": "test",
+   "gold_latex": "\\phi: T \\longmapsto B^{\\prime}[T]_{B}",
+   "our_latex": "\\[\\phi:T\\mapsto e^{\\left[T\\right]}_{\\beta}\\]",
+   "model_latex": "$\\phi:T\\mapsto e^{\\left[T\\right]}_{\\beta}$",
+   "placed_at": 517,
+   "anchor": [
+    59,
+    59
+   ],
+   "abs_error_words": 458,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E9A6D-1072450",
+   "gold_index": 4,
+   "split": "test",
+   "gold_latex": "\\Leftrightarrow \\forall_{i \\in I} \\exists_{i \\in I} g c d \\left\\{n \\geq 1: p_{i i}^{(n)}>0\\right\\}=1",
+   "our_latex": "\\[\\frac{x}{p}a p e r o d i c(\\Rightarrow\\forall i\\in I)f_{i\\in I}g c d\\{n\\geq1:p_{i i}^{(n)}>0\\}=1\\]",
+   "model_latex": "$\\frac{x}{p}a p e r o d i c(\\Rightarrow\\forall i\\in I)f_{i\\in I}g c d\\{n\\geq1:p_{i i}^{(n)}>0\\}=1$",
+   "placed_at": 219,
+   "anchor": [
+    218,
+    218
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E9A6D-1072450",
+   "gold_index": 8,
+   "split": "test",
+   "gold_latex": "\\Longleftrightarrow \\forall_{i in I} \\mathbb{E}_{i} (\\text{inf} \\{ n \\geq 1: X_{n} = i \\}) < \\infty",
+   "our_latex": "\\[\\text{P}(\\min\\{n\\geq1\\};x_{n}=i\\} < \\infty) = 1\\]",
+   "model_latex": "$P(\\min\\{n\\geq1\\};x_{n}=i\\} < \\infty) = 1$",
+   "placed_at": 314,
+   "anchor": [
+    372,
+    372
+   ],
+   "abs_error_words": 58,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-E9A6D-1072450",
+   "gold_index": 15,
+   "split": "test",
+   "gold_latex": "\\mathbb{P}\\left( inj \\{ n \\geq 1: X_{n}=i \\} <\\infty \\right)=1",
+   "our_latex": "\\[\\text{P}(\\min\\{n\\geq1\\};x_{n}=i\\} < \\infty) = 1\\]",
+   "model_latex": "$P(\\min\\{n\\geq1\\};x_{n}=i\\} < \\infty) = 1$",
+   "placed_at": 314,
+   "anchor": [
+    272,
+    272
+   ],
+   "abs_error_words": 42,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-E9A6D-2511450",
+   "gold_index": 10,
+   "split": "test",
+   "gold_latex": "\\lambda",
+   "our_latex": "\\[\\begin{array}{l} \\lambda~any initial~dist^n\\\\ (X_n)~MC~starting~acc.~to~d\\\\ (Y_n)~MC~starting~acc.~to~\\pi \\end{array}\\]",
+   "model_latex": "$\\[\\begin{array}{l} \\lambda~any initial~dist^n\\\\ (X_n)~MC~starting~acc.~to~d\\\\ (Y_n)~MC~starting~acc.~to~\\pi \\end{array}$",
+   "placed_at": 962,
+   "anchor": [
+    782,
+    782
+   ],
+   "abs_error_words": 180,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-E9A6D-2726450",
+   "gold_index": 7,
+   "split": "test",
+   "gold_latex": "\\mid n \\geq 0: X_{n}=Y_{n}",
+   "our_latex": "\\[T=\\min f1n \\geq 0: x_{n}=y_{n}\\]",
+   "model_latex": "$T=\\min f1n \\geq 0: x_{n}=y_{n}$",
+   "placed_at": 412,
+   "anchor": [
+    404,
+    404
+   ],
+   "abs_error_words": 8,
+   "correct": true,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-ED58D-0510450",
+   "gold_index": 0,
+   "split": "test",
+   "gold_latex": "\\Delta w:=w_{x x}+w_{y y} \\geqslant 0",
+   "our_latex": "\\[\\Delta w: = w_{x} x + w_{yy} \\geq 0 \\\\\nin\\ \\Omega\\]",
+   "model_latex": "$\\Delta w: = w_{x} x + w_{yy} \\geq 0 \\\\ in\\ \\Omega$",
+   "placed_at": 1403,
+   "anchor": [
+    132,
+    132
+   ],
+   "abs_error_words": 1271,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-ED58D-0510450",
+   "gold_index": 1,
+   "split": "test",
+   "gold_latex": "\\Omega",
+   "our_latex": "\\[\\Delta w: = w_{x} x + w_{yy} \\geq 0 \\\\\nin\\ \\Omega\\]",
+   "model_latex": "$\\Delta w: = w_{x} x + w_{yy} \\geq 0 \\\\ in\\ \\Omega$",
+   "placed_at": 1403,
+   "anchor": [
+    159,
+    159
+   ],
+   "abs_error_words": 1244,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-ED58D-0510450",
+   "gold_index": 4,
+   "split": "test",
+   "gold_latex": "\\quad w(x, t)=g(x, t) \\quad x \\in \\partial \\Omega",
+   "our_latex": "\\[\\Delta w: = w_{x} x + w_{yy} \\geq 0 \\\\\nin\\ \\Omega\\]",
+   "model_latex": "$\\Delta w: = w_{x} x + w_{yy} \\geq 0 \\\\ in\\ \\Omega$",
+   "placed_at": 1403,
+   "anchor": [
+    983,
+    983
+   ],
+   "abs_error_words": 420,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-ED58D-0510450",
+   "gold_index": 5,
+   "split": "test",
+   "gold_latex": "\\quad w_{+}-w_{x x} \\leqslant 0",
+   "our_latex": "\\[w+-w\\times\\leq0\\]",
+   "model_latex": "$w+-w\\times\\leq0$",
+   "placed_at": 1403,
+   "anchor": [
+    463,
+    463
+   ],
+   "abs_error_words": 940,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-ED58D-0510450",
+   "gold_index": 8,
+   "split": "test",
+   "gold_latex": "w_{t}-\\Delta w \\leq 0",
+   "our_latex": "\\[w+-w\\times\\leq0\\]",
+   "model_latex": "$w+-w\\times\\leq0$",
+   "placed_at": 1403,
+   "anchor": [
+    442,
+    442
+   ],
+   "abs_error_words": 961,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-ED58D-0768450",
+   "gold_index": 1,
+   "split": "test",
+   "gold_latex": "\\Omega_{T}",
+   "our_latex": "\\[w_{+}-w_{x x}\\leq0\\text{in}\\Omega_{T}\\]",
+   "model_latex": "$w_{+}-w_{x x}\\leq0\\text{in}\\Omega_{T}$",
+   "placed_at": 496,
+   "anchor": [
+    147,
+    147
+   ],
+   "abs_error_words": 349,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-ED58D-0768450",
+   "gold_index": 5,
+   "split": "test",
+   "gold_latex": "t=0, t=T",
+   "our_latex": "\\[t=0,t=T\\]",
+   "model_latex": "$t=0,t=T$",
+   "placed_at": 171,
+   "anchor": [
+    181,
+    181
+   ],
+   "abs_error_words": 10,
+   "correct": true,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-ED58D-0768450",
+   "gold_index": 6,
+   "split": "test",
+   "gold_latex": "w: \\overline{\\Omega_{T}} \\rightarrow \\mathbb{IR}",
+   "our_latex": "\\[w:\\overline{\\Omega_{T}}\\rightarrow\\mathbb{R}\\]",
+   "model_latex": "$w:\\overline{\\Omega_{T}}\\rightarrow\\mathbb{R}$",
+   "placed_at": 467,
+   "anchor": [
+    477,
+    477
+   ],
+   "abs_error_words": 10,
+   "correct": true,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-ED58D-0768450",
+   "gold_index": 7,
+   "split": "test",
+   "gold_latex": "w_{+}-w_{x x} \\leq 0",
+   "our_latex": "\\[w_{+}-w_{x x}\\leq0\\text{in}\\Omega_{T}\\]",
+   "model_latex": "$w_{+}-w_{x x}\\leq0\\text{in}\\Omega_{T}$",
+   "placed_at": 496,
+   "anchor": [
+    505,
+    505
+   ],
+   "abs_error_words": 9,
+   "correct": true,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-ED58D-1260450",
+   "gold_index": 8,
+   "split": "test",
+   "gold_latex": "t^{*}<T",
+   "our_latex": "\\[+^{x}<T\\]",
+   "model_latex": "",
+   "placed_at": 566,
+   "anchor": [
+    566,
+    566
+   ],
+   "abs_error_words": 0,
+   "correct": true,
+   "match_kind": null,
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-ED58D-1260450",
+   "gold_index": 12,
+   "split": "test",
+   "gold_latex": "w_{t}-w_{x x}<0 \\text { in } \\Omega_{T}",
+   "our_latex": "\\[W+-W_{xx}<0\\quad\\text{in }\\Omega_{T}\\]",
+   "model_latex": "",
+   "placed_at": 204,
+   "anchor": [
+    204,
+    204
+   ],
+   "abs_error_words": 0,
+   "correct": true,
+   "match_kind": null,
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-ED58D-1260450",
+   "gold_index": 13,
+   "split": "test",
+   "gold_latex": "w_{x}\\left(p^{*}\\right)=0, w_{x}\\left(p^{*}\\right) \\leq 0",
+   "our_latex": "\\[\\text{So} (w_{t} - w_{xx}) (p^{x}) \\geq 0 \\quad \\underline{\\text{S}}\\]",
+   "model_latex": "",
+   "placed_at": 1031,
+   "anchor": [
+    742,
+    742
+   ],
+   "abs_error_words": 289,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": false
+  },
+  {
+   "window_id": "MLS-ED58D-1772450",
+   "gold_index": 10,
+   "split": "test",
+   "gold_latex": "w_{t}-w_{x x} \\leqslant 0",
+   "our_latex": "\\[w t-w\\times x\\leq0i n\\Omega T\\]",
+   "model_latex": "$w t-w\\times x\\leq0i n\\Omega T$",
+   "placed_at": 36,
+   "anchor": [
+    32,
+    32
+   ],
+   "abs_error_words": 4,
+   "correct": true,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-ED58D-2191450",
+   "gold_index": 2,
+   "split": "test",
+   "gold_latex": "\\exists x^{*}",
+   "our_latex": "\\[\\begin{array}{l} 2.4. \\exists x^{*} s.t. \\\\ w_{1}(x^{*},T^{*}) = w_{2}(x^{*},T^{*}). \\end{array}\\]",
+   "model_latex": "$\\[\\begin{array}{l} 2.4. \\exists x^{*} s.t. \\\\ w_{1}(x^{*},T^{*}) = w_{2}(x^{*},T^{*}). \\end{array}\\]$",
+   "placed_at": 592,
+   "anchor": [
+    572,
+    572
+   ],
+   "abs_error_words": 20,
+   "correct": false,
+   "match_kind": null,
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-FB9EE-0386000",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "\\Psi(\\vec{x}, t)",
+   "our_latex": "\\[\\Psi(\\vec{x},t)?\\]",
+   "model_latex": "$\\Psi(\\vec{x},t)?$",
+   "placed_at": 389,
+   "anchor": [
+    51,
+    51
+   ],
+   "abs_error_words": 338,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-FB9EE-0516000",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "\\rho(\\vec{x}, t) \\equiv|\\Psi(\\vec{x}, t)|^{2}",
+   "our_latex": "\\[\\rho(\\vec{x},t)\\equiv|\\varPsi(\\vec{x},t)|^{2}\\]",
+   "model_latex": "$\\rho(\\vec{x},t)\\equiv|\\varPsi(\\vec{x},t)|^{2}$",
+   "placed_at": 312,
+   "anchor": [
+    276,
+    276
+   ],
+   "abs_error_words": 36,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-FB9EE-0604000",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "0<\\iiint_{\\mathbb{R}^{3}}|\\Psi(\\vec{x}, t)|^{2} \\mathrm{~d}^{3} x<\\infty, \\quad \\forall \\text { time } t",
+   "our_latex": "\\[0<\\iiint_{\\mathbb{R}^{3}}\\left|\\Psi(\\vec{x},t)\\right|^{2}\\mathrm{d}^{3}x<\\infty,\\quad\\forall\\text{time}t\\]",
+   "model_latex": "$0<\\iiint_{\\mathbb{R}^{3}}\\left|\\Psi(\\vec{x},t)\\right|^{2}\\mathrm{d}^{3}x<\\infty,\\quad\\forall\\text{time}t$",
+   "placed_at": 156,
+   "anchor": [
+    155,
+    155
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-FB9EE-0604000",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "\\Psi(\\vec{x}, t)",
+   "our_latex": "\\[\\mathbb{P}_{\\Psi}(D)=\\iiint_{D}\\left|\\Psi(\\vec{x},t)\\right|^{2}\\mathrm{d}^{3}x\\]",
+   "model_latex": "$\\mathbb{P}_{\\Psi}(D)=\\iiint_{D}\\left|\\Psi(\\vec{x},t)\\right|^{2}\\mathrm{d}^{3}x$",
+   "placed_at": 54,
+   "anchor": [
+    89,
+    89
+   ],
+   "abs_error_words": 35,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-FB9EE-0604000",
+   "gold_index": 3,
+   "split": "dev",
+   "gold_latex": "\\iiint_{\\mathbb{R}^{3}}|\\Psi(\\vec{x}, t)|^{2} \\mathrm{~d}^{3} x=1, \\quad \\forall \\text { time } t",
+   "our_latex": "\\[\\iiint_{\\mathbb{R}^3}|\\Psi(\\vec{x},t)|^2\\,\\mathrm{d}^3x=1\\,,\\quad\\forall\\,\\text{time}t\\]",
+   "model_latex": "$\\iiint_{\\mathbb{R}^3}|\\Psi(\\vec{x},t)|^2\\,\\mathrm{d}^3x=1\\,,\\quad\\forall\\,\\text{time}t$",
+   "placed_at": 186,
+   "anchor": [
+    185,
+    185
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-FB9EE-0604000",
+   "gold_index": 4,
+   "split": "dev",
+   "gold_latex": "\\mathbb{P}_{\\Psi}(D)=\\iiint_{D}|\\Psi(\\vec{x}, t)|^{2} \\mathrm{~d}^{3} x",
+   "our_latex": "\\[\\mathbb{P}_{\\Psi}(D)=\\iiint_{D}\\left|\\Psi(\\vec{x},t)\\right|^{2}\\mathrm{d}^{3}x\\]",
+   "model_latex": "$\\mathbb{P}_{\\Psi}(D)=\\iiint_{D}\\left|\\Psi(\\vec{x},t)\\right|^{2}\\mathrm{d}^{3}x$",
+   "placed_at": 54,
+   "anchor": [
+    48,
+    48
+   ],
+   "abs_error_words": 6,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-FB9EE-0848000",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "B=\\sqrt{2 / a}",
+   "our_latex": "\\[B=\\sqrt{2/a}\\]",
+   "model_latex": "$B=\\sqrt{2/a}$",
+   "placed_at": 572,
+   "anchor": [
+    571,
+    571
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-FB9EE-0848000",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "\\int_{-\\infty}^{\\infty}\\left|\\Psi_{n}(x, t)\\right|^{2} \\mathrm{~d} x=|B|^{2} \\int_{0}^{a} \\sin ^{2} \\frac{n \\pi x}{a} \\mathrm{~d} x=\\frac{1}{2} a|B|^{2}",
+   "our_latex": "\\[\\int_{-\\infty}^{\\infty}|\\psi_{n}(x,t)|^{2}\\mathrm{d}x=|B|^{2}\\int_{0}^{a}\\sin^{2}\\frac{n\\pi x}{a}\\mathrm{d}x=\\frac{1}{2}a|B|^{2}\\]",
+   "model_latex": "$\\int_{-\\infty}^{\\infty}|\\psi_{n}(x,t)|^{2}\\mathrm{d}x=|B|^{2}\\int_{0}^{a}\\sin^{2}\\frac{n\\pi x}{a}\\mathrm{d}x=\\frac{1}{2}a|B|^{2}$",
+   "placed_at": 587,
+   "anchor": [
+    504,
+    504
+   ],
+   "abs_error_words": 83,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-FB9EE-0848000",
+   "gold_index": 2,
+   "split": "dev",
+   "gold_latex": "\\int_{-\\infty}^{\\infty}|\\Psi(x, t)|^{2} \\mathrm{~d} x=1",
+   "our_latex": "\\[\\int_{-\\infty}^{\\infty}|\\Psi(x,t)|^{2}\\mathrm{d}x=1\\]",
+   "model_latex": "$\\int_{-\\infty}^{\\infty}|\\Psi(x,t)|^{2}\\mathrm{d}x=1$",
+   "placed_at": 44,
+   "anchor": [
+    43,
+    43
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-FB9EE-0848000",
+   "gold_index": 3,
+   "split": "dev",
+   "gold_latex": "\\mathbf{e}^{\\mathrm{i} \\varphi}",
+   "our_latex": "\\[\\mathrm{e}^{\\mathrm{i}\\varphi}\\]",
+   "model_latex": "$\\mathrm{e}^{\\mathrm{i}\\varphi}$",
+   "placed_at": 352,
+   "anchor": [
+    317,
+    317
+   ],
+   "abs_error_words": 35,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-FB9EE-1046000",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "E=\\frac{\\hbar^{2}|\\overrightarrow{\\boldsymbol{k}}|^{2}}{2 \\boldsymbol{m}}",
+   "our_latex": "\\[E=\\frac{\\hbar^{2}|\\vec{k}|^{2}}{2m}\\]",
+   "model_latex": "$E=\\frac{\\hbar^{2}|\\vec{k}|^{2}}{2m}$",
+   "placed_at": 406,
+   "anchor": [
+    343,
+    343
+   ],
+   "abs_error_words": 63,
+   "correct": false,
+   "match_kind": "named_reference",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-FB9EE-1046000",
+   "gold_index": 2,
+   "split": "dev",
+   "gold_latex": "\\Psi(\\vec{x}, t)=A \\mathrm{e}^{\\mathrm{i} \\vec{k} \\cdot \\vec{x}} \\mathrm{e}^{-\\mathrm{i} E t / \\hbar}",
+   "our_latex": "\\[\\bar{\\Psi}(\\vec{x},t)=A\\mathrm{e}^{\\mathrm{i}\\vec{k}\\cdot\\vec{x}}\\mathrm{e}^{-\\mathrm{i}E t/\\hbar}\\]",
+   "model_latex": "$\\bar{\\Psi}(\\vec{x},t)=A\\mathrm{e}^{\\mathrm{i}\\vec{k}\\cdot\\vec{x}}\\mathrm{e}^{-\\mathrm{i}E t/\\hbar}$",
+   "placed_at": 406,
+   "anchor": [
+    321,
+    321
+   ],
+   "abs_error_words": 85,
+   "correct": false,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-FB9EE-1046000",
+   "gold_index": 8,
+   "split": "dev",
+   "gold_latex": "\\rho(\\vec{x}, t)=|\\Psi(\\vec{x}, t)|^{2}=\\left|\\psi(\\vec{x}) \\mathrm{e}^{-\\mathrm{i} E t / \\hbar}\\right|^{2}=|\\psi(\\vec{x})|^{2}",
+   "our_latex": "\\[\\rho(\\vec{x},t)=|\\varPsi(\\vec{x},t)|^{2}=\\left|\\psi(\\vec{x})\\mathrm{e}^{-\\mathrm{i}E t/\\hbar}\\right|^{2}=|\\psi(\\vec{x})|^{2}\\]",
+   "model_latex": "$\\rho(\\vec{x},t)=|\\varPsi(\\vec{x},t)|^{2}=\\left|\\psi(\\vec{x})\\mathrm{e}^{-\\mathrm{i}E t/\\hbar}\\right|^{2}=|\\psi(\\vec{x})|^{2}$",
+   "placed_at": 205,
+   "anchor": [
+    196,
+    196
+   ],
+   "abs_error_words": 9,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-FB9EE-1139000",
+   "gold_index": 1,
+   "split": "dev",
+   "gold_latex": "\\rho_{n}(x)=\\frac{2}{a} \\sin ^{2} \\frac{n \\pi x}{a}=\\frac{1}{a}\\left(1-\\cos \\frac{2 n \\pi x}{a}\\right)",
+   "our_latex": "\\[\\rho_{n}(x)=\\frac{2}{a}\\sin^{2}\\frac{n\\pi x}{a}=\\frac{1}{a}\\left(1-\\cos\\frac{2n\\pi x}{a}\\right)\\]",
+   "model_latex": "$\\rho_{n}(x)=\\frac{2}{a}\\sin^{2}\\frac{n\\pi x}{a}=\\frac{1}{a}\\left(1-\\cos\\frac{2n\\pi x}{a}\\right)$",
+   "placed_at": 146,
+   "anchor": [
+    139,
+    139
+   ],
+   "abs_error_words": 7,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-FB9EE-1319000",
+   "gold_index": 0,
+   "split": "dev",
+   "gold_latex": "F_{n}(x) \\equiv \\int_{0}^{x} \\rho_{n}(y) \\mathrm{d} y=\\frac{x}{a}-\\frac{1}{2 n \\pi} \\sin \\frac{2 n \\pi x}{a}",
+   "our_latex": "\\[F_{n}(x)\\equiv\\int_{0}^{x}\\rho_{n}(y)dy=\\frac{x}{a}-\\frac{1}{2n\\pi}\\sin\\frac{2n\\pi x}{a}\\]",
+   "model_latex": "$F_{n}(x)\\equiv\\int_{0}^{x}\\rho_{n}(y)dy=\\frac{x}{a}-\\frac{1}{2n\\pi}\\sin\\frac{2n\\pi x}{a}$",
+   "placed_at": 94,
+   "anchor": [
+    93,
+    93
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-FB9EE-1319000",
+   "gold_index": 2,
+   "split": "dev",
+   "gold_latex": "\\boldsymbol{n} \\rightarrow \\infty",
+   "our_latex": "\\[n\\to\\infty\\]",
+   "model_latex": "$n\\to\\infty$",
+   "placed_at": 344,
+   "anchor": [
+    343,
+    343
+   ],
+   "abs_error_words": 1,
+   "correct": true,
+   "match_kind": "fully_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-FB9EE-1319000",
+   "gold_index": 4,
+   "split": "dev",
+   "gold_latex": "\\int_{\\frac{3}{4}}^{\\frac{3 a}{4}}\\left|\\psi_{n}(x)\\right|^{2} \\mathrm{~d} x=F_{n}\\left(\\frac{3 a}{4}\\right)-F_{n}\\left(\\frac{a}{4}\\right)=\\frac{1}{2}+\\frac{1}{n \\pi} \\sin \\frac{n \\pi}{2}",
+   "our_latex": "\\[\\int_{\\frac{a}{4}}^{\\frac{3a}{4}}\\left|\\psi_{n}(x)\\right|^{2}\\mathrm{d}x=F_{n}\\left(\\frac{3a}{4}\\right)-F_{n}\\left(\\frac{a}{4}\\right)=\\frac{1}{2}+\\frac{1}{n\\pi}\\sin\\frac{n\\pi}{2}\\]",
+   "model_latex": "$\\int_{\\frac{a}{4}}^{\\frac{3a}{4}}\\left|\\psi_{n}(x)\\right|^{2}\\mathrm{d}x=F_{n}\\left(\\frac{3a}{4}\\right)-F_{n}\\left(\\frac{a}{4}\\right)=\\frac{1}{2}+\\frac{1}{n\\pi}\\sin\\frac{n\\pi}{2}$",
+   "placed_at": 324,
+   "anchor": [
+    324,
+    324
+   ],
+   "abs_error_words": 0,
+   "correct": true,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  },
+  {
+   "window_id": "MLS-FB9EE-1450000",
+   "gold_index": 2,
+   "split": "dev",
+   "gold_latex": "\\mathbb{E}_{\\Psi_{n}}(x)=\\int_{0}^{a} x \\rho_{n}(x) \\mathrm{d} x=\\int_{0}^{a} x \\frac{1}{a}\\left(1-\\cos \\frac{2 n \\pi x}{a}\\right) \\mathrm{d} x=\\frac{1}{2} a",
+   "our_latex": "\\[\\mathbb{E}_{\\varPsi_{n}}(x)=\\int_{0}^{a}x\\rho_{n}(x)\\mathrm{d}x=\\int_{0}^{a}x\\frac{1}{a}\\left(1-\\cos\\frac{2n\\pi x}{a}\\right)\\mathrm{d}x=\\frac{1}{2}a\\]",
+   "model_latex": "$\\mathbb{E}_{\\varPsi_{n}}(x)=\\int_{0}^{a}x\\rho_{n}(x)\\mathrm{d}x=\\int_{0}^{a}x\\frac{1}{a}\\left(1-\\cos\\frac{2n\\pi x}{a}\\right)\\mathrm{d}x=\\frac{1}{2}a$",
+   "placed_at": 318,
+   "anchor": [
+    244,
+    244
+   ],
+   "abs_error_words": 74,
+   "correct": false,
+   "match_kind": "partially_spoken",
+   "latex_exact": true
+  }
+ ]
+}

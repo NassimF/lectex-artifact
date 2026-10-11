@@ -1,0 +1,50 @@
+Below is (1) the speech-recognition transcript of part of a university
+mathematics lecture and (2) a numbered list of the formulas written on
+the slide that was on screen. The transcript may contain recognition
+errors; that is expected.
+
+Your task: decide which of the listed formulas the speaker actually
+discusses, and for each discussed formula mark WHERE in the transcript it
+is discussed, so it can be inserted at that exact point. Each formula
+comes with a rough spoken form to help you spot it. A formula counts as
+discussed if the speaker reads it out or talks through its content, even
+loosely, partially, or with recognition errors. Most real formulas on a
+slide are discussed at some point; only headers, labels and leftover
+fragments are not.
+
+For each discussed formula, output one line in EXACTLY this format:
+INSERT <formula number> AFTER: "<a short snippet copied from the transcript>"
+
+Rules for the snippet in quotes:
+- Copy it WORD FOR WORD from the transcript above, with the same spelling,
+  even if the transcript has recognition errors. It must appear in the
+  transcript exactly as you write it.
+- NEVER write the formula's spoken form. The "spoken roughly as" hint beside
+  each formula is NOT transcript text: it is a machine-made reading of the
+  symbols, given only so you can recognise which formula is which. Copying
+  that hint, or anything like it, is always wrong, even when the speaker says
+  something similar. The snippet must be the SPEAKER'S OWN WORDS, including his
+  hesitations, fillers and recognition errors, taken from the transcript above.
+- So before you write a snippet: locate the sentence in the transcript, then
+  copy a run of words out of that sentence. Do not compose the snippet from the
+  formula. If you cannot find the words in the transcript, you have the wrong
+  snippet.
+- Keep it to about 15 words, and no more than 15.
+- Choose it at the point where the speaker finishes saying that formula,
+  so the formula gets inserted right where it is discussed.
+- Do not put any double-quote characters inside the snippet.
+- End the line immediately after the closing quote.
+
+Output only these INSERT lines: one per discussed formula, each formula at
+most once, in the order they occur in the transcript. No explanations and
+no other text. If no formula is discussed, output nothing.
+
+IMPORTANT: if you are unsure whether a formula is discussed, INCLUDE it.
+Leaving out a discussed formula is a serious error; including a doubtful
+one is acceptable.
+
+Slide formulas:
+{formulas}
+
+Transcript:
+{transcript}

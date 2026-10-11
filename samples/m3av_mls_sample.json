@@ -1,0 +1,2444 @@
+{
+ "name": "m3av_mls_sample",
+ "built": "2026-10-05",
+ "description": "M3AV MLS sample for the video-to-enriched-transcript framework. The project's scope is MLS only ; CHI-57172 is present as a smoke FIXTURE and must never be pooled into a published figure. Four tiers: smoke (fast per-phase checks, 2), mls-dev (tuning and Stage A eval, 6), mls-test (held out for the paper, 4), mls-train (41, added 2026-10-05 by Phase 6b). mls-train is a PROCESSING tier, not a held-out split in the mls-test sense: nothing is withheld from it, and whether thresholds may be tuned on it is an open question for Phase 7. The future all-domain 'full' tier is deliberately unscoped; adding it is additive because tiers is a list field.",
+ "m3av_root": "/workspace/storage/m3av/data/raw",
+ "tiers": {
+  "smoke": [
+   "MLS-C00E5",
+   "CHI-57172"
+  ],
+  "mls-dev": [
+   "MLS-C00E5",
+   "MLS-15DA1",
+   "MLS-2A8E1",
+   "MLS-792FC",
+   "MLS-BC0F9",
+   "MLS-FB9EE"
+  ],
+  "mls-test": [
+   "MLS-A74A9",
+   "MLS-E7B23",
+   "MLS-E9A6D",
+   "MLS-ED58D"
+  ],
+  "mls-train": [
+   "MLS-03E08",
+   "MLS-04954",
+   "MLS-09327",
+   "MLS-16C53",
+   "MLS-19C34",
+   "MLS-1A1C8",
+   "MLS-1FFCE",
+   "MLS-23D17",
+   "MLS-2AA0B",
+   "MLS-344EC",
+   "MLS-37F66",
+   "MLS-39EAD",
+   "MLS-42794",
+   "MLS-455EE",
+   "MLS-468A7",
+   "MLS-4AA61",
+   "MLS-5242A",
+   "MLS-6A8A0",
+   "MLS-6BB8B",
+   "MLS-7F8A3",
+   "MLS-84FE4",
+   "MLS-88811",
+   "MLS-92F26",
+   "MLS-99933",
+   "MLS-99ECF",
+   "MLS-A3102",
+   "MLS-AA020",
+   "MLS-B287C",
+   "MLS-C076A",
+   "MLS-C123F",
+   "MLS-C7532",
+   "MLS-C96FD",
+   "MLS-CD4ED",
+   "MLS-CE5CD",
+   "MLS-D11E0",
+   "MLS-D6032",
+   "MLS-D7FE5",
+   "MLS-E8022",
+   "MLS-EE7E2",
+   "MLS-F1173",
+   "MLS-F74D1"
+  ]
+ },
+ "lectures": [
+  {
+   "rec": "MLS-C00E5",
+   "domain": "MLS",
+   "split": "dev",
+   "tiers": [
+    "smoke",
+    "mls-dev"
+   ],
+   "url": "https://www.youtube.com/watch?v=FYIqKreRwoI",
+   "video_path": "data/videos/MLS-C00E5.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 8,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 948.883
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.999,
+    "end_window_t0_s": 873.9,
+    "duration_video_s": 948.93,
+    "duration_ref_s": 948.883,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:19:54"
+   }
+  },
+  {
+   "rec": "CHI-57172",
+   "domain": "CHI",
+   "split": "dev",
+   "tiers": [
+    "smoke"
+   ],
+   "url": "https://www.youtube.com/watch?v=0Ez7PzqGLBs",
+   "video_path": "data/videos/CHI-57172.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 9,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 234.312
+   },
+   "alignment": {
+    "lag_start_ms": 13.1,
+    "corr_start": 1.0,
+    "lag_end_ms": 13.1,
+    "corr_end": 1.0,
+    "end_window_t0_s": 159.3,
+    "duration_video_s": 234.452,
+    "duration_ref_s": 234.312,
+    "duration_diff_s": 0.14,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:19:55"
+   }
+  },
+  {
+   "rec": "MLS-15DA1",
+   "domain": "MLS",
+   "split": "dev",
+   "tiers": [
+    "mls-dev"
+   ],
+   "url": "https://www.youtube.com/watch?v=100Im_72xl4",
+   "video_path": "data/videos/MLS-15DA1.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 13,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 2535.688
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 2460.7,
+    "duration_video_s": 2535.736,
+    "duration_ref_s": 2535.688,
+    "duration_diff_s": 0.048,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:19:57"
+   }
+  },
+  {
+   "rec": "MLS-2A8E1",
+   "domain": "MLS",
+   "split": "dev",
+   "tiers": [
+    "mls-dev"
+   ],
+   "url": "https://www.youtube.com/watch?v=Vhtvn-_GOUk",
+   "video_path": "data/videos/MLS-2A8E1.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 14,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1035.331
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 960.3,
+    "duration_video_s": 1035.378,
+    "duration_ref_s": 1035.331,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:19:58"
+   }
+  },
+  {
+   "rec": "MLS-792FC",
+   "domain": "MLS",
+   "split": "dev",
+   "tiers": [
+    "mls-dev"
+   ],
+   "url": "https://www.youtube.com/watch?v=cz0-HcAtU5U",
+   "video_path": "data/videos/MLS-792FC.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 9,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1236.254
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 1161.3,
+    "duration_video_s": 1236.301,
+    "duration_ref_s": 1236.254,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:19:59"
+   }
+  },
+  {
+   "rec": "MLS-BC0F9",
+   "domain": "MLS",
+   "split": "dev",
+   "tiers": [
+    "mls-dev"
+   ],
+   "url": "https://www.youtube.com/watch?v=4EhN06NiJ9c",
+   "video_path": "data/videos/MLS-BC0F9.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 14,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 2556.122
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.999,
+    "end_window_t0_s": 2481.1,
+    "duration_video_s": 2556.192,
+    "duration_ref_s": 2556.122,
+    "duration_diff_s": 0.07,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:01"
+   }
+  },
+  {
+   "rec": "MLS-FB9EE",
+   "domain": "MLS",
+   "split": "dev",
+   "tiers": [
+    "mls-dev"
+   ],
+   "url": "https://www.youtube.com/watch?v=D8qdyzzNg88",
+   "video_path": "data/videos/MLS-FB9EE.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 11,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1459.676
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.992,
+    "end_window_t0_s": 1384.7,
+    "duration_video_s": 1459.723,
+    "duration_ref_s": 1459.676,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:02"
+   }
+  },
+  {
+   "rec": "MLS-A74A9",
+   "domain": "MLS",
+   "split": "test",
+   "tiers": [
+    "mls-test"
+   ],
+   "url": "https://www.youtube.com/watch?v=pNsz6yC01zo",
+   "video_path": "data/videos/MLS-A74A9.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 12,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1298.947
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 1223.9,
+    "duration_video_s": 1298.994,
+    "duration_ref_s": 1298.947,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:03"
+   }
+  },
+  {
+   "rec": "MLS-E7B23",
+   "domain": "MLS",
+   "split": "test",
+   "tiers": [
+    "mls-test"
+   ],
+   "url": "https://www.youtube.com/watch?v=hqAmmmDkSFA",
+   "video_path": "data/videos/MLS-E7B23.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 16,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 2839.545
+   },
+   "alignment": {
+    "lag_start_ms": -36.3,
+    "corr_start": 0.991,
+    "lag_end_ms": -28.8,
+    "corr_end": 0.985,
+    "end_window_t0_s": 2764.5,
+    "duration_video_s": 2839.501,
+    "duration_ref_s": 2839.545,
+    "duration_diff_s": -0.044,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:07"
+   }
+  },
+  {
+   "rec": "MLS-E9A6D",
+   "domain": "MLS",
+   "split": "test",
+   "tiers": [
+    "mls-test"
+   ],
+   "url": "https://www.youtube.com/watch?v=ONZSDsrRg4E",
+   "video_path": "data/videos/MLS-E9A6D.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 8,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 3240.321
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.998,
+    "end_window_t0_s": 3165.3,
+    "duration_video_s": 3240.392,
+    "duration_ref_s": 3240.321,
+    "duration_diff_s": 0.071,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:08"
+   }
+  },
+  {
+   "rec": "MLS-ED58D",
+   "domain": "MLS",
+   "split": "test",
+   "tiers": [
+    "mls-test"
+   ],
+   "url": "https://www.youtube.com/watch?v=fsy6UNZei0k",
+   "video_path": "data/videos/MLS-ED58D.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 7,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 2310.989
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 2236.0,
+    "duration_video_s": 2311.013,
+    "duration_ref_s": 2310.989,
+    "duration_diff_s": 0.024,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:10"
+   }
+  },
+  {
+   "rec": "MLS-03E08",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=yYlOzMXA0Vs",
+   "video_path": "data/videos/MLS-03E08.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 8,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 2262.599
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-03E08.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-03E08.%(ext)s' 'https://www.youtube.com/watch?v=yYlOzMXA0Vs'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:10:14",
+    "sha256": "bab19d37ea985fbd8d6286c55bf3b09b20db9706e4e763d8842da78020273a0f",
+    "duration_s": 2262.669,
+    "size_bytes": 67652694,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.998,
+    "end_window_t0_s": 2187.6,
+    "duration_video_s": 2262.669,
+    "duration_ref_s": 2262.599,
+    "duration_diff_s": 0.07,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:11"
+   }
+  },
+  {
+   "rec": "MLS-04954",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=9L1Wh9qaE8o",
+   "video_path": "data/videos/MLS-04954.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 9,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 2308.481
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-04954.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-04954.%(ext)s' 'https://www.youtube.com/watch?v=9L1Wh9qaE8o'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:10:27",
+    "sha256": "f311159acbd6f27edeb40dbb829ecd24064a9194dd51702b5e01b24b43208cda",
+    "duration_s": 2308.528,
+    "size_bytes": 66098707,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.998,
+    "end_window_t0_s": 2233.5,
+    "duration_video_s": 2308.528,
+    "duration_ref_s": 2308.481,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:12"
+   }
+  },
+  {
+   "rec": "MLS-09327",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=XDmFAo66CRM",
+   "video_path": "data/videos/MLS-09327.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 6,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1374.761
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-09327.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-09327.%(ext)s' 'https://www.youtube.com/watch?v=XDmFAo66CRM'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:10:35",
+    "sha256": "b4f19b1491ba5b60897504ce1649d9bcd25444958df755fde2d3632aa6e8b4c8",
+    "duration_s": 1374.808,
+    "size_bytes": 37735519,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 25.0,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.999,
+    "end_window_t0_s": 1299.8,
+    "duration_video_s": 1374.808,
+    "duration_ref_s": 1374.761,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:13"
+   }
+  },
+  {
+   "rec": "MLS-16C53",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=4cPGKh4xubI",
+   "video_path": "data/videos/MLS-16C53.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 3,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 297.517
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-16C53.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-16C53.%(ext)s' 'https://www.youtube.com/watch?v=4cPGKh4xubI'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:10:38",
+    "sha256": "b41dcb1650083bd826cd4584191e39e498f30af607b4f47d53c5b6fc7fa53538",
+    "duration_s": 297.564,
+    "size_bytes": 8306003,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 0.999,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.997,
+    "end_window_t0_s": 222.5,
+    "duration_video_s": 297.564,
+    "duration_ref_s": 297.517,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:15"
+   }
+  },
+  {
+   "rec": "MLS-19C34",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=g7zyXk0XJt4",
+   "video_path": "data/videos/MLS-19C34.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 7,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 657.38
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-19C34.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-19C34.%(ext)s' 'https://www.youtube.com/watch?v=g7zyXk0XJt4'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:10:40",
+    "sha256": "54df37e2b76ca0d9273e438e67b681a471d0cee320d9966741c876bf6f4de165",
+    "duration_s": 657.45,
+    "size_bytes": 19662648,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 0.999,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.984,
+    "end_window_t0_s": 582.4,
+    "duration_video_s": 657.45,
+    "duration_ref_s": 657.38,
+    "duration_diff_s": 0.07,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:16"
+   }
+  },
+  {
+   "rec": "MLS-1A1C8",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=sEEWpYEi2mU",
+   "video_path": "data/videos/MLS-1A1C8.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 8,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 2223.473
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-1A1C8.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-1A1C8.%(ext)s' 'https://www.youtube.com/watch?v=sEEWpYEi2mU'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:10:52",
+    "sha256": "2d136704fd1de9f1686f768ab66977f8c7e06aa19afca5e2ca8140dd6332b277",
+    "duration_s": 2223.543,
+    "size_bytes": 64206583,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.999,
+    "end_window_t0_s": 2148.5,
+    "duration_video_s": 2223.543,
+    "duration_ref_s": 2223.473,
+    "duration_diff_s": 0.07,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:17"
+   }
+  },
+  {
+   "rec": "MLS-1FFCE",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=YKEYUd3KgT0",
+   "video_path": "data/videos/MLS-1FFCE.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 5,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 3175.979
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-1FFCE.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-1FFCE.%(ext)s' 'https://www.youtube.com/watch?v=YKEYUd3KgT0'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:11:12",
+    "sha256": "c1ebfa3a97cc3618e405885b7289ce266f0b2fb75453eea575228acc7d327758",
+    "duration_s": 3176.026,
+    "size_bytes": 153939885,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 3101.0,
+    "duration_video_s": 3176.026,
+    "duration_ref_s": 3175.979,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:18"
+   }
+  },
+  {
+   "rec": "MLS-23D17",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=Prwx4vr2l2M",
+   "video_path": "data/videos/MLS-23D17.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 15,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 2655.411
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-23D17.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-23D17.%(ext)s' 'https://www.youtube.com/watch?v=Prwx4vr2l2M'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:11:24",
+    "sha256": "859a754941dc549fc2069a4b8367d98367fb61ad03afab0a491145e3c20d7b82",
+    "duration_s": 2655.458,
+    "size_bytes": 122329233,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 30.0,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 2580.4,
+    "duration_video_s": 2655.458,
+    "duration_ref_s": 2655.411,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:20"
+   }
+  },
+  {
+   "rec": "MLS-2AA0B",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=zx4RmlMHuLY",
+   "video_path": "data/videos/MLS-2AA0B.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 9,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 3349.13
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-2AA0B.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-2AA0B.%(ext)s' 'https://www.youtube.com/watch?v=zx4RmlMHuLY'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:11:54",
+    "sha256": "60ae9efffb61bc61ce527714848fc5347a178a4c247a139769eb9783da86a15a",
+    "duration_s": 3349.177,
+    "size_bytes": 158447690,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 29.97,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.997,
+    "end_window_t0_s": 3274.1,
+    "duration_video_s": 3349.177,
+    "duration_ref_s": 3349.13,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:21"
+   }
+  },
+  {
+   "rec": "MLS-344EC",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=t75GW2fcC-o",
+   "video_path": "data/videos/MLS-344EC.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 2,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1719.02
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-344EC.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-344EC.%(ext)s' 'https://www.youtube.com/watch?v=t75GW2fcC-o'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:12:38",
+    "sha256": "67b10ee4b7500d6dd25297b427b1d9ab47eea9a6321b992628368696d709604a",
+    "duration_s": 1719.067,
+    "size_bytes": 198197586,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 29.97,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 1644.0,
+    "duration_video_s": 1719.067,
+    "duration_ref_s": 1719.02,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:22"
+   }
+  },
+  {
+   "rec": "MLS-37F66",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=37sYH1VsebY",
+   "video_path": "data/videos/MLS-37F66.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 14,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 2014.888
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-37F66.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-37F66.%(ext)s' 'https://www.youtube.com/watch?v=37sYH1VsebY'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:12:56",
+    "sha256": "0517827203398c874dcf2dbb68ae08c04fda0d8b781f94f12fe301ce9cef99ed",
+    "duration_s": 2014.935,
+    "size_bytes": 81273848,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 29.97,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.999,
+    "end_window_t0_s": 1939.9,
+    "duration_video_s": 2014.935,
+    "duration_ref_s": 2014.888,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:24"
+   }
+  },
+  {
+   "rec": "MLS-39EAD",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=rUXku33dqcU",
+   "video_path": "data/videos/MLS-39EAD.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 17,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 2629.428
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-39EAD.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-39EAD.%(ext)s' 'https://www.youtube.com/watch?v=rUXku33dqcU'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:13:11",
+    "sha256": "ea9a1f705016c817e73a630116cce8e5849caf9510485b9976c85df01a21e9da",
+    "duration_s": 2629.475,
+    "size_bytes": 98082117,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 2554.4,
+    "duration_video_s": 2629.475,
+    "duration_ref_s": 2629.428,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:25"
+   }
+  },
+  {
+   "rec": "MLS-42794",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=UJjqT5lKNtM",
+   "video_path": "data/videos/MLS-42794.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 15,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 2223.613
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-42794.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-42794.%(ext)s' 'https://www.youtube.com/watch?v=UJjqT5lKNtM'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:13:31",
+    "sha256": "78b9d6345ed4dd25f82dd470f9c5ce3b5b32d62218a1fdef655a51634f5bf4dd",
+    "duration_s": 2223.659,
+    "size_bytes": 84218160,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 2148.6,
+    "duration_video_s": 2223.659,
+    "duration_ref_s": 2223.613,
+    "duration_diff_s": 0.046,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:26"
+   }
+  },
+  {
+   "rec": "MLS-455EE",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=sb1r8UxNQjI",
+   "video_path": "data/videos/MLS-455EE.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 11,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 2242.63
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-455EE.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-455EE.%(ext)s' 'https://www.youtube.com/watch?v=sb1r8UxNQjI'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:13:53",
+    "sha256": "7cacdcabef8dab2fdf13015b2bba280949e54156e198f54f1803d061b96906ac",
+    "duration_s": 2242.677,
+    "size_bytes": 104885831,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.999,
+    "end_window_t0_s": 2167.6,
+    "duration_video_s": 2242.677,
+    "duration_ref_s": 2242.63,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:28"
+   }
+  },
+  {
+   "rec": "MLS-468A7",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=O7IQaymmv00",
+   "video_path": "data/videos/MLS-468A7.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 5,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 962.63
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-468A7.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-468A7.%(ext)s' 'https://www.youtube.com/watch?v=O7IQaymmv00'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:14:01",
+    "sha256": "22cc281ff93a2811e99c7c4eed1092b83e63bb3d9583c8d2497c4e73b5341b9d",
+    "duration_s": 962.7,
+    "size_bytes": 45999647,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.996,
+    "end_window_t0_s": 887.6,
+    "duration_video_s": 962.7,
+    "duration_ref_s": 962.63,
+    "duration_diff_s": 0.07,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:29"
+   }
+  },
+  {
+   "rec": "MLS-4AA61",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=SmZEya3gfoA",
+   "video_path": "data/videos/MLS-4AA61.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 5,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1724.941
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-4AA61.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-4AA61.%(ext)s' 'https://www.youtube.com/watch?v=SmZEya3gfoA'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:14:08",
+    "sha256": "9080acca2b150de61fcbeb7ba276e158fe87579ce93af0c66b29c9f1bf804198",
+    "duration_s": 1724.988,
+    "size_bytes": 47863568,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 1649.9,
+    "duration_video_s": 1724.988,
+    "duration_ref_s": 1724.941,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:30"
+   }
+  },
+  {
+   "rec": "MLS-5242A",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=xj3iT5pFwiY",
+   "video_path": "data/videos/MLS-5242A.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 2,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 772.017
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-5242A.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-5242A.%(ext)s' 'https://www.youtube.com/watch?v=xj3iT5pFwiY'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:19:07",
+    "sha256": "1ddc5339e1a39b743da680ab93ec11698415b35b027ed5c55e9c62772429045a",
+    "duration_s": 772.064,
+    "size_bytes": 90712131,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 29.97,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.998,
+    "end_window_t0_s": 697.0,
+    "duration_video_s": 772.064,
+    "duration_ref_s": 772.017,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:31"
+   }
+  },
+  {
+   "rec": "MLS-6A8A0",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=wZgM3u8UkNs",
+   "video_path": "data/videos/MLS-6A8A0.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 8,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1217.26
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-6A8A0.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-6A8A0.%(ext)s' 'https://www.youtube.com/watch?v=wZgM3u8UkNs'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:14:21",
+    "sha256": "1104bab8b152199368f184b4be000661502a03253e2ff7d5b99c252cb6e05d66",
+    "duration_s": 1217.307,
+    "size_bytes": 75898107,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 25.0,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.998,
+    "end_window_t0_s": 1142.3,
+    "duration_video_s": 1217.307,
+    "duration_ref_s": 1217.26,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:33"
+   }
+  },
+  {
+   "rec": "MLS-6BB8B",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=c2b5RnIo95I",
+   "video_path": "data/videos/MLS-6BB8B.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 16,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 2396.114
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-6BB8B.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-6BB8B.%(ext)s' 'https://www.youtube.com/watch?v=c2b5RnIo95I'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:14:34",
+    "sha256": "6e83860c72b2c2f3ad7aeb2f5c76c874c9853761f0a39eca78cd3234dd4dfe91",
+    "duration_s": 2396.16,
+    "size_bytes": 91057777,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 2321.1,
+    "duration_video_s": 2396.16,
+    "duration_ref_s": 2396.114,
+    "duration_diff_s": 0.046,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:34"
+   }
+  },
+  {
+   "rec": "MLS-7F8A3",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=eKsmPVR4WjM",
+   "video_path": "data/videos/MLS-7F8A3.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 4,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1924.4
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-7F8A3.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-7F8A3.%(ext)s' 'https://www.youtube.com/watch?v=eKsmPVR4WjM'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:14:55",
+    "sha256": "6112d496bf7c64e67b78540e1d5fc1fd06101808943dda8d7d36a0a80f80b692",
+    "duration_s": 1924.447,
+    "size_bytes": 95133417,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.999,
+    "end_window_t0_s": 1849.4,
+    "duration_video_s": 1924.447,
+    "duration_ref_s": 1924.4,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:35"
+   }
+  },
+  {
+   "rec": "MLS-84FE4",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=vwz3DNfKdd0",
+   "video_path": "data/videos/MLS-84FE4.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 9,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1346.618
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-84FE4.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-84FE4.%(ext)s' 'https://www.youtube.com/watch?v=vwz3DNfKdd0'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:15:05",
+    "sha256": "97ae116e7934940be40a4f8d95463682f2bc426d43d30d8b91493e656fa74d14",
+    "duration_s": 1346.665,
+    "size_bytes": 51006989,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 29.97,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.999,
+    "end_window_t0_s": 1271.6,
+    "duration_video_s": 1346.665,
+    "duration_ref_s": 1346.618,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:36"
+   }
+  },
+  {
+   "rec": "MLS-88811",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=sX9KDjFaU04",
+   "video_path": "data/videos/MLS-88811.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 8,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 2881.967
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-88811.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-88811.%(ext)s' 'https://www.youtube.com/watch?v=sX9KDjFaU04'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:15:19",
+    "sha256": "e3ba5e89b72f99252daea1fabac5db11e15d82923c2d68a164a536d541219d52",
+    "duration_s": 2882.015,
+    "size_bytes": 82053673,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.999,
+    "end_window_t0_s": 2807.0,
+    "duration_video_s": 2882.015,
+    "duration_ref_s": 2881.967,
+    "duration_diff_s": 0.048,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:38"
+   }
+  },
+  {
+   "rec": "MLS-92F26",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=qrltuEzDhxI",
+   "video_path": "data/videos/MLS-92F26.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 6,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 375.211
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-92F26.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-92F26.%(ext)s' 'https://www.youtube.com/watch?v=qrltuEzDhxI'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:15:22",
+    "sha256": "87a8f1914ea8863b8e74d658cfec31e446cc4247f031c3324fff3c72d041ddae",
+    "duration_s": 375.258,
+    "size_bytes": 9773342,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.994,
+    "end_window_t0_s": 300.2,
+    "duration_video_s": 375.258,
+    "duration_ref_s": 375.211,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:39"
+   }
+  },
+  {
+   "rec": "MLS-99933",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=LGdthIktTJs",
+   "video_path": "data/videos/MLS-99933.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 9,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 2129.874
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-99933.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-99933.%(ext)s' 'https://www.youtube.com/watch?v=LGdthIktTJs'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:15:34",
+    "sha256": "ce054fc9d73cbc21fed8a11316cc89c3d4f0ac474d9975e3fc444d7fb7d3f1ab",
+    "duration_s": 2129.92,
+    "size_bytes": 92226917,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 29.97,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 2054.9,
+    "duration_video_s": 2129.92,
+    "duration_ref_s": 2129.874,
+    "duration_diff_s": 0.046,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:40"
+   }
+  },
+  {
+   "rec": "MLS-99ECF",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=_NrPZDubmUM",
+   "video_path": "data/videos/MLS-99ECF.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 18,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1363.406
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-99ECF.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-99ECF.%(ext)s' 'https://www.youtube.com/watch?v=_NrPZDubmUM'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:15:42",
+    "sha256": "629d2d827974e9e65caf927429a1ef4ab411ff3568c1b0160639aa0cf3f8c53c",
+    "duration_s": 1363.453,
+    "size_bytes": 41337405,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.999,
+    "end_window_t0_s": 1288.4,
+    "duration_video_s": 1363.453,
+    "duration_ref_s": 1363.406,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:41"
+   }
+  },
+  {
+   "rec": "MLS-A3102",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=r_lAEjWeH-8",
+   "video_path": "data/videos/MLS-A3102.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 9,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1359.621
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-A3102.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-A3102.%(ext)s' 'https://www.youtube.com/watch?v=r_lAEjWeH-8'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:15:58",
+    "sha256": "71b576d950d0ccc823b0cdb8e443adcfd3ab626ba44c7355969b10dd5959480a",
+    "duration_s": 1359.668,
+    "size_bytes": 61126083,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.999,
+    "end_window_t0_s": 1284.6,
+    "duration_video_s": 1359.668,
+    "duration_ref_s": 1359.621,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:43"
+   }
+  },
+  {
+   "rec": "MLS-AA020",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=2su2osDcoQo",
+   "video_path": "data/videos/MLS-AA020.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 6,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1770.196
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-AA020.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-AA020.%(ext)s' 'https://www.youtube.com/watch?v=2su2osDcoQo'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:16:06",
+    "sha256": "b7136da351d8b6a29f571a443da041d7b66ebd44ea8c34ad95e6ae4ac31e97be",
+    "duration_s": 1770.243,
+    "size_bytes": 50189287,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 1695.2,
+    "duration_video_s": 1770.243,
+    "duration_ref_s": 1770.196,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:44"
+   }
+  },
+  {
+   "rec": "MLS-B287C",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=TQKgB0RnjeY",
+   "video_path": "data/videos/MLS-B287C.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 22,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 4439.655
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-B287C.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-B287C.%(ext)s' 'https://www.youtube.com/watch?v=TQKgB0RnjeY'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:19:28",
+    "sha256": "a26bc4c6b5aee0f207a4a4c6c67bea06b28b2fe49823c5c5b529cb04bff87d5e",
+    "duration_s": 4439.702,
+    "size_bytes": 147813198,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 4364.7,
+    "duration_video_s": 4439.702,
+    "duration_ref_s": 4439.655,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:45"
+   }
+  },
+  {
+   "rec": "MLS-C076A",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=b_uRm0Gs4t4",
+   "video_path": "data/videos/MLS-C076A.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 20,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1275.751
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-C076A.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-C076A.%(ext)s' 'https://www.youtube.com/watch?v=b_uRm0Gs4t4'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:16:16",
+    "sha256": "919100e852c88aac498982261adc302dc4ef4df624211b5841fc43cab18773ef",
+    "duration_s": 1275.774,
+    "size_bytes": 58481663,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.996,
+    "end_window_t0_s": 1200.8,
+    "duration_video_s": 1275.774,
+    "duration_ref_s": 1275.751,
+    "duration_diff_s": 0.023,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:46"
+   }
+  },
+  {
+   "rec": "MLS-C123F",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=t8EmnCmdFkE",
+   "video_path": "data/videos/MLS-C123F.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 3,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1476.348
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-C123F.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-C123F.%(ext)s' 'https://www.youtube.com/watch?v=t8EmnCmdFkE'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:16:26",
+    "sha256": "040a80ebe818fceeb3e34a15603e7142ae1d17893c195ad907327664a75d2ba7",
+    "duration_s": 1476.395,
+    "size_bytes": 82875672,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 29.97,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 1401.3,
+    "duration_video_s": 1476.395,
+    "duration_ref_s": 1476.348,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:48"
+   }
+  },
+  {
+   "rec": "MLS-C7532",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=A8gHo5ZDe0Q",
+   "video_path": "data/videos/MLS-C7532.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 8,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1984.493
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-C7532.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-C7532.%(ext)s' 'https://www.youtube.com/watch?v=A8gHo5ZDe0Q'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:16:40",
+    "sha256": "9febacd2419972ab828af2fc8fcb9762705a17244f6b3347fdfec25603f13103",
+    "duration_s": 1984.54,
+    "size_bytes": 73996412,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.999,
+    "end_window_t0_s": 1909.5,
+    "duration_video_s": 1984.54,
+    "duration_ref_s": 1984.493,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:49"
+   }
+  },
+  {
+   "rec": "MLS-C96FD",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=svcieo8HOHs",
+   "video_path": "data/videos/MLS-C96FD.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 11,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 2111.739
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-C96FD.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-C96FD.%(ext)s' 'https://www.youtube.com/watch?v=svcieo8HOHs'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:16:57",
+    "sha256": "a25690548f364667a33f3222a2ed89b5060fc2ffa0328be0447366b1f9791ea4",
+    "duration_s": 2111.786,
+    "size_bytes": 73303308,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 2036.7,
+    "duration_video_s": 2111.786,
+    "duration_ref_s": 2111.739,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:50"
+   }
+  },
+  {
+   "rec": "MLS-CD4ED",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=FTyl6_nmgXE",
+   "video_path": "data/videos/MLS-CD4ED.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 12,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 893.852
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-CD4ED.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-CD4ED.%(ext)s' 'https://www.youtube.com/watch?v=FTyl6_nmgXE'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:17:07",
+    "sha256": "73a52a2c273fa2b5d8c3ffd7acf1b0e4316ffc81cf57dea2523572be4ef0a51a",
+    "duration_s": 893.922,
+    "size_bytes": 81233502,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.999,
+    "end_window_t0_s": 818.9,
+    "duration_video_s": 893.922,
+    "duration_ref_s": 893.852,
+    "duration_diff_s": 0.07,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:52"
+   }
+  },
+  {
+   "rec": "MLS-CE5CD",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=Z1SLnUihCm8",
+   "video_path": "data/videos/MLS-CE5CD.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 11,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1595.095
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-CE5CD.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-CE5CD.%(ext)s' 'https://www.youtube.com/watch?v=Z1SLnUihCm8'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:19:35",
+    "sha256": "b5a9f3f3b9e4194ad538d25dab8c0e3d2109e73e25d94709a32aac5f5b014e83",
+    "duration_s": 1595.165,
+    "size_bytes": 46410863,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.998,
+    "end_window_t0_s": 1520.1,
+    "duration_video_s": 1595.165,
+    "duration_ref_s": 1595.095,
+    "duration_diff_s": 0.07,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:53"
+   }
+  },
+  {
+   "rec": "MLS-D11E0",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=Y36y3w7A0L4",
+   "video_path": "data/videos/MLS-D11E0.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 7,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1588.013
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-D11E0.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-D11E0.%(ext)s' 'https://www.youtube.com/watch?v=Y36y3w7A0L4'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:17:14",
+    "sha256": "0040d0a8f70d61f1cfef9ffefc7dbff53e42e686cabc6ba88732df1f3b9ea25b",
+    "duration_s": 1588.06,
+    "size_bytes": 45661768,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.997,
+    "end_window_t0_s": 1513.0,
+    "duration_video_s": 1588.06,
+    "duration_ref_s": 1588.013,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:54"
+   }
+  },
+  {
+   "rec": "MLS-D6032",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=9GERIRgIBnE",
+   "video_path": "data/videos/MLS-D6032.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 11,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1877.31
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-D6032.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-D6032.%(ext)s' 'https://www.youtube.com/watch?v=9GERIRgIBnE'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:17:41",
+    "sha256": "2a80138a1b600f9ca9e80efb11b8cdee1b33750e3853c8be3a8d0dcae52a42ae",
+    "duration_s": 1877.357,
+    "size_bytes": 132796530,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.999,
+    "end_window_t0_s": 1802.3,
+    "duration_video_s": 1877.357,
+    "duration_ref_s": 1877.31,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:55"
+   }
+  },
+  {
+   "rec": "MLS-D7FE5",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=yvaFeNLZ9s8",
+   "video_path": "data/videos/MLS-D7FE5.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 13,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1536.557
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-D7FE5.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-D7FE5.%(ext)s' 'https://www.youtube.com/watch?v=yvaFeNLZ9s8'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:17:47",
+    "sha256": "b7fffdc08364512f67cd73207aefc6236a9bdf4234c50dd0a5dbf64e3d0466c2",
+    "duration_s": 1536.521,
+    "size_bytes": 39515016,
+    "width": 848,
+    "height": 480,
+    "vcodec": "h264",
+    "fps": 29.97,
+    "acodec": "opus",
+    "audio_sr": 48000
+   },
+   "alignment": {
+    "lag_start_ms": -36.3,
+    "corr_start": 0.955,
+    "lag_end_ms": -28.8,
+    "corr_end": 0.985,
+    "end_window_t0_s": 1461.6,
+    "duration_video_s": 1536.521,
+    "duration_ref_s": 1536.557,
+    "duration_diff_s": -0.036,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:20:59"
+   }
+  },
+  {
+   "rec": "MLS-E8022",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=zF5nVMG-Big",
+   "video_path": "data/videos/MLS-E8022.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 13,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 4776.205
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-E8022.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-E8022.%(ext)s' 'https://www.youtube.com/watch?v=zF5nVMG-Big'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:18:15",
+    "sha256": "2c524ba47f3cb8da9e94aab87b653703765ba3d8ff6b19078c5d3cb4531b0c0b",
+    "duration_s": 4776.229,
+    "size_bytes": 144749705,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 4701.2,
+    "duration_video_s": 4776.229,
+    "duration_ref_s": 4776.205,
+    "duration_diff_s": 0.024,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:21:00"
+   }
+  },
+  {
+   "rec": "MLS-EE7E2",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=006mWrm2jJo",
+   "video_path": "data/videos/MLS-EE7E2.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 4,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1960.995
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-EE7E2.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-EE7E2.%(ext)s' 'https://www.youtube.com/watch?v=006mWrm2jJo'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:18:33",
+    "sha256": "c1127bf66780a3932d273912e32db14dbdda3653a515ba0be2e0cd25ba1fe61f",
+    "duration_s": 1961.042,
+    "size_bytes": 92166455,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 29.97,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.999,
+    "end_window_t0_s": 1886.0,
+    "duration_video_s": 1961.042,
+    "duration_ref_s": 1960.995,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:21:02"
+   }
+  },
+  {
+   "rec": "MLS-F1173",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=L792Fq-8Bd4",
+   "video_path": "data/videos/MLS-F1173.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 13,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 1525.435
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-F1173.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-F1173.%(ext)s' 'https://www.youtube.com/watch?v=L792Fq-8Bd4'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:18:41",
+    "sha256": "014ec815075942fdc161af8dbd1d8105a692590a1599077d26c3e4642b3030d3",
+    "duration_s": 1525.482,
+    "size_bytes": 56813164,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 29.97,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 1.0,
+    "end_window_t0_s": 1450.4,
+    "duration_video_s": 1525.482,
+    "duration_ref_s": 1525.435,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:21:03"
+   }
+  },
+  {
+   "rec": "MLS-F74D1",
+   "domain": "MLS",
+   "split": "train",
+   "tiers": [
+    "mls-train"
+   ],
+   "url": "https://www.youtube.com/watch?v=_wqGTXZuvJw",
+   "video_path": "data/videos/MLS-F74D1.mp4",
+   "gold": {
+    "kaldi_text_segments": true,
+    "seg_speech_ocr": true,
+    "ocr_result": true,
+    "n_slides": 2,
+    "speech_timestamps": true,
+    "flac": true,
+    "flac_duration_s": 2169.255
+   },
+   "available": true,
+   "video": {
+    "path": "data/videos/MLS-F74D1.mp4",
+    "command": "yt-dlp --no-warnings --no-progress -f '136+140/bv*[height<=720]+ba/b[height<=720]' --merge-output-format mp4 -o 'data/videos/MLS-F74D1.%(ext)s' 'https://www.youtube.com/watch?v=_wqGTXZuvJw'",
+    "ytdlp_version": "2026.08.19",
+    "fetched_at": "2026-10-06T00:18:49",
+    "sha256": "14e63bfc9816bba7091703067a8230b36074ef2fa1f7e718c15d1119856e0039",
+    "duration_s": 2169.302,
+    "size_bytes": 64087099,
+    "width": 1280,
+    "height": 720,
+    "vcodec": "h264",
+    "fps": 23.98,
+    "acodec": "aac",
+    "audio_sr": 44100
+   },
+   "alignment": {
+    "lag_start_ms": 0.0,
+    "corr_start": 1.0,
+    "lag_end_ms": 0.0,
+    "corr_end": 0.999,
+    "end_window_t0_s": 2094.3,
+    "duration_video_s": 2169.302,
+    "duration_ref_s": 2169.255,
+    "duration_diff_s": 0.047,
+    "max_lag_ms": 100,
+    "reliable": true,
+    "aligned": true,
+    "checked_at": "2026-10-06T00:21:04"
+   }
+  }
+ ]
+}

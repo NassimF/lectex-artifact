@@ -1,0 +1,46 @@
+# Audio-only Qwen2-Audio experiment (whole dev/test split) + scoring vs. M3AV Table 5.
+# Change any value here; scripts read from this file (no hardcoded hyperparameters).
+
+# repo_root is resolved automatically: $M3AV_ROOT env var > auto-detect (the folder
+# containing data/) > this value. Leave null and set M3AV_ROOT, or put an absolute path here.
+repo_root: null
+
+model:
+  name: Qwen/Qwen2-Audio-7B-Instruct
+  dtype: float16
+  device: cuda:0
+
+decoding:
+  temperature: 0.0        # 0.0 => greedy (do_sample=False); >0 => sampling
+  top_k: 0                # only used when temperature > 0
+  top_p: 1.0              # only used when temperature > 0
+  max_new_tokens: 200
+  seed: 1234              # only used when temperature > 0
+
+run:
+  split: test             # test | dev | train
+  batch_size: 8
+  nshards: 1              # set >1 and pass --shard i to split across GPUs
+
+data:                     # all relative to repo_root
+  kaldi_subdir: data/kaldi
+  audio_subdir: data/raw/dataset_v1.0_onlyaudio
+  noaudio_subdir: data/raw/dataset_v1.0_noaudio
+  rare_words: data/biasing_lists/all_rare_words.txt
+
+scoring:
+  whisper_model: openai/whisper-large-v3
+  expand_contractions: true
+  numbers_to_digits: false     # keep spoken-form numbers as words (authors' convention)
+
+sample:                   # stratified subset for the detail sheet
+  n: 200
+  seed: 1234
+  out: sample200.json
+
+prompts:
+  audio_only: >-
+    Transcribe the audio verbatim, in spoken form. Write only the words actually
+    spoken; do not add, invent, complete, repeat, or smooth anything, and if the
+    speaker stops mid-sentence, stop there. Spell numbers out as spoken words
+    (e.g. covid nineteen, twenty twenty five). Output only the transcript.

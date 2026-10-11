@@ -1,0 +1,66 @@
+# outputs (regenerable)
+results/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# audio scratch
+*.wav
+.cache/
+
+# never commit secrets
+api_config.json
+
+# large raw dataset (data/kaldi + data/biasing_lists ARE tracked and stay so)
+data/
+
+# personal notes — never publish
+a collaborator/
+
+# CDM clone + its venv (see fusion/SETUP_CDM.md to reproduce)
+third_party/
+
+# Reference papers (large, re-downloadable; see specs/tech-stack.md)
+docs/*.pdf
+
+# OCR bake-off working artifacts: these carry M3AV slide text and image crops, which
+# specs/dataset-schema.md section 3 forbids redistributing. metrics/*.json are numbers only
+# and ARE committed.
+pipeline/reports/*.html
+pipeline/ocr-tool-comparison/work/
+pipeline/ocr-tool-comparison/bakeoff_rows.json
+
+# Literature review working output (Excel + report). Local only, not for the remote.
+literature-review/
+
+# Hand-check worksheets and their source window lists. Both carry M3AV media or
+# media-derived text: the .docx embeds the slide JPEGs and the sample_*.json carries
+# the ground truth transcripts, and specs/dataset-schema.md section 3 forbids
+# redistributing M3AV media. They stay on disk and are regenerable from
+# make_handcheck_sample.py + make_handcheck_docx.py. handlabels_*.json is NOT ignored:
+# it is derived annotation keyed by recording id, it carries no media, and it cannot
+# be regenerated.
+fusion/step_03_llm_ground_truth_anchors/handcheck/*.docx
+fusion/step_03_llm_ground_truth_anchors/handcheck/sample_*.json
+# Same reason, for the train phase (specs/2026-09-17-llm-train-anchors/), whose outputs live in
+# their own folder. Ignored as a whole directory: every file in it carries M3AV transcripts or
+# slide images. exemplar_labels.json is the worst of them, 871 words of transcript that go
+# straight into a prompt. handlabels_*.json stays tracked here too, as in the prototype folder.
+fusion/step_03c_train_anchors/handcheck/*
+!fusion/step_03c_train_anchors/handcheck/handlabels_*.json
+# Same again for the direct-placement comparison
+# (specs/2026-09-18-llm-direct-placement/): the exemplar files embed M3AV
+# transcript text. handlabels_*.json carries verdicts and word indices only, no
+# transcript, so it stays tracked as in the other two phases.
+fusion/step_03d_direct_placement/handcheck/*
+!fusion/step_03d_direct_placement/handcheck/handlabels_*.json
+
+# step_03e_train_dual_fusion: the pool halves carry M3AV transcript text, like
+# pool_train.json above. the author's own label files carry none, so they are the
+# tracked exception, as everywhere else in this repo.
+fusion/step_03e_train_dual_fusion/handcheck/*
+!fusion/step_03e_train_dual_fusion/handcheck/handlabels_*.json
+!fusion/step_03e_train_dual_fusion/handcheck/adjudication_*.json
+!fusion/step_03e_train_dual_fusion/handcheck/spotcheck_*.json

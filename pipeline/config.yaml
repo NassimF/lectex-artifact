@@ -1,0 +1,176 @@
+# Pipeline defaults for the video-to-enriched-transcript framework.
+#
+# Every hyperparameter lives here, never in run.py (specs/tech-stack.md, "config-driven YAML per
+# stage, no hardcoded hyperparameters"). A CLI flag overrides the matching key; see
+# pipeline/pconfig.py for the precedence order.
+#
+# Keys marked UNRESOLVED are open decisions in specs/roadmap.md. They are null on purpose so that a
+# stage reading one fails loudly instead of inheriting a value nobody chose. Do not fill one in
+# without the phase that decides it.
+
+seed: 1234
+
+paths:
+  # Relative values resolve against this file's directory, not the cwd.
+  results_root: results        # per-video artifacts, gitignored
+  reports_root: reports        # small committed summaries for review (Phases 9, 13, 19, 23)
+
+# Acquisition (Phase 2). yt-dlp is a standalone binary here; whole-file downloads only
+# (--download-sections times out). 720p because 360p is too low for slide OCR.
+fetch:
+  format: "136+140/bv*[height<=720]+ba/b[height<=720]"
+  target_height: 720
+  align_window_s: 60           # cross-correlation window (start and near-end)
+  align_search_s: 10           # max detectable |lag|
+  align_max_lag_ms: 100        # acceptance threshold; failures recorded, never auto-corrected
+
+# Stage A: preprocessing and OCR (M3AV paper section 4.3)
+audio:
+  sample_rate: 16000           # matches M3AV's shipped .flac exactly
+  channels: 1
+  codec: flac
+
+frames:
+  fps: 1                       # the paper's sampling rate
+  format: jpg
+  jpeg_quality: 2              # ffmpeg -q:v, 2 is near-lossless
+
+ocr:
+  engine: paddleocr            # chosen on evidence, see specs/tech-stack.md
+  # PINNED, not left to the library default, which moves between paddleocr releases: 3.7.0 defaults
+  # to v6 where earlier versions defaulted to v5. Measured winner on the 50-slide gold sample
+  # (pipeline/reports/phase-05-ocr-version-bakeoff.md): handwritten rare-word recall 0.493 vs v5's
+  # 0.433, typeset 0.854 vs 0.804. `PP-OCRv6` resolves to PP-OCRv6_medium_det + PP-OCRv6_medium_rec;
+  # v6 has no server or mobile tier.
+  ocr_version: PP-OCRv6
+  lang: en
+  # PaddleOCR needs its own conda env (paddlepaddle conflicts with m3av-a11y's torch stack), so the
+  # stage crosses the boundary by SUBPROCESS, never by import: pipeline.run must stay import-light.
+  # There is no fallback to the current interpreter; a wrong path fails loudly.
+  python: /root/miniconda3/envs/ocr-paddle/bin/python
+  # Measured: thread count is irrelevant (1.05 s/frame at 1 thread, 1.13 s at 8), so the only lever
+  # is process fan-out, and aggregate throughput saturates near 16 workers (4.3 frames/s) and
+  # degrades at 32. Workers are strided across the lecture, not given contiguous blocks, because
+  # latency tracks a frame's block count and dense stretches would otherwise land on one worker.
+  workers: 16
+  # Engine plumbing, recorded here so a run is reproducible from its config snapshot alone.
+  device: cpu
+  use_doc_orientation_classify: false
+  use_doc_unwarping: false
+  use_textline_orientation: false
+  # NOT APPLIED by the ocr stage: Phase 6 writes every block at full precision so Phase 7 can change
+  # its thresholds without re-running the 1.3 h pass. This key belongs to the `slides` block and
+  # moves there when Phase 7 lands.
+  min_confidence: 0.5
+
+# Phase 8: slide windows, by a three-level adjacent-frame cascade. Spec:
+# specs/2026-10-07-slide-windows/. The Phase 7 filter keys (min_blocks, max_blocks, min_chars) and
+# the containment test's keys (containment_threshold at frame level, keep) were removed on
+# 2026-10-07 when Phases 7 and the paper's recipe were parked; see specs/parked-components.md §2
+# and §3. Do not reintroduce them here without reading those entries.
+slides:
+  # --- level 1: perceptual hash over consecutive frames ---
+  hash_grid: 16                # dHash grid height; width is grid+1, so 16 gives 256 bits
+  hash_draft_divisor: 4        # JPEG draft decode at 1/N resolution. 1.5 ms/frame measured at 4
+  hash_threshold: null         # CALIBRATED on mls-dev in task group 6. Null fails loudly on purpose
+
+  # NO MOVING-REGION MASK AT LEVEL 1. Decided 2026-10-07 by the author after measurement, overturning an
+  # earlier decision to detect one. Profiled over all 6 mls-dev lectures, the strongest per-cell
+  # change fraction anywhere is 0.18 and the detector's threshold was 0.60, so it fired on nothing;
+  # and on MLS-C00E5 the strongest cells sit in the middle of the frame, where the lecturer is
+  # WRITING, so lowering the threshold would mask content. A webcam inset changes no OCR text, so
+  # level 2 removes those candidates anyway. The detector code stays in pipeline/framehash.py,
+  # unwired, with the measurement beside it. See specs/2026-10-07-slide-windows/requirements.md.
+
+  # --- level 2: the OCR text already on disk. Runs NO OCR; 02_ocr/frames_ocr.jsonl is read ---
+  # Multisets of normalized block texts, not concatenated strings: PaddleOCR's block order jitters,
+  # a progressive build shows up as containment, and parked furniture cancels on both sides.
+  text:
+    containment_threshold: null   # CALIBRATED. Above this, frame i contains i-1, so same slide
+    similarity_low: null          # CALIBRATED. Below this, clearly a new slide
+    similarity_high: null         # CALIBRATED. Above this, clearly the same. Between the two:
+                                  # pass to level 3
+  # frame eligibility: a junk frame may not START a window, but its seconds stay in the timeline
+  eligibility:
+    min_blocks: 1              # a frame with no blocks cannot be a boundary
+    min_frac_of_median: 0.15   # ...nor one far below this lecture's own median block count
+
+  # --- level 3: a local VLM on what survives. Open weights only, greedy, fixed seed ---
+  level3:
+    enabled: true
+    model: null                # PINNED in task group 4. Qwen2.5-VL is the candidate
+    revision: null
+    seed: 0
+    max_survivors_per_lecture: 600   # refuse and report above this: levels 1-2 are misconfigured
+    uncertain_means: new_slide       # over-segmentation is the chosen failure direction
+
+  # --- the degeneracy guard. M3AV had a manual pass here and we do not ---
+  guard:
+    min_slides_per_minute: null      # band DERIVED from the mls-dev distribution, task group 6
+    max_slides_per_minute: null
+    refuse_below_slides: 3           # a hard refusal, not a flag...
+    refuse_below_slides_min_duration_s: 1200   # ...only for lectures longer than 20 minutes
+
+formula_ocr:
+  engine: null                 # UNRESOLVED, Phase 10 bake-off. Mathpix excluded (paid).
+  # Candidates: mineru, surya, texify, pix2tex, unimernet, qwen2-vl
+
+# Stage C: ASR (Phase 14). One pass, no biasing: Stage B is parked, see specs/parked-components.md
+#
+# A second `asr:` block stood above this one until 2026-10-05, left from the parked contextual pass
+# (`biased_model: Qwen/Qwen2.5-Omni-7B`). YAML keeps the LAST duplicate key silently, so it had no
+# effect and editing it changed nothing. Removed, and pipeline/pconfig.py now refuses a config with a
+# repeated key at any level so this cannot recur. A `segmentation:` block holding the M3AV paper's
+# four constants went with it; the `utterances:` block below replaces it with two.
+asr:
+  model: parakeet_tdt_v3        # key in pipeline/asr_models.CONFIGS
+  seed: 1234
+  # Chunking. chunk_max_s is MEASURED, not taken from the model card: 2600 s transcribes in one
+  # pass and 2650 s raises canUse32BitIndexMath, a 32-bit CUDA indexing overflow rather than an
+  # out-of-memory error, so it is deterministic in sequence length. 2400 leaves ~8% margin.
+  # Evidence: pipeline/reports/phase-14-env.md
+  chunk_max_s: 2400             # longest audio handed to the model in one call
+  chunk_target_s: 1200          # nominal spacing of cuts in a file that must be split
+  chunk_search_s: 30            # half-width of the band searched for the quietest instant
+  silence_floor_ratio: 0.02     # frame is "no speech" below this fraction of the file's median RMS
+  # Gap repair. The model sometimes stops emitting words part way through an input, silently, in a
+  # way that is neither a capacity limit nor monotonic in input length (measured 2026-10-02 on
+  # CHI-57172). The stage finds speech no word explains and re-transcribes just those ranges.
+  repair_min_run_s: 8           # shortest unexplained speech run worth a second pass
+  repair_max_passes: 3          # bounded, and it stops early when a pass adds nothing
+  # Gates, set from measurement on the smoke tier (specs/2026-10-02-asr-pass/validation.md)
+  coverage_min: null            # V2: minimum fraction of speech-bearing audio spanned by words
+  seam_max_gap_s: null          # V4: largest tolerated gap at a chunk seam
+
+# Stage C: utterance segmentation (Phase 15). Two constants, not the M3AV paper's four: the 0.2 s
+# silence split and the 5 s silence discard were dropped as not source-independent, and the 8 s
+# accumulate target lost both its reasons. Silence is no longer a cutting trigger, only the
+# tie-breaker consulted when the cap fires. See specs/2026-10-05-utterance-segmentation/requirements.md
+utterances:
+  # MEASURED, not inherited. Over the 11 Phase 14 transcripts a 10 s cap force-cuts 46.6% of units
+  # against 39.0% at 12 s, and the longest single word spans 10.96 s, which makes the "no utterance
+  # over the cap" invariant unsatisfiable at 10. 15 s would permit 15-second navigation units.
+  cap_s: 12                     # longest wall-clock span of one utterance, first t0 to last t1
+  sentence_enders: ".?!"        # a word ending in one of these closes an utterance
+  strip_trailing: "\"')]»”’"     # stripped from a word's end before the test, so `beta."` counts
+  # Words whose final period is not a sentence end. Measured over the 1,581 sentence cuts of the
+  # first run: 8 utterances closed on one of these, of which about 5 were genuinely wrong cuts
+  # ("Kunz et al. | investigated", "inside the box, i.e. | the density function"). Matched
+  # case-insensitively against the whole word after `strip_trailing`. the author chose an explicit list
+  # on 2026-10-05 over the alternative, refusing a cut when the next word starts lowercase.
+  # KNOWN LIMIT: this list is English. The model transcribes 25 languages, so a non-English lecture
+  # gets no protection and the list has to grow by hand. That was the accepted cost of being
+  # explicit and auditable.
+  abbreviations: ["al.", "etc.", "i.e.", "e.g.", "cf.", "vs.", "resp.", "approx.",
+                  "mr.", "mrs.", "ms.", "dr.", "prof.", "st.",
+                  "fig.", "eq.", "eqn.", "sec.", "ch.", "no.", "vol.", "pp.",
+                  "thm.", "prop.", "def.", "lem.", "cor.", "ex.", "pt."]
+
+# Stage D: fusion
+formulas:
+  min_nonspace_chars: 3        # fusion/step_01_build_gold.py rule
+
+fusion:
+  selector: gpt                # gpt-4o-mini or qwen, see fusion/config.yaml
+  gpt_model: gpt-4o-mini
+  locate_min_similarity: 0.4   # rapidfuzz threshold for deterministic placement
