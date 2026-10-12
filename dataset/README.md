@@ -9,18 +9,6 @@ The audience is readers who cannot see the board: a screen reader reaches the fo
 sentence that discusses it, instead of a slide image it cannot describe and a transcript that says
 "this expression here".
 
-## What is in it
-
-- 10 recordings, 5.37 hours of slide time, 113 slide windows, 40,320 words of speech
-- **93 of those windows are labelled**, holding 719 formulas, of which 420 are marked as discussed by the speaker and 420 are placed in the transcript
-- the other 20 windows are emitted unlabelled, so that each lecture's transcript is whole rather than full of holes
-- **dev**: 6 recordings, 61 labelled windows of 70, 396 labelled formulas, 243 placed
-- **test**: 4 recordings, 32 labelled windows of 43, 323 labelled formulas, 177 placed
-
-One record per slide window in `data/<split>/<REC>.jsonl`, and the whole lecture as plain text in
-`transcripts/<REC>.txt`. `schema.md` documents every field; `stats.json` holds the counts above and
-`manifest.json` the per-recording breakdown, the provenance and the open issues.
-
 ## Where every part comes from
 
 Three human-checked inputs and no model output:
@@ -50,8 +38,6 @@ dataset if one record breaks it. Nothing is paraphrased, reordered, cleaned up o
 
 - **No media.** No video, no audio, no frames, no slide images. M3AV itself ships none, only
   annotations and YouTube links, and the licence terms are followed here.
-- **No train split.** The hand labels cover M3AV's MLS dev and test splits. The 41 train
-  recordings are being annotated; see `manifest.json`, `open_issues`.
 - **No framework output.** The enriched transcripts a pipeline produced are a separate thing and
   are not shipped here.
 
