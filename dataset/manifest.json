@@ -1,7 +1,7 @@
 {
  "name": "LecTeX enriched-transcript dataset",
  "version": "1.0-dev",
- "generated_at": "2026-10-11T18:08:53",
+ "generated_at": "2026-10-13T00:27:52",
  "source_corpus": {
   "name": "M3AV",
   "version": "v1.0",
@@ -11,7 +11,7 @@
   "media": "none redistributed; M3AV itself ships no media, only annotations and .ytbUrl links"
  },
  "licence": "CC-BY-NC-SA-4.0, inherited from M3AV; see LICENSE",
- "scope": "The M3AV MLS evaluation splits only: 10 of M3AV's 51 MLS recordings, 93 hand-labelled slide windows out of the corpus's 378 with formulas. The remaining 41 recordings are the train split and are NOT here: their anchors need Phase 28, which is parked while they are annotated by hand. Absence of train is a statement about this release, not about the corpus.",
+ "scope": "M3AV's MLS subset: 20 of its 51 recordings, those carrying at least one hand-labelled slide window. Dev and test are labelled throughout; train annotation is under way, so its recordings are here with the windows decided so far and the rest carrying a null verdict. An unlabelled row is a statement about this release, not about the corpus.",
  "record_coverage": "Every slide window of the 10 recordings is emitted, including windows with no formula and one window with no speech, so each transcripts/<REC>.txt is a whole lecture.",
  "anchor_provenance": {
   "human_postedited": "all labelled windows: an LLM drafted each verdict and span and the annotator corrected every row by hand",
@@ -31,6 +31,12 @@
    "test"
   ],
   [
+   "fusion/step_03c_train_anchors/handcheck/handlabels_train.json",
+   "05dd393c217f",
+   "llama33_70b_train/i04 + magistral_small_2509_train/i04",
+   "train"
+  ],
+  [
    "fusion/step_03d_direct_placement/handcheck/handlabels_sample_handcheck.json",
    "c778cf15fadc",
    "llama33_70b/sample_handcheck",
@@ -38,18 +44,48 @@
   ]
  ],
  "code": {
-  "repository_commit": "43c8805bc5509f8a884e3ce76800568069169fd4",
+  "repository_commit": "06ad903d4a015b486e979879335065e447e4cd29",
   "entry_point": "python -m pipeline.release"
  },
  "media_redistributed": "none: no frames, no audio, no slide images",
  "open_issues": [
   "slide_ocr_text ships M3AV's slide text verbatim, which is a separate question from the transcript and was NOT covered by the 2026-10-11 decision to ship fused transcripts: that decision reasoned about speech only. The repository's own .gitignore treats M3AV slide text as media-derived text, and slide text reproduces the lecturer's written mathematics at least as directly as a transcript reproduces their words. The licence reasoning is identical and the schema's record table commits to the field, so it is shipped; dropping it is a two-line change if the decision is narrowed.",
   "Upstream copyright: M3AV ships no media and licenses its annotations CC-BY-NC-SA-4.0, but a verbatim transcript reproduces the lecturer's words, whose copyright sits with the University of Oxford rather than with M3AV. Whether the Oxford Mathematics YouTube channel carries a CC-BY marking is unresolved.",
-  "The train split has no anchors yet (Phase 28), so the dataset covers dev and test only and no figure computed on it describes train.",
+  "Train annotation is in progress: a train row with discussed null has not been decided yet, which is not the same as decided not-discussed. Counts per split are in stats.json; no figure computed on train describes the whole split.",
   "Slide windows come from M3AV's own slide segmentation, which merges consecutive screen states: a formula can be discussed in a window other than the one it is attached to, which caps recall for any labelling mechanism.",
   "The labels are not uniformly complete. match_type is null on 122 of the 177 discussed test rows, 69%, so 'how fully it was spoken' is unavailable for most of test; and anchor_start is null on 123 of the 420 placed rows, 29%, which carry a mention end and no start. Every placement is unaffected, since a position needs only the end, but a span-level or fullness-level analysis must state which rows it used."
  ],
  "recordings": {
+  "MLS-03E08": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 8,
+   "formulas": 53,
+   "placed": 23,
+   "words": 5949,
+   "seconds": 2242.55,
+   "labelled_windows": 5
+  },
+  "MLS-04954": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 9,
+   "formulas": 61,
+   "placed": 36,
+   "words": 5940,
+   "seconds": 2288.55,
+   "labelled_windows": 6
+  },
+  "MLS-09327": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 5,
+   "formulas": 22,
+   "placed": 14,
+   "words": 3579,
+   "seconds": 1354.55,
+   "labelled_windows": 3
+  },
   "MLS-15DA1": {
    "split": "dev",
    "domain": "MLS",
@@ -58,6 +94,56 @@
    "placed": 48,
    "words": 3404,
    "seconds": 2524.55,
+   "labelled_windows": 11
+  },
+  "MLS-16C53": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 3,
+   "formulas": 4,
+   "placed": 3,
+   "words": 636,
+   "seconds": 277.0,
+   "labelled_windows": 2
+  },
+  "MLS-19C34": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 7,
+   "formulas": 3,
+   "placed": 3,
+   "words": 1457,
+   "seconds": 637.0,
+   "labelled_windows": 2
+  },
+  "MLS-1A1C8": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 8,
+   "formulas": 50,
+   "placed": 34,
+   "words": 5660,
+   "seconds": 2204.0,
+   "labelled_windows": 5
+  },
+  "MLS-1FFCE": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 5,
+   "formulas": 56,
+   "placed": 46,
+   "words": 5350,
+   "seconds": 3164.55,
+   "labelled_windows": 4
+  },
+  "MLS-23D17": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 15,
+   "formulas": 96,
+   "placed": 54,
+   "words": 8060,
+   "seconds": 2645.0,
    "labelled_windows": 11
   },
   "MLS-2A8E1": {
@@ -69,6 +155,26 @@
    "words": 2147,
    "seconds": 1021.5,
    "labelled_windows": 11
+  },
+  "MLS-2AA0B": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 9,
+   "formulas": 64,
+   "placed": 18,
+   "words": 7659,
+   "seconds": 3337.55,
+   "labelled_windows": 8
+  },
+  "MLS-37F66": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 14,
+   "formulas": 90,
+   "placed": 12,
+   "words": 5197,
+   "seconds": 2003.55,
+   "labelled_windows": 3
   },
   "MLS-792FC": {
    "split": "dev",

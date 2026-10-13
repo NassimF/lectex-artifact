@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-10-11T18:08:53",
+ "generated_at": "2026-10-13T00:27:52",
  "totals": {
-  "recordings": 10,
-  "windows": 113,
-  "windows_labelled": 93,
-  "formulas_labelled": 719,
-  "words": 40320,
-  "hours": 5.37,
-  "formulas": 726,
-  "discussed": 420,
-  "placed": 420
+  "recordings": 20,
+  "windows": 196,
+  "windows_labelled": 142,
+  "formulas_labelled": 1003,
+  "words": 89807,
+  "hours": 10.96,
+  "formulas": 1225,
+  "discussed": 663,
+  "placed": 663
  },
  "by_split": {
   "dev": {
@@ -64,6 +64,29 @@
     "partially_spoken": 34,
     "partially_spoken_disjoint": 1,
     "unstated": 122
+   }
+  },
+  "train": {
+   "windows": 83,
+   "words": 49487,
+   "seconds": 20154.300000000003,
+   "formulas": 499,
+   "placed": 243,
+   "windows_with_formulas": 62,
+   "windows_unlabelled": 34,
+   "windows_labelled": 49,
+   "formulas_labelled": 284,
+   "discussed": 243,
+   "recordings": 10,
+   "formulas_per_window": {
+    "mean": 6.01,
+    "median": 6,
+    "max": 19
+   },
+   "match_types": {
+    "none": 41,
+    "unlabelled": 215,
+    "unstated": 243
    }
   }
  },

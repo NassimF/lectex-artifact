@@ -1,0 +1,18 @@
+MLS-16C53
+
+Enriched transcript, 3 slide windows, 3 formulas placed.
+Formulas are written in LaTeX between dollar signs, at the point in the speech where
+the lecturer finishes saying them. The speech itself is verbatim.
+Derived from M3AV v1.0 (CC-BY-NC-SA-4.0); see LICENSE and README.md.
+
+--- slide window 1 of 3  [0:00:10-0:01:34]  MLS-16C53-0094000
+
+russell's paradox gives us one easily definable set that can't possibly exist because its existence is self contradictory we're now going to have a little look at the problem of sets that can't exist we're going to start with one very important and useful one the set of all sets there is no set of all sets well why is that this is a real nuisance by the way supposing there were one suppose that v is a set of all sets well in that case we can apply the subset axiom scheme and we can define the set d that i've written the set of all x in big v such that x is not a member of itself $D=\{x \in V: x \notin x\}$ but because v is a set of all sets d is simply the set of all sets that are not members of themselves it's a russell's paradox set and we've already seen that that set can't exist so we've got a contradiction so there can't in fact be a set of all sets as i say that's a nuisance
+
+--- slide window 2 of 3  [0:01:34-0:02:34]  MLS-16C53-0154000
+
+yeah there are lots of other sets that useful sets that don't exist and i've listed a few the set of all one element sets the set of all cardinal numbers the set of all ordinal numbers there are lots and from time to time it really gets to us so we can't talk about these things as being sets so we have a workaround there is an intuition for which things which things with curly brackets around them can be sets and which can't by the way the things that can't be sets are all in a particular sense too large they've got too many elements they're just too big the proof of that statement is is not on the syllabus and involves the accent replacement anyway so sets that don't exist we really want to be allowed to talk about them
+
+--- slide window 3 of 3  [0:02:34-0:04:47]  MLS-16C53-0287455
+
+so what do we do well we we do an abusive notation which is what we do anything we can write down with curly brackets around it we refer to as a class so i've written it the set of all x satisfying some property phi $\{x: \phi(x)\}$ so the classes fall into two lumps a class which whose existence we can prove from the axioms of set theory is a set and the others are called proper classes using the axiom of pairs it's possible it's possible to show that a class is a set if and only if it's an element of another class that's a criterion you often see quoted ok so i'm going to allow myself to talk about proper classes in this match of course because it's just so useful to be able to do so so i'm going to talk about the class of all sets the class of all cardinal numbers the class of all ordinal numbers and so on now one one might regard this is all a bit dodgy one might might might regard as being very doubtful to refer to things that don't exist however the any mentioned classes can actually be got rid of if you care sufficiently i've given an example so instead of saying kappa $\kappa$ is an element of the class of cardinal numbers we can say kappa is a cardinal number when we get on to defining operators on proper classes instead of saying instead of saying yeah this is an operator on the class of all ordinals this we can say f of alpha is defined whenever alpha is an ordinal or something like that we can always get around talking about proper classes if we care enough and so the fact that we can always get rid of mention of proper classes turns out to be permission to use them

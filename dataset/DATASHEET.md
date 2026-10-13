@@ -12,11 +12,12 @@ formula belongs in speech.
 
 ## Composition
 
-- 10 recordings, 5.37 hours of slide time, 113 slide windows, 40,320 words of speech
-- **93 of those windows are labelled**, holding 719 formulas, of which 420 are marked as discussed by the speaker and 420 are placed in the transcript
-- the other 20 windows are emitted unlabelled, so that each lecture's transcript is whole rather than full of holes
+- 20 recordings, 10.96 hours of slide time, 196 slide windows, 89,807 words of speech
+- **142 of those windows are labelled**, holding 1003 formulas, of which 663 are marked as discussed by the speaker and 663 are placed in the transcript
+- the other 54 windows are emitted unlabelled, so that each lecture's transcript is whole rather than full of holes
 - **dev**: 6 recordings, 61 labelled windows of 70, 396 labelled formulas, 243 placed
 - **test**: 4 recordings, 32 labelled windows of 43, 323 labelled formulas, 177 placed
+- **train**: 10 recordings, 49 labelled windows of 83, 284 labelled formulas, 243 placed
 
 Each instance is one slide window of one lecture: the slide's text, the slide's formulas, the
 speech during that window, and the speech with the formulas spliced in. The formulas are M3AV's
@@ -78,7 +79,8 @@ this repository.
 - **The slide text is M3AV's, shipped verbatim.** `slide_ocr_text` reproduces the lecturer's
   written mathematics, which raises the same upstream question as the transcript and is listed
   separately in `manifest.json` under `open_issues` because it is a separate decision.
-- **Dev and test only.** The train split's anchors are not finished, so this release covers 10
-  recordings.
+- **Train annotation is in progress.** Dev and test are labelled throughout. Train carries the
+  windows decided so far; every other train row has a null verdict, which means undecided rather
+  than not discussed.
 - **Formula-level, not symbol-level.** A formula is placed at one position; a long derivation
   discussed clause by clause is still one insertion.
