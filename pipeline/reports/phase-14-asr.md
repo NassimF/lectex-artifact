@@ -249,7 +249,7 @@ capacity rather than chosen.
 
 ## How much speech was actually lost, measured 2026-10-05
 
-**Local record only. the author's decision of 2026-10-05: this does not go in the paper.** It is here so
+**Local record only. XXX's decision of 2026-10-05: this does not go in the paper.** It is here so
 the question does not have to be re-measured.
 
 `unexplained_speech_s` is energy-based, so it cannot tell speech from applause, music or room noise.

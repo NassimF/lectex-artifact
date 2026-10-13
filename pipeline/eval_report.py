@@ -40,7 +40,7 @@ COMPARISON = "pipeline/reports/eval-placement-comparison.json"
 CONTROLS = ("placer_control", "all_matched")
 FRAMEWORK = ("qwen32b", "qwen32b_quote", "qwen32b_quote15", "qwen32b_quote15ne")
 ALL = CONTROLS + FRAMEWORK
-#: Chosen by the author on 2026-10-08: best on the `/ placeable` denominator and carrying essentially no
+#: Chosen by XXX on 2026-10-08: best on the `/ placeable` denominator and carrying essentially no
 #: circularity. `qwen32b_quote` leads `/ placed` but places the fewest formulas and borrows ten
 #: points of its swing from agreement with the draft the annotator post-edited.
 HEADLINE = "qwen32b_quote15"
@@ -136,7 +136,7 @@ def n_discussed():
     """How many ground-truth formulas the annotator marked discussed, with a position: **420**.
 
     THE SHARED RECALL DENOMINATOR for comparing this framework with a system that does its own
-    extraction, chosen by the author on 2026-10-09. It is the corpus's own inventory filtered by the
+    extraction, chosen by XXX on 2026-10-09. It is the corpus's own inventory filtered by the
     annotation, so neither system chose it, and unlike 719 it is achievable: 299 of the 719 are
     marked not discussed and have no position, so no system can place them correctly, and including
     them would put 42% unreachable mass in the denominator.
@@ -216,7 +216,7 @@ def build():
             "source": ["fusion/step_03d_direct_placement/handcheck/handlabels_sample_handcheck.json",
                        "fusion/step_03c_train_anchors/handcheck/handlabels_llama33_70b_dev_rest.json",
                        "fusion/step_03c_train_anchors/handcheck/handlabels_llama33_70b_test.json"],
-            "annotator": "the author", "protocol": "post_edited",
+            "annotator": "XXX", "protocol": "post_edited",
             "note": "The annotator's hand labels only. A blank cell is recorded as null and is NEVER filled "
                     "from the model's column, so no Llama value enters any metric."},
         "mls_only": {"verified": True, "n_lectures": len(recs), "lectures": recs},
@@ -304,7 +304,7 @@ def write_md(p):
     A("So the components actually under test are **our ASR, our formula extraction and our "
       "fusion**.")
     A("")
-    A("**The ground truth is the author's hand labels and nothing else.** A blank cell in their column is "
+    A("**The ground truth is XXX's hand labels and nothing else.** A blank cell in their column is "
       "recorded as null and is never filled from the model's column beside it, so no value from "
       "Llama's draft enters any metric. Llama's quote is read in exactly one place, the circularity "
       "diagnostic below, where it only decides which half of a split a row falls into.")
@@ -708,7 +708,7 @@ def write_system_tex(p):
         r"  Speech WER & \textbf{5.9}\%% & %s\%% & %s\%% \\" % (
             pct(v[0]["fidelity"]["speech_wer"]), pct(v[1]["fidelity"]["speech_wer"])),
     ]
-    # ROWS REMOVED 2026-10-10 at the author's request: "Words vs reference", "Placement, of 420" and
+    # ROWS REMOVED 2026-10-10 at XXX's request: "Words vs reference", "Placement, of 420" and
     # "Median error, words". The last two now duplicate Table 5's R_all and err. columns, which
     # carry the baseline rows since the F1_all change. This table is for the two abilities Table 5
     # cannot show, reading and transcribing, because every row of Table 5 shares one extraction

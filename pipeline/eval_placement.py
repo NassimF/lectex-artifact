@@ -14,7 +14,7 @@ index map; run the `select_locate` protocol over the 93 evaluation windows; and 
 ground-truth formula we both found and have an answer for, how far our placement landed from its
 anchor, in words.
 
-THE PROTOCOL, AND WHAT EACH HALF IS. Settled by the author on 2026-10-08: **the model selects, a script
+THE PROTOCOL, AND WHAT EACH HALF IS. Settled by XXX on 2026-10-08: **the model selects, a script
 places.** The model sees our transcript and a numbered list of our candidates and answers
 `DISCUSSED: 1 3 7`; it never says where. For each selected candidate the script verbalizes our LaTeX
 with `fusion/verbalize.py` and finds the best fuzzy position of that spoken form in our transcript.
@@ -63,7 +63,7 @@ OUT_DIR = "results/eval/fusion_isolating"
 FINAL_MATCH = os.path.join(OUT_DIR, "formula_match.final.json")
 INVENTORY = os.path.join(OUT_DIR, "formula_inventory.json")
 ALIGNMENT = os.path.join(OUT_DIR, "alignment.json")
-#: THE GROUND TRUTH. The author's hand labels, parsed out of the worksheets they filled in. These are the
+#: THE GROUND TRUTH. XXX's hand labels, parsed out of the worksheets they filled in. These are the
 #: key, and nothing else is. Together they cover the **complete dev set**: 10 windows and 64
 #: formulas from the first handcheck sample, 51 windows and 332 formulas from the rest, so 61
 #: windows and 396 formulas, of which 243 carry a span. Rows align 1:1 with each window's
@@ -91,7 +91,7 @@ HAND_LABELLED_SPLITS = ("dev", "test")
 #:           inside it is distance 0.
 #: End-point mode is the default, for two reasons. It is what the task actually asks: the placer
 #: inserts the formula *after* the mention, and `anchor_end` is where the mention ends. And it is the
-#: only mode both splits support, because the author marks the end and leaves the start blank where the
+#: only mode both splits support, because XXX marks the end and leaves the start blank where the
 #: start is not in doubt, which is **normal rather than unfinished** (confirmed 2026-10-08). On test
 #: 173 of 177 discussed rows carry an end against only 54 with both endpoints, so span mode would
 #: discard 119 real labels. Span mode is kept so the dev figure can be reported both ways.
@@ -111,7 +111,7 @@ CONFIGS = {
     "qwen32b_quote": {"model": "Qwen/Qwen2.5-32B-Instruct", "protocol": "edit_script",
                       "prompt_file": "fusion/prompt_b_edit_script.txt", "max_new_tokens": 1024},
     # Same configuration with one line of the prompt changed, "about 3 to 8 words" -> "about 15
-    # words, and no more than 15". Asked for by the author on 2026-10-08 after the measurement that the
+    # words, and no more than 15". Asked for by XXX on 2026-10-08 after the measurement that the
     # frozen prompt's 3-to-8 guidance is not obeyed anyway: mean 8.5 words, median 7, 98 of 237
     # quotes already over 8, and the 11 quotes under 3 words are the ones that cannot clear the
     # 0.85 similarity floor.
@@ -137,14 +137,14 @@ CONFIGS = {
     "qwen32b_quote15ne": {"model": "Qwen/Qwen2.5-32B-Instruct", "protocol": "edit_script",
                           "prompt_file": "fusion/prompt_b_edit_script_q15_noecho.txt",
                           "max_new_tokens": 1024},
-    # THE QUOTE CAP AXIS, `specs/2026-10-10-quote-cap-sweep/`. The author, 2026-10-10. Each of these
+    # THE QUOTE CAP AXIS, `specs/2026-10-10-quote-cap-sweep/`. XXX, 2026-10-10. Each of these
     # three differs from `qwen32b_quote15`'s prompt in ONE LINE, the sentence stating how long the
     # quotation may be, so the cap is the only variable: 25, 35 and 45 words beside the frozen 15
     # and `qwen32b_quote`'s 3 to 8. Derived from `_q15` and NOT from `_q15_noecho`, which would move
     # the echo guard and the cap together.
     #
     # NOTHING FROM THESE THREE IS PUBLISHABLE, and that is a decision rather than an oversight. No
-    # circularity band read was done for them (the author's decision), and the standing rule is that the
+    # circularity band read was done for them (XXX's decision), and the standing rule is that the
     # band table is read BEFORE a number from a quoting configuration is reported, so skipping it
     # defers publication rather than excusing it. Independently: with these, FIVE prompts have been
     # tried on one test split under this one protocol, and the note above already records that cap
@@ -337,7 +337,7 @@ def earliest_best_window(query, words):
     Ties are broken toward the earliest position, which is the right prior for this task: a slide's
     formula is normally introduced the first time the lecturer utters it, and the later occurrences
     are the discussion that follows. Measured worth: **+6.2 points** on the 277 scoreable formulas,
-    41.5% to 47.7%, replicating on both splits (dev +5.6, test +6.8). Adopted by the author 2026-10-08.
+    41.5% to 47.7%, replicating on both splits (dev +5.6, test +6.8). Adopted by XXX 2026-10-08.
 
     Scores a sliding window of the query's own word length rather than calling partial_ratio, so
     that every candidate position is scored by the same comparison and "earliest among the best" is
@@ -784,7 +784,7 @@ def _finish(match, out_rows, dropped, tolerance, config, meta, proxies,
         "tolerance_words": tolerance, "tolerance_source": "fusion/config.yaml:942, frozen",
         "anchor_mode": anchor_mode,
         "ground_truth": {"source": list(HAND_LABELS),
-                         "note": "the author's hand labels only. No value from Llama's draft enters any "
+                         "note": "XXX's hand labels only. No value from Llama's draft enters any "
                                  "metric: a blank cell in their column is recorded as null and is "
                                  "never filled from the model's column."},
         "locate_min_similarity": LOCATE_MIN_SIMILARITY,
@@ -867,7 +867,7 @@ def circularity_band_keys(quote_rows):
 def _circularity_bands(out, rows):
     """Is the quote configuration's advantage real localization, or agreement with the key's drafter?
 
-    THE CONCERN. The key is the author's hand labels, but they produced them by **post-editing a
+    THE CONCERN. The key is XXX's hand labels, but they produced them by **post-editing a
     Llama-3.3-70B draft that located each formula by quoting the transcript**. Post-editing replaces
     the drafting *verdict*, not the drafting *mechanism*: a formula whose draft anchor looked
     plausible attracts less scrutiny than one that looked wrong. So a configuration that also

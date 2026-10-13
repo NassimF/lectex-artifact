@@ -172,7 +172,7 @@ anchors:
 # Nothing here is written to step_03's output; anchors.json is untouched.
 llm_anchors:
   # -- hand-check sample (task group 1) --
-  # 10 dev windows, ~70 formulas. Small by choice: the author labels them by hand.
+  # 10 dev windows, ~70 formulas. Small by choice: XXX labels them by hand.
   # Consequence to state in every report: kappa on ~70 items has a wide
   # confidence interval, so small gaps between candidate keys mean nothing.
   sample_file: fusion/step_03_llm_ground_truth_anchors/handcheck/sample_handcheck.json
@@ -224,7 +224,7 @@ llm_anchors:
     dtype: bfloat16
     device_map: auto        # "auto" shards across both GPUs; or "cuda:0"
   #
-  # PROVISIONAL, the author 2026-09-04: Qwen2.5-Omni for now, REVISIT BEFORE ANY
+  # PROVISIONAL, XXX 2026-09-04: Qwen2.5-Omni for now, REVISIT BEFORE ANY
   # NUMBER IS REPORTED. Qwen2.5-Omni is also the fusion locator behind
   # loc_qwen_bias and sel_qwen_bias, so a Qwen-written key grades those two
   # configurations with the same model family that produced them. That is the
@@ -269,7 +269,7 @@ llm_anchors:
   #   5. "Most real formulas on a slide are discussed" is dropped. It is a prior
   #      planted in the prompt and it is not true here: the rule key marks 51.3%
   #      discussed (1450 of 2824), and 48 of 65 in the hand-check sample.
-  #   6. The recall bias is dropped (the author, 2026-09-04). p2 says to include a
+  #   6. The recall bias is dropped (XXX, 2026-09-04). p2 says to include a
   #      doubtful formula because recall was the target there. This key SETS
   #      n_discussed, the denominator of recall_discussed for every
   #      configuration, so a yes-biased key deflates every configuration's recall
@@ -386,7 +386,7 @@ train_anchors:
   # The label vocabulary, EXTENDED 2026-09-17. llm_anchors.match_types holds the
   # five the frozen prompt defines, and stays exactly as it is: it is what a dev
   # or test draft may emit, and editing it would change what those runs validate
-  # against. The two _disjoint values below are the author's, invented while
+  # against. The two _disjoint values below are XXX's, invented while
   # post-editing dev, for a mention the speaker delivers in two or more separated
   # stretches with other speech in between. 6 of their 203 discussed dev rows, 3%.
   # The case that produced them, and the exemplar that carries one:
@@ -397,7 +397,7 @@ train_anchors:
   #   partially_spoken_disjoint  part of it is said, across separated stretches
   #
   # ANCHOR CONVENTION for both: ONE enclosing span, first word of the first
-  # stretch to last word of the last. That is what the author's labels record, and it
+  # stretch to last word of the last. That is what XXX's labels record, and it
   # keeps the one-span-per-formula row shape every consumer already assumes; the
   # _disjoint type is what tells a reader the span has gaps inside it.
   # `discussed` is still "any type other than none".
@@ -417,7 +417,7 @@ train_anchors:
   # The four few-shot exemplars, all DEV windows, each chosen for a phenomenon:
   #   MLS-BC0F9-1821450  the wide span over a multi-line array block worked
   #                      through for most of a 349-word transcript. Required by
-  #                      the author: it is the case the 15-word cap could not express.
+  #                      XXX: it is the case the 15-word cap could not express.
   #   MLS-2A8E1-0544450  a 55-word window mixing discussed and not discussed
   #   MLS-FB9EE-0604000  carries a named_reference, which the runs produce rarely
   #   MLS-15DA1-1472000  a dense slide, 15 formulas, most of them NOT discussed
@@ -431,12 +431,12 @@ train_anchors:
     - MLS-FB9EE-0604000
     - MLS-15DA1-1472000
   # Their answers. Carries a required `status`: provisional_llama_draft until
-  # the author's post-edited labels arrive, post_edited after. build_exemplars.py
+  # XXX's post-edited labels arrive, post_edited after. build_exemplars.py
   # refuses a file without one and the runner refuses a provisional block unless
   # --provisional-exemplars is typed, because a pilot drafted from the draft's
   # own answers measures the draft's habits rather than the prompt.
   exemplar_labels_file: fusion/step_03c_train_anchors/handcheck/exemplar_labels.json
-  # the author's post-edited dev labels, the source the real exemplar answers are
+  # XXX's post-edited dev labels, the source the real exemplar answers are
   # derived from (build_exemplars.py --from-handlabels). Tracked, unlike the rest
   # of handcheck/: it carries verdicts and word indices only, no transcript text.
   handlabels_file: fusion/step_03c_train_anchors/handcheck/handlabels_llama33_70b_dev_rest.json
@@ -444,7 +444,7 @@ train_anchors:
   # Quote ceiling, in WORDS. Not a target: the prompt asks for the whole stretch,
   # first word of the mention to last, and this is only a rail that stops the
   # model quoting a whole transcript back. Raised 120 -> 200 on 2026-09-18 once
-  # the author's dev labels could be measured: their 203 discussed spans reach 174
+  # XXX's dev labels could be measured: their 203 discussed spans reach 174
   # words, p95 is 103, p99 is 152, and 9 of them (4.4%) exceed 120, including the
   # exemplar MLS-BC0F9-1821450 at 149. max_new_tokens 4096 absorbs it.
   quote_max_words: 200
@@ -454,7 +454,7 @@ train_anchors:
   # the row is FAILED and the formula is not discussed, because a formula cannot
   # be discussed at a location that does not exist.
   #
-  # LENGTH-SCALED, unlike llm_anchors' flat 0.82 (the author, 2026-09-18). 0.82 was
+  # LENGTH-SCALED, unlike llm_anchors' flat 0.82 (XXX, 2026-09-18). 0.82 was
   # calibrated when quotes were capped at 15 words, where it means one or two
   # words off. At the 200-word ceiling this phase uses, 0.82 would let a 150-word
   # quote be 27 words wrong and still anchor, possibly far from the real mention.
@@ -497,9 +497,9 @@ train_anchors:
   # in meta.json. A FORK of llm_anchors.prompt, which is frozen at sha
   # 4e74015394aa and must not be edited, with five deliberate changes:
   #   1. The 15-word cap becomes the whole stretch, first word of the mention to
-  #      last. The author's dev labels reach 174 words; the anchor span is derived
+  #      last. XXX's dev labels reach 174 words; the anchor span is derived
   #      from the quote, so a cap made a worked-through formula unrepresentable.
-  #   2. The ceiling is NOT stated as a number (the author, 2026-09-18). A number
+  #   2. The ceiling is NOT stated as a number (XXX, 2026-09-18). A number
   #      pulls output toward it. Instead a soft hint carrying their own two
   #      figures: most mentions well under 30 words (their median is 9), but a
   #      worked-through formula can run past a hundred (their mean is 24, max 174).
@@ -628,7 +628,7 @@ train_anchors:
     Transcript:
     {transcript}
 
-  # The pilot the author reads before the full run is authorised.
+  # The pilot XXX reads before the full run is authorised.
   pilot_file: fusion/step_03c_train_anchors/handcheck/pilot_train.json
   pilot_windows: 10
   # The subset of the full run they check afterwards. 10 for now; validation.md
@@ -647,7 +647,7 @@ train_anchors:
 # transcript out again with each discussed formula inserted as $...$ after the
 # last word of its mention. No quote, no resolution, no threshold.
 #
-# Superseded 2026-09-20 (the author): an earlier version of this block asked the
+# Superseded 2026-09-20 (XXX): an earlier version of this block asked the
 # model to REPORT start and end indices against an index-marked transcript.
 # They chose model-performed splicing instead and dropped the [k] markers with it,
 # since a model that copies and inserts never needs to state a position, and the
@@ -656,7 +656,7 @@ train_anchors:
 # diffing: a copy that is not verbatim fails loudly rather than being accepted.
 #
 # The six discussed-criterion definitions are kept VERBATIM from
-# train_anchors.prompt (the author, 2026-09-18), so the criterion is byte-identical
+# train_anchors.prompt (XXX, 2026-09-18), so the criterion is byte-identical
 # and a difference in the discussed rate is attributable to the mechanism alone.
 direct_placement:
   split: dev
@@ -666,7 +666,7 @@ direct_placement:
   expected:
     windows: 10
     formulas: 64
-  # the author's labels for THESE 10 windows are not in the repo yet: the tracked
+  # XXX's labels for THESE 10 windows are not in the repo yet: the tracked
   # handlabels file covers the other 51 dev windows. Every ground-truth metric
   # waits on this file; they asked to be reminded when the run is ready to read.
   handlabels_file: fusion/step_03d_direct_placement/handcheck/handlabels_sample_handcheck.json
@@ -693,7 +693,7 @@ direct_placement:
     family: causal_lm
     dtype: bfloat16
     device_map: auto
-  # THE SECOND CONFIGURATION (task group 6, the author 2026-09-22). It is run from
+  # THE SECOND CONFIGURATION (task group 6, XXX 2026-09-22). It is run from
   # the command line rather than by editing the block above, so that one config
   # file describes both runs and neither can silently become the other:
   #
@@ -709,7 +709,7 @@ direct_placement:
   # prompt, because using a model as shipped is the comparison worth making;
   # that difference is reported, not engineered away.
   # ITERATIONS. i00-i02 are recorded in the plan; i03 (sha 497acd30bdc2) is the
-  # Llama run the author read. i04 (sha 72f409d343d2) fixes ONE defect found when
+  # Llama run XXX read. i04 (sha 72f409d343d2) fixes ONE defect found when
   # the second model met it: the closing line still read "Output only the
   # FORMULA lines", carried over unaltered from the train_anchors fork, where
   # that IS the output format. Here it contradicts the three-part format the
@@ -720,7 +720,7 @@ direct_placement:
   # and no TRANSCRIPT; with the line corrected, 1,462 characters and all three
   # parts. NOTHING ELSE CHANGED.
   #
-  # THE THIRD CONFIGURATION, a reasoning model (task group 7, the author 2026-09-22):
+  # THE THIRD CONFIGURATION, a reasoning model (task group 7, XXX 2026-09-22):
   #
   #   --model unsloth/Magistral-Small-2509 --family mistral3 --device-map cuda:0 \
   #   --reasoning --max-new-tokens 16000 --run-tag magistral_small_2509_dp/i04
@@ -770,7 +770,7 @@ direct_placement:
   # 2,842 + 3.44 x words on the dev run, so that window projects to ~11,500
   # tokens in all. Measured prompt sizes over the 267: max 7,062 tokens for
   # Llama and 6,874 for Magistral, both well under max_input_tokens.
-  # Mistral-Small-3.2 is NOT part of this phase (the author, 2026-09-24): it copies
+  # Mistral-Small-3.2 is NOT part of this phase (XXX, 2026-09-24): it copies
   # the speech perfectly and calls only 13 of 64 formulas discussed, so as a
   # labeller it decides nothing.
   #
@@ -781,7 +781,7 @@ direct_placement:
   # removes the block, counts its words, and sweeps up the chat-format markers
   # that decoding no longer strips.
   #
-  # the author's call, 2026-09-22: Mistral runs on i04 and Llama is NOT re-run.
+  # XXX's call, 2026-09-22: Mistral runs on i04 and Llama is NOT re-run.
   # The two configurations therefore differ in prompt as well as in model, and
   # no difference between them can be attributed to the model alone. This is
   # recorded in the document and beside every number, not buried here.

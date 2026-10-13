@@ -89,12 +89,12 @@ slides:
   hash_grid: 16                # dHash grid height; width is grid+1, so 16 gives 256 bits
   hash_draft_divisor: 4        # JPEG draft decode at 1/N resolution. 1.5 ms/frame measured at 4
   hash_threshold: 56           # task group 6. NOT the sweep's own pick: phase-08-calibration.json
-                             # chooses 8, which gives 394 dev windows. The author took 56 on
+                             # chooses 8, which gives 394 dev windows. XXX took 56 on
                              # 2026-10-07 from the over-segmentation side, because it reproduces
                              # M3AV's dev granularity, 74 against their 70. The sensitivity
                              # curve has NO flat region, so nothing else selects 56 over 48.
 
-  # NO MOVING-REGION MASK AT LEVEL 1. Decided 2026-10-07 by the author after measurement, overturning an
+  # NO MOVING-REGION MASK AT LEVEL 1. Decided 2026-10-07 by XXX after measurement, overturning an
   # earlier decision to detect one. Profiled over all 6 mls-dev lectures, the strongest per-cell
   # change fraction anywhere is 0.18 and the detector's threshold was 0.60, so it fired on nothing;
   # and on MLS-C00E5 the strongest cells sit in the middle of the frame, where the lecturer is
@@ -178,7 +178,7 @@ utterances:
   # Words whose final period is not a sentence end. Measured over the 1,581 sentence cuts of the
   # first run: 8 utterances closed on one of these, of which about 5 were genuinely wrong cuts
   # ("Kunz et al. | investigated", "inside the box, i.e. | the density function"). Matched
-  # case-insensitively against the whole word after `strip_trailing`. The author chose an explicit list
+  # case-insensitively against the whole word after `strip_trailing`. XXX chose an explicit list
   # on 2026-10-05 over the alternative, refusing a cut when the next word starts lowercase.
   # KNOWN LIMIT: this list is English. The model transcribes 25 languages, so a non-English lecture
   # gets no protection and the list has to grow by hand. That was the accepted cost of being

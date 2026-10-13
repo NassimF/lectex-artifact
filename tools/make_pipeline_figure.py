@@ -8,7 +8,7 @@ Design rules, so edits stay consistent:
   * NO contextual ASR and NO bias lists. Both are parked (specs/parked-components.md,
     2026-10-01) and removed from the paper, so they must not reappear here.
   * ONE real frame, figures/lecture-frame.jpg, sits in the "Lecture video" box, added
-    2026-10-10 at the author's request. It is one frame of the lecture in Figure 1, cited as an
+    2026-10-10 at XXX's request. It is one frame of the lecture in Figure 1, cited as an
     example rather than redistributed: specs/dataset-schema.md forbids shipping M3AV media
     AS PART OF THE RELEASED DATASET, which is a different thing from one attributed frame
     in a figure. The released dataset still carries no media. Do not add more frames.
@@ -293,7 +293,7 @@ elbow((fml_r, yV), (RL, fcy - 0.38), ORANGE, mid=9.80)
 ax.text((asr_r + 9.80) / 2, yA + 0.22, "transcript with word-level timestamps", fontsize=SUB,
         color=BLUE, ha="center", va="bottom", zorder=4)
 
-# Evaluation dots and their key were removed at the author's request, 2026-10-10. The
+# Evaluation dots and their key were removed at XXX's request, 2026-10-10. The
 # Limitations say in prose which stages carry a number.
 
 # OUTPUT: the whole right block below fusion, with the real example inside it.

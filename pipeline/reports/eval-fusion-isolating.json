@@ -17,7 +17,7 @@
    "fusion/step_03c_train_anchors/handcheck/handlabels_llama33_70b_dev_rest.json",
    "fusion/step_03c_train_anchors/handcheck/handlabels_llama33_70b_test.json"
   ],
-  "annotator": "the author",
+  "annotator": "XXX",
   "protocol": "post_edited",
   "note": "The annotator's hand labels only. A blank cell is recorded as null and is NEVER filled from the model's column, so no Llama value enters any metric."
  },

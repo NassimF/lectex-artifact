@@ -14,7 +14,7 @@ This figure is **fusion-isolating**. It holds window construction constant on bo
 
 So the components actually under test are **our ASR, our formula extraction and our fusion**.
 
-**The ground truth is the author's hand labels and nothing else.** A blank cell in their column is recorded as null and is never filled from the model's column beside it, so no value from Llama's draft enters any metric. Llama's quote is read in exactly one place, the circularity diagnostic below, where it only decides which half of a split a row falls into.
+**The ground truth is XXX's hand labels and nothing else.** A blank cell in their column is recorded as null and is never filled from the model's column beside it, so no value from Llama's draft enters any metric. Llama's quote is read in exactly one place, the circularity diagnostic below, where it only decides which half of a split a row falls into.
 
 ## Formula coverage: the gate
 

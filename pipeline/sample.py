@@ -46,7 +46,7 @@ SELECTION = (
     # The 41 MLS train recordings that carry ground-truth fusion labels. Generated from the UNION of
     # fusion/step_03e_train_dual_fusion/handcheck/pool_train_fusion.json (39 recordings, the half of
     # train that was run through dual fusion) and pool_train_handlabel.json (10 recordings, the half
-    # over 2,000 transcript words that the author labelled by hand). Two recordings appear only in the
+    # over 2,000 transcript words that XXX labelled by hand). Two recordings appear only in the
     # second file and are marked below: a list built from the fusion pool alone silently loses them,
     # and their formulas are all `human_labelled`, the strongest provenance train has.
     #

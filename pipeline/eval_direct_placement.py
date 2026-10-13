@@ -23,7 +23,7 @@ rediscovered (`specs/2026-09-18-llm-direct-placement/`):
     Position comes from an exact `Levenshtein.opcodes` diff against the input transcript, which is
     already the coordinate frame the scorer works in.
 
-NOTHING FROM THIS PHASE GOES INTO THE PAPER (the author, 2026-10-10). The figures are reported to them.
+NOTHING FROM THIS PHASE GOES INTO THE PAPER (XXX, 2026-10-10). The figures are reported to them.
 
 Usage:
     python -m pipeline.eval_direct_placement --stage prompt    # write the prompt and its diff
@@ -434,7 +434,7 @@ def stage_score():
         "what_this_is": "ABLATION of the quote-resolution step. Same model, same transcript, same "
                         "candidates, same windows, same labels, same tolerance, same scorer as "
                         f"{BASELINE}; the model splices the formulas itself and no quotation is "
-                        "resolved. NOTHING FROM THIS GOES IN THE PAPER (the author, 2026-10-10).",
+                        "resolved. NOTHING FROM THIS GOES IN THE PAPER (XXX, 2026-10-10).",
         "ablates": BASELINE,
         "model": MODEL,
         "prompt_sha256_12": meta["prompt_sha256_12"],

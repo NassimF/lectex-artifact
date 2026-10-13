@@ -1,7 +1,7 @@
 {
  "run_tag": "llama33_70b/sample_handcheck",
  "protocol": "post_edited",
- "annotator": "the author",
+ "annotator": "XXX",
  "split": "dev",
  "source_docx": "anchors_llm_fused-dev-10.docx",
  "window_list": "fusion/step_03_llm_ground_truth_anchors/handcheck/sample_handcheck.json",

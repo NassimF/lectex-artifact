@@ -1,4 +1,4 @@
-"""Turn the author's post-edited .docx into the tracked handlabels JSON.
+"""Turn XXX's post-edited .docx into the tracked handlabels JSON.
 
 Spec: ./spec/ (symlink to specs/2026-09-17-llm-train-anchors/).
 
@@ -35,7 +35,7 @@ Validation, all fatal
 Normalisation, recorded in the output
 -------------------------------------
   * match_type is LOWERCASED. They type Fully_spoken and Partially_spoken
-    interchangeably with the lowercase forms; nothing is lost (the author,
+    interchangeably with the lowercase forms; nothing is lost (XXX,
     2026-09-18).
   * a not-discussed row is written as match_type "none" with null anchors, which
     is the shape the model's own rows already use. They leave those cells blank,
@@ -182,7 +182,7 @@ def main() -> None:
                 assert mt in types, f"{tag}: match_type {mt!r} is not one of {sorted(types)}"
                 assert mt != "none", f"{tag}: discussed but match_type is none"
             if args.allow_missing_anchors and not a0 and NUM_RE.match(a1):
-                # END ONLY, and the author confirmed on 2026-10-08 that this is NORMAL rather than
+                # END ONLY, and XXX confirmed on 2026-10-08 that this is NORMAL rather than
                 # unfinished: they mark where the mention ENDS and leave the start blank. 119 of the
                 # test worksheet's 177 discussed rows are in this state. The end alone is a complete
                 # target for placement, because the placer inserts after the mention, so the row is
@@ -241,7 +241,7 @@ def main() -> None:
         "n_discussed_without_match_type": n_no_match_type,
         "n_discussed_start_only": n_start_only,
         "n_zero_width_start_dropped": n_start_dropped,
-        "annotator": "the author",
+        "annotator": "XXX",
         "split": args.split,
         "source_docx": docx.name,
         "window_list": window_list,

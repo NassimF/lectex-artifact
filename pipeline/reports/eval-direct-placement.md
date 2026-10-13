@@ -4,7 +4,7 @@ Generated from `pipeline/reports/eval-direct-placement.json` on 2026-10-10T05:03
 
 ## What this is
 
-ABLATION of the quote-resolution step. Same model, same transcript, same candidates, same windows, same labels, same tolerance, same scorer as qwen32b_quote15; the model splices the formulas itself and no quotation is resolved. NOTHING FROM THIS GOES IN THE PAPER (the author, 2026-10-10).
+ABLATION of the quote-resolution step. Same model, same transcript, same candidates, same windows, same labels, same tolerance, same scorer as qwen32b_quote15; the model splices the formulas itself and no quotation is resolved. NOTHING FROM THIS GOES IN THE PAPER (XXX, 2026-10-10).
 
 ## Placement, beside the configuration it ablates
 

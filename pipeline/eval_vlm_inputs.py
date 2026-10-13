@@ -114,7 +114,7 @@ def sample_frames(w, available):
     Anchoring at the end rather than the start is what makes three requirements hold at once, and
     all three matter:
 
-    1. **The cadence is exactly 30 s**, which is the policy the author chose.
+    1. **The cadence is exactly 30 s**, which is the policy XXX chose.
     2. **The window's last frame is in the set by construction**, with no special case to force it.
        That frame is the complete state of a slide written line by line, and it is `vlm_keyframe`'s
        own choice, so `vlm_sampled` always sees a superset of what the other configuration saw.

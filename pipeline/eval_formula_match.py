@@ -4,7 +4,7 @@
     python -m pipeline.eval_formula_match --stage cdm        # renders the residue with pdflatex
     python -m pipeline.eval_formula_match --stage gate       # the coverage figure and the curve
 
-Spec: `specs/2026-10-07-fusion-isolating-eval/`, Key Decision 3 (exact then CDM, by the author) and
+Spec: `specs/2026-10-07-fusion-isolating-eval/`, Key Decision 3 (exact then CDM, by XXX) and
 Key Decision 4 (containment, not equality).
 
 THE ROW IS THE GROUND-TRUTH FORMULA, NEVER THE CANDIDATE. The gate's denominator is the answer key:
@@ -42,7 +42,7 @@ REPORT_MD = "pipeline/reports/eval-formula-coverage.md"
 #: ground-truth formula. Every placement figure divides by this file.
 FINAL = os.path.join(OUT_DIR, "formula_match.final.json")
 
-#: The frozen CDM threshold, chosen by the author on the 61 dev windows on 2026-10-08 and frozen before
+#: The frozen CDM threshold, chosen by XXX on the 61 dev windows on 2026-10-08 and frozen before
 #: any test window was scored. The dev curve has no flat region, so this is a judgement about what
 #: counts as the same formula rather than a point the data picks out; the 103 rescues it admits were
 #: written to `pipeline/reports/eval-cdm-rescues-dev.docx` and read before the choice was made.

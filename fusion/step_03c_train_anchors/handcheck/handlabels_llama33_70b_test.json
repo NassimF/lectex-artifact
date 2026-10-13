@@ -7,7 +7,7 @@
  "n_discussed_without_match_type": 122,
  "n_discussed_start_only": 0,
  "n_zero_width_start_dropped": 0,
- "annotator": "the author",
+ "annotator": "XXX",
  "split": "test",
  "source_docx": "anchors_llm_fused_test.docx",
  "window_list": "fusion/step_03_llm_ground_truth_anchors/handcheck/sample_test.json",

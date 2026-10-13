@@ -242,7 +242,7 @@ def stage_crops():
 
 
 def stage_recognize_pvl():
-    """Run PaddleOCR-VL over every crop. The alternative recognizer, the author's call 2026-10-08.
+    """Run PaddleOCR-VL over every crop. The alternative recognizer, XXX's call 2026-10-08.
 
     Chosen on the probe rather than on a bake-off: on the same nine crops it wrote handwritten prose
     as `\\text{If}~T=n` where PP-FormulaNet hallucinated it into `\\therefore\\tan d e p e n d e m t`,

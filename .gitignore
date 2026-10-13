@@ -58,7 +58,7 @@ fusion/step_03d_direct_placement/handcheck/*
 !fusion/step_03d_direct_placement/handcheck/handlabels_*.json
 
 # step_03e_train_dual_fusion: the pool halves carry M3AV transcript text, like
-# pool_train.json above. the author's own label files carry none, so they are the
+# pool_train.json above. XXX's own label files carry none, so they are the
 # tracked exception, as everywhere else in this repo.
 fusion/step_03e_train_dual_fusion/handcheck/*
 !fusion/step_03e_train_dual_fusion/handcheck/handlabels_*.json

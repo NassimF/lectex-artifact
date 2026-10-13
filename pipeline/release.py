@@ -8,7 +8,7 @@ THIS IS NOT A STAGE AND IT IS NOT THE FRAMEWORK'S OUTPUT. `specs/roadmap.md` cal
 (`pipeline/run.py`) turns a video into an enriched transcript with its own OCR, its own ASR and a
 32B model choosing placements. This module ships none of that. It takes the formulas M3AV's
 annotators checked by hand, the transcript M3AV's annotators checked by hand, and the placements
-The author labelled by hand, and splices the three together. Every row is human on every axis, which is
+XXX labelled by hand, and splices the three together. Every row is human on every axis, which is
 what makes the result an answer key rather than a result, and why no figure may be computed from
 the framework's agreement with a row the framework helped produce.
 
@@ -17,7 +17,7 @@ test windows, 719 formulas, of which 420 are marked discussed and carry a mentio
 windows live in 10 recordings, and the release emits **every** window of those 10 so that each
 `transcripts/<REC>.txt` is a whole lecture rather than one with holes; a window with no labelled
 formula simply carries its speech. The other 41 recordings are the train split and wait on Phase
-28, which is parked while the author annotates it. `manifest.json` says so in those words, because a
+28, which is parked while XXX annotates it. `manifest.json` says so in those words, because a
 consumer must not read the absence of train as a claim about coverage.
 
 HOW A LABEL BECOMES A POSITION. `anchor_end` is EXCLUSIVE, so the mention ends at word
@@ -66,7 +66,7 @@ M3AV_LICENSE = "../M3AV-dataset/LICENSE"
 DOMAIN = "MLS"
 
 #: Every shipped row's anchors were made this way: an LLM drafted a verdict and a span for each
-#: formula and the author corrected every one by hand (`specs/dataset-schema.md`, the
+#: formula and XXX corrected every one by hand (`specs/dataset-schema.md`, the
 #: `anchor_provenance` table). The other three values belong to train rows, which this release does
 #: not contain, so they appear nowhere in the output.
 ANCHOR_PROVENANCE = "human_postedited"
@@ -155,7 +155,7 @@ def labels():
     for path in P.HAND_LABELS:
         with open(path) as f:
             doc = json.load(f)
-        assert doc["annotator"] == "the author", f"{path}: unexpected annotator {doc['annotator']!r}"
+        assert doc["annotator"] == "XXX", f"{path}: unexpected annotator {doc['annotator']!r}"
         for wid, formulas in doc["windows"].items():
             assert wid not in rows, f"{wid} is labelled in two files"
             rows[wid] = formulas
@@ -234,7 +234,7 @@ def records(wmap, gold, ocr_text, split, hand, source):
                 "ocr_engine": "mathpix + human check (M3AV slide annotation, flag 'mathpix+check')",
                 "asr_model": "none; M3AV's human-checked transcript (data/kaldi/<split>/text), "
                              "assigned to slide windows by utterance midpoint",
-                "selector": "none; the placements are the author's hand labels, drafted by "
+                "selector": "none; the placements are XXX's hand labels, drafted by "
                             "Llama-3.3-70B and corrected row by row",
                 "versions": {"source_corpus": f"{SOURCE_CORPUS['name']} "
                                               f"{SOURCE_CORPUS['version']}",

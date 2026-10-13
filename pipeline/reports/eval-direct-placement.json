@@ -1,6 +1,6 @@
 {
  "generated_at": "2026-10-10T05:03:12",
- "what_this_is": "ABLATION of the quote-resolution step. Same model, same transcript, same candidates, same windows, same labels, same tolerance, same scorer as qwen32b_quote15; the model splices the formulas itself and no quotation is resolved. NOTHING FROM THIS GOES IN THE PAPER (the author, 2026-10-10).",
+ "what_this_is": "ABLATION of the quote-resolution step. Same model, same transcript, same candidates, same windows, same labels, same tolerance, same scorer as qwen32b_quote15; the model splices the formulas itself and no quotation is resolved. NOTHING FROM THIS GOES IN THE PAPER (XXX, 2026-10-10).",
  "ablates": "qwen32b_quote15",
  "model": "Qwen/Qwen2.5-32B-Instruct",
  "prompt_sha256_12": "ce15440e05e3",

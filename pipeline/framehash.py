@@ -33,7 +33,7 @@ still flips very few bits. And on `MLS-C00E5` the strongest cells are rows 9 to 
 middle of the frame, which is where the lecturer is **writing**. Lowering the threshold until the
 detector fires would mask content, not furniture.
 
-The author decided on 2026-10-07 to drop level 1 masking entirely and let **level 2** absorb the inset
+XXX decided on 2026-10-07 to drop level 1 masking entirely and let **level 2** absorb the inset
 instead, which it does for free: a webcam changes no OCR text, so an inset-only candidate dies at
 the text comparison. The cost is that such candidates reach level 2 rather than being filtered
 before it, which is cheap, and that any the text comparison cannot settle reach level 3, which is

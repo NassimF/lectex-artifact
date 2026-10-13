@@ -65,7 +65,7 @@ def load_segments(cfg, split):
     return seg
 
 def load_text(cfg, split):
-    """utt_id -> final_spoken reference (the authors' scoring ground truth)."""
+    """utt_id -> final_spoken reference (XXXs' scoring ground truth)."""
     d = {}
     for ln in open(rp(cfg, cfg.data.kaldi_subdir, split, "text")):
         p = ln.rstrip("\n").split(" ", 1); d[p[0]] = p[1] if len(p) > 1 else ""

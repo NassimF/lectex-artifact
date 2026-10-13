@@ -1,7 +1,7 @@
 {
  "run_tag": "llama33_70b/dev_rest",
  "protocol": "post_edited",
- "annotator": "the author",
+ "annotator": "XXX",
  "split": "dev",
  "source_docx": "LLama-ground-truth-dev-rest-complete.docx",
  "window_list": "fusion/step_03_llm_ground_truth_anchors/handcheck/sample_dev_rest.json",
