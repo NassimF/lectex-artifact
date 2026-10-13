@@ -83,16 +83,12 @@ the corpus's human-checked slide annotations, the speech is the corpus's human-c
 and the positions are hand labels, one per formula. It is therefore an answer key, and no figure
 compares the framework against a row the framework helped produce.
 
-**93 labelled slide windows across 10 recordings**, 719 formulas, 420 of them marked discussed and
-placed: development 61 windows and 396 formulas, test 32 and 323, which are the counts the paper's
-split table gives. A further 20 windows are emitted unlabelled so that each lecture's transcript is
-whole, which is why `stats.json` totals 113 windows and 726 formulas. One record per slide window in
-`dataset/data/<split>/`, the whole lecture as plain text in `dataset/transcripts/`, every field in
-`dataset/schema.md`, and the limitations and open risks in `dataset/DATASHEET.md`. The train split
-is absent: those labels are not finished.
+One record per slide window in `dataset/data/<split>/`, the whole lecture as plain text in
+`dataset/transcripts/`, every field in `dataset/schema.md`, and the limitations and open risks in
+`dataset/DATASHEET.md`. The counts per split are in `dataset/stats.json`.
 
 **The speech is verbatim.** Delete every `$...$` from a record and what remains is the spoken text
-word for word; the generator asserts it for all 113 records and refuses to write the dataset
+word for word; the generator asserts it for every record and refuses to write the dataset
 otherwise. Regenerate with `python -m pipeline.release`, which needs the corpus but no GPU.
 
 ## Reproduce the reported numbers
