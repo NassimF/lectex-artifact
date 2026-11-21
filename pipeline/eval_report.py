@@ -16,7 +16,7 @@ count bounds what the figure measures: the window boundaries, their transcript u
 coordinate frame the hand-labelled anchors are expressed in, and the ground-truth formula list.
 What is under test is our ASR, our formula extraction and our fusion.
 
-THE GROUND TRUTH IS THE AUTHOR'S HAND LABELS AND NOTHING ELSE. No value from Llama's draft enters any
+THE GROUND TRUTH IS XXX'S HAND LABELS AND NOTHING ELSE. No value from Llama's draft enters any
 metric. Llama's quote is read in one place, the circularity diagnostic, where it only decides which
 half of a split a row falls into.
 """
