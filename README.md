@@ -19,6 +19,7 @@ speech discusses and where, and deterministic code does the rest.
 | the generated reports | `pipeline/reports/`, readable without running anything |
 | tests | `pipeline/tests/`, 106 of them, no GPU and no data required |
 | the dataset | `dataset/`, the hand-labelled enriched transcripts, with a datasheet and a schema |
+| the appendix | `appendix.pdf`, the paper's supplementary material: the evaluation procedure, the audit of the corpus's formula annotation, how the train split was resolved, the ablations, the stages in detail, the dataset by split, the annotation worksheet, and every prompt |
 
 ## Requirements
 
