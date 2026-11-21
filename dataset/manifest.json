@@ -1,7 +1,7 @@
 {
  "name": "LecTeX enriched-transcript dataset",
  "version": "1.0-dev",
- "generated_at": "2026-10-13T00:27:52",
+ "generated_at": "2026-11-21T05:21:42",
  "source_corpus": {
   "name": "M3AV",
   "version": "v1.0",
@@ -12,10 +12,14 @@
  },
  "licence": "CC-BY-NC-SA-4.0, inherited from M3AV; see LICENSE",
  "scope": "M3AV's MLS subset: 20 of its 51 recordings, those carrying at least one hand-labelled slide window. Dev and test are labelled throughout; train annotation is under way, so its recordings are here with the windows decided so far and the rest carrying a null verdict. An unlabelled row is a statement about this release, not about the corpus.",
- "record_coverage": "Every slide window of the 10 recordings is emitted, including windows with no formula and one window with no speech, so each transcripts/<REC>.txt is a whole lecture.",
+ "record_coverage": "Every slide window of every labelled recording is emitted, including windows with no formula and one with no speech, so each transcripts/<REC>.txt is a whole lecture. A window with no labelled formula carries its speech and a null verdict.",
  "anchor_provenance": {
-  "human_postedited": "all labelled windows: an LLM drafted each verdict and span and the annotator corrected every row by hand",
-  "null": "windows never labelled, because they hold no formula or no speech"
+  "read_per_formula": "Each formula carries its own value. A window's value is the WEAKEST tier its formulas carry, so filtering by window can never overstate the key; 194 of the 267 train worklist windows mix two tiers.",
+  "human_postedited": "dev and test: an LLM drafted each verdict and span and the annotator corrected every row by hand",
+  "human_adjudicated": "train: the two fusion configurations disagreed, or agreed and the annotator overruled them, and the annotator decided the row",
+  "human_labelled": "train: the 10 windows over 2,000 words, labelled from scratch with no model run",
+  "llm_consensus": "train: both configurations agreed and no human read the row, so these rows may NOT grade a fusion configuration",
+  "null": "formulas and windows never labelled, because they hold no formula or no speech, or because a row was left undecided"
  },
  "label_files": [
   [
@@ -32,7 +36,7 @@
   ],
   [
    "fusion/step_03c_train_anchors/handcheck/handlabels_train.json",
-   "05dd393c217f",
+   "13e29a5404e7",
    "llama33_70b_train/i04 + magistral_small_2509_train/i04",
    "train"
   ],
@@ -44,7 +48,7 @@
   ]
  ],
  "code": {
-  "repository_commit": "06ad903d4a015b486e979879335065e447e4cd29",
+  "repository_commit": "e4e4c078801fc250be75357383b306d771b2eb01",
   "entry_point": "python -m pipeline.release"
  },
  "media_redistributed": "none: no frames, no audio, no slide images",
@@ -61,27 +65,27 @@
    "domain": "MLS",
    "windows": 8,
    "formulas": 53,
-   "placed": 23,
+   "placed": 36,
    "words": 5949,
    "seconds": 2242.55,
-   "labelled_windows": 5
+   "labelled_windows": 6
   },
   "MLS-04954": {
    "split": "train",
    "domain": "MLS",
    "windows": 9,
    "formulas": 61,
-   "placed": 36,
+   "placed": 57,
    "words": 5940,
    "seconds": 2288.55,
-   "labelled_windows": 6
+   "labelled_windows": 7
   },
   "MLS-09327": {
    "split": "train",
    "domain": "MLS",
    "windows": 5,
    "formulas": 22,
-   "placed": 14,
+   "placed": 19,
    "words": 3579,
    "seconds": 1354.55,
    "labelled_windows": 3
@@ -121,17 +125,17 @@
    "domain": "MLS",
    "windows": 8,
    "formulas": 50,
-   "placed": 34,
+   "placed": 49,
    "words": 5660,
    "seconds": 2204.0,
-   "labelled_windows": 5
+   "labelled_windows": 6
   },
   "MLS-1FFCE": {
    "split": "train",
    "domain": "MLS",
    "windows": 5,
    "formulas": 56,
-   "placed": 46,
+   "placed": 49,
    "words": 5350,
    "seconds": 3164.55,
    "labelled_windows": 4
@@ -141,10 +145,10 @@
    "domain": "MLS",
    "windows": 15,
    "formulas": 96,
-   "placed": 54,
+   "placed": 85,
    "words": 8060,
    "seconds": 2645.0,
-   "labelled_windows": 11
+   "labelled_windows": 13
   },
   "MLS-2A8E1": {
    "split": "dev",
@@ -161,20 +165,110 @@
    "domain": "MLS",
    "windows": 9,
    "formulas": 64,
-   "placed": 18,
+   "placed": 21,
    "words": 7659,
    "seconds": 3337.55,
    "labelled_windows": 8
+  },
+  "MLS-344EC": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 2,
+   "formulas": 4,
+   "placed": 4,
+   "words": 2839,
+   "seconds": 1707.55,
+   "labelled_windows": 1
   },
   "MLS-37F66": {
    "split": "train",
    "domain": "MLS",
    "windows": 14,
    "formulas": 90,
-   "placed": 12,
+   "placed": 46,
    "words": 5197,
    "seconds": 2003.55,
+   "labelled_windows": 10
+  },
+  "MLS-39EAD": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 17,
+   "formulas": 123,
+   "placed": 84,
+   "words": 6814,
+   "seconds": 2609.01,
+   "labelled_windows": 17
+  },
+  "MLS-42794": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 15,
+   "formulas": 90,
+   "placed": 56,
+   "words": 5664,
+   "seconds": 2212.55,
+   "labelled_windows": 13
+  },
+  "MLS-455EE": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 11,
+   "formulas": 93,
+   "placed": 67,
+   "words": 5788,
+   "seconds": 2223.0,
+   "labelled_windows": 9
+  },
+  "MLS-468A7": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 4,
+   "formulas": 37,
+   "placed": 14,
+   "words": 2023,
+   "seconds": 942.0,
    "labelled_windows": 3
+  },
+  "MLS-4AA61": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 5,
+   "formulas": 20,
+   "placed": 17,
+   "words": 4599,
+   "seconds": 1713.55,
+   "labelled_windows": 3
+  },
+  "MLS-5242A": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 2,
+   "formulas": 20,
+   "placed": 5,
+   "words": 1283,
+   "seconds": 760.55,
+   "labelled_windows": 1
+  },
+  "MLS-6A8A0": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 8,
+   "formulas": 36,
+   "placed": 27,
+   "words": 2881,
+   "seconds": 1205.55,
+   "labelled_windows": 6
+  },
+  "MLS-6BB8B": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 16,
+   "formulas": 125,
+   "placed": 92,
+   "words": 6159,
+   "seconds": 2384.55,
+   "labelled_windows": 14
   },
   "MLS-792FC": {
    "split": "dev",
@@ -186,6 +280,76 @@
    "seconds": 1227.0,
    "labelled_windows": 9
   },
+  "MLS-7F8A3": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 4,
+   "formulas": 39,
+   "placed": 24,
+   "words": 3413,
+   "seconds": 1903.05,
+   "labelled_windows": 4
+  },
+  "MLS-84FE4": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 9,
+   "formulas": 73,
+   "placed": 50,
+   "words": 3408,
+   "seconds": 1327.0,
+   "labelled_windows": 9
+  },
+  "MLS-88811": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 8,
+   "formulas": 61,
+   "placed": 55,
+   "words": 7519,
+   "seconds": 2870.55,
+   "labelled_windows": 5
+  },
+  "MLS-92F26": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 6,
+   "formulas": 11,
+   "placed": 8,
+   "words": 845,
+   "seconds": 353.0,
+   "labelled_windows": 5
+  },
+  "MLS-99933": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 9,
+   "formulas": 67,
+   "placed": 21,
+   "words": 5027,
+   "seconds": 2118.55,
+   "labelled_windows": 7
+  },
+  "MLS-99ECF": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 18,
+   "formulas": 23,
+   "placed": 17,
+   "words": 3650,
+   "seconds": 1351.55,
+   "labelled_windows": 8
+  },
+  "MLS-A3102": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 9,
+   "formulas": 63,
+   "placed": 56,
+   "words": 3243,
+   "seconds": 1348.55,
+   "labelled_windows": 7
+  },
   "MLS-A74A9": {
    "split": "test",
    "domain": "MLS",
@@ -195,6 +359,26 @@
    "words": 3111,
    "seconds": 1287.55,
    "labelled_windows": 5
+  },
+  "MLS-AA020": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 6,
+   "formulas": 41,
+   "placed": 38,
+   "words": 4780,
+   "seconds": 1751.0,
+   "labelled_windows": 4
+  },
+  "MLS-B287C": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 22,
+   "formulas": 23,
+   "placed": 22,
+   "words": 11797,
+   "seconds": 4419.0,
+   "labelled_windows": 9
   },
   "MLS-BC0F9": {
    "split": "dev",
@@ -216,6 +400,96 @@
    "seconds": 928.0,
    "labelled_windows": 8
   },
+  "MLS-C076A": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 20,
+   "formulas": 22,
+   "placed": 10,
+   "words": 3486,
+   "seconds": 1264.55,
+   "labelled_windows": 6
+  },
+  "MLS-C123F": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 2,
+   "formulas": 29,
+   "placed": 18,
+   "words": 2598,
+   "seconds": 1448.01,
+   "labelled_windows": 2
+  },
+  "MLS-C7532": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 8,
+   "formulas": 67,
+   "placed": 37,
+   "words": 5011,
+   "seconds": 1962.45,
+   "labelled_windows": 8
+  },
+  "MLS-C96FD": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 11,
+   "formulas": 76,
+   "placed": 66,
+   "words": 5038,
+   "seconds": 2091.0,
+   "labelled_windows": 11
+  },
+  "MLS-CD4ED": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 12,
+   "formulas": 66,
+   "placed": 36,
+   "words": 2342,
+   "seconds": 882.55,
+   "labelled_windows": 9
+  },
+  "MLS-CE5CD": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 11,
+   "formulas": 108,
+   "placed": 97,
+   "words": 4389,
+   "seconds": 1583.55,
+   "labelled_windows": 8
+  },
+  "MLS-D11E0": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 7,
+   "formulas": 28,
+   "placed": 24,
+   "words": 4237,
+   "seconds": 1577.55,
+   "labelled_windows": 4
+  },
+  "MLS-D6032": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 11,
+   "formulas": 58,
+   "placed": 50,
+   "words": 5269,
+   "seconds": 1856.0,
+   "labelled_windows": 9
+  },
+  "MLS-D7FE5": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 13,
+   "formulas": 77,
+   "placed": 61,
+   "words": 3933,
+   "seconds": 1517.01,
+   "labelled_windows": 11
+  },
   "MLS-E7B23": {
    "split": "test",
    "domain": "MLS",
@@ -225,6 +499,16 @@
    "words": 6898,
    "seconds": 2826.0,
    "labelled_windows": 14
+  },
+  "MLS-E8022": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 13,
+   "formulas": 22,
+   "placed": 19,
+   "words": 11056,
+   "seconds": 4764.56,
+   "labelled_windows": 9
   },
   "MLS-E9A6D": {
    "split": "test",
@@ -245,6 +529,36 @@
    "words": 6093,
    "seconds": 2300.0,
    "labelled_windows": 6
+  },
+  "MLS-EE7E2": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 4,
+   "formulas": 17,
+   "placed": 3,
+   "words": 4104,
+   "seconds": 1948.55,
+   "labelled_windows": 3
+  },
+  "MLS-F1173": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 13,
+   "formulas": 67,
+   "placed": 43,
+   "words": 3767,
+   "seconds": 1506.0,
+   "labelled_windows": 10
+  },
+  "MLS-F74D1": {
+   "split": "train",
+   "domain": "MLS",
+   "windows": 2,
+   "formulas": 6,
+   "placed": 6,
+   "words": 5630,
+   "seconds": 2150.0,
+   "labelled_windows": 1
   },
   "MLS-FB9EE": {
    "split": "dev",

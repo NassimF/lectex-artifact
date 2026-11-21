@@ -1,0 +1,30 @@
+MLS-92F26
+
+Enriched transcript, 6 slide windows, 8 formulas placed.
+Formulas are written in LaTeX between dollar signs, at the point in the speech where
+the lecturer finishes saying them. The speech itself is verbatim.
+Derived from M3AV v1.0 (CC-BY-NC-SA-4.0); see LICENSE and README.md.
+
+--- slide window 1 of 6  [0:00:10-0:01:23]  MLS-92F26-0083000
+
+in this video i'm going to talk about the first few axioms of set theory so they can they can all be phrased in an appropriate formal language the formal language is first order predicate calculus with a binary function symbol to refer to is an element of $\in$ if you're not that fluent in logic the details of a language don't matter that the details of language don't matter that much for this course so it won't matter for the theorems in this course whether we're using first order logic or second order logic for example and actually i'll just use mathematical english a great deal so i say more about that in the first handout the axioms all of the axioms by the way are listed in handouts two and three informally in handout two and formally in handout three so the handouts are extra text that you can refer to if you want to and they will be on the
+
+--- slide window 2 of 6  [0:01:23-0:02:46]  MLS-92F26-0166000
+
+course materials section of the website ok first the axiom of extensionality i should say that it isn't at all obvious that the axiom of extensionality should be regarded as true two sets are equal if and only if they have the same elements in ordinary life this is weird so in ordinary life we might say it would we would end up saying that the set of vampires vampires is equal to the set of of mermaids because there aren't any of either this seems weird if you're a philosopher you may have heard of intentionality and and the reason we perhaps a reason we regard saying that the set of vampires is equal to the set of mermaids is that we can imagine a world in which that isn't true so we can imagine a world in which there are vampires there are mermaids and they're not the same thing ok so what the axiom of extensionality is is really the definition of equality for sets and for pure sets it works and so we're going to say that two sets are equal if and only if they have the same elements ok the empty set
+
+--- slide window 3 of 6  [0:02:46-0:03:53]  MLS-92F26-0233000
+
+the empty set axiom we don't need this from the axioms from the axioms of first order logic and the other axioms we can actually deduce it but whatever we will say it because it flags it up as important the empty set exists and therefore in particular there exists some sets ok next the axiom of pairs this is the first of a whole series of axioms that allow us to build more complicated sets out of simpler ones ok the axiom of unions sort of goes in the other direction if a is a set then the union of all the elements of a $\bigcup A$ is a set so if you hand me a box full of a bunch of parcels i can unwrap all the parcels and put the put the contents in a box so so if so the union of all the elements of a there is a sense in which it's one level lower in complexity than a itself the subset axiom scheme
+
+--- slide window 4 of 6  [0:03:53-0:04:14]  MLS-92F26-0254000
+
+so this isn't one axiom it's an infinite set of them if capital a is a set then set all elements of a satisfying a property phi $\phi(x)$ that's a set as well ok
+
+--- slide window 5 of 6  [0:04:14-0:04:40]  MLS-92F26-0280000
+
+ok this this this set of axioms we can already construct a load of different things so i talk about some of those in the lecture notes i'm just picking out a few examples from for for this video the set whose only element is the empty set $\varnothing$ exists by the axiom of pairs because when i stated the axiom of pairs let's have another look at it
+
+--- slide window 6 of 6  [0:04:42-0:06:05]  MLS-92F26-0365450
+
+that's not it this is when i stated the axiom of pairs i didn't say that a and b should be different they can be the same so the set whose only element is the empty set $\{\varnothing\}=\{\varnothing, \varnothing\}$ is a set and is different from the empty set $\varnothing$ itself why because it has a single element and therefore isn't empty ok so i can carry on putting pairs of curly brackets around and end up with a sequence of sets where it's possible to prove that they're all different so we've got infinitely many different sets $\varnothing,\{\varnothing\},\{\{\varnothing\}\},\{\{\{\varnothing\}\}\}$ and we can also define a union of two sets the the set difference we can define intersection of the union of a and b is you apply the axiom apply the axiom of pairs to a and b to get the set whose elements a and b take the union of all the elements of that and we get a union b $a \cup b, a \backslash b, a \cap b$ and the other two sets can be defined as subsets of a union b ok so we can do a lot of stuff with the axioms we've got already there are things that we can't do yet we haven't yet shown how to construct any infinite sets for example but we'll be coming to that in the future

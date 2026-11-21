@@ -12,12 +12,12 @@ formula belongs in speech.
 
 ## Composition
 
-- 20 recordings, 10.96 hours of slide time, 196 slide windows, 89,807 words of speech
-- **142 of those windows are labelled**, holding 1003 formulas, of which 663 are marked as discussed by the speaker and 663 are placed in the transcript
-- the other 54 windows are emitted unlabelled, so that each lecture's transcript is whole rather than full of holes
+- 51 recordings, 27.01 hours of slide time, 494 slide windows, 232,399 words of speech
+- **370 of those windows are labelled**, holding 2774 formulas, of which 1915 are marked as discussed by the speaker and 1915 are placed in the transcript
+- the other 124 windows are emitted unlabelled, so that each lecture's transcript is whole rather than full of holes
 - **dev**: 6 recordings, 61 labelled windows of 70, 396 labelled formulas, 243 placed
 - **test**: 4 recordings, 32 labelled windows of 43, 323 labelled formulas, 177 placed
-- **train**: 10 recordings, 49 labelled windows of 83, 284 labelled formulas, 243 placed
+- **train**: 41 recordings, 277 labelled windows of 381, 2055 labelled formulas, 1495 placed
 
 Each instance is one slide window of one lecture: the slide's text, the slide's formulas, the
 speech during that window, and the speech with the formulas spliced in. The formulas are M3AV's
