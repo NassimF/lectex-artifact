@@ -17,7 +17,9 @@ Three human-checked inputs and no model output:
   (their `mathpix+check` flag);
 - **the speech** is M3AV's checked transcript, assigned to slide windows by utterance midpoint;
 - **the positions** are hand labels: Llama-3.3-70B drafted a verdict and a mention span for every
-  formula and the annotator corrected every row.
+  development and test formula and the annotators corrected every row. The train split was built
+  differently, by adjudicating two configurations against each other, and every train formula
+  carries an `anchor_provenance` value saying which path produced it.
 
 So this is an answer key, not a system's output. The LecTeX framework that produced it is in the
 same repository and shares one line of code with this release, the splice, so that a formula lands

@@ -17,7 +17,7 @@ formula belongs in speech.
 - the other 124 windows are emitted unlabelled, so that each lecture's transcript is whole rather than full of holes
 - **dev**: 6 recordings, 61 labelled windows of 70, 396 labelled formulas, 243 placed
 - **test**: 4 recordings, 32 labelled windows of 43, 323 labelled formulas, 177 placed
-- **train**: 41 recordings, 277 labelled windows of 381, 2055 labelled formulas, 1495 placed
+- **train**: 41 recordings, 277 labelled windows of 381, 2,055 labelled formulas of 2,091, 1,495 placed
 
 Each instance is one slide window of one lecture: the slide's text, the slide's formulas, the
 speech during that window, and the speech with the formulas spliced in. The formulas are M3AV's
@@ -70,8 +70,10 @@ this repository.
   transcript reproduces the lecturer's words, whose copyright sits with the University of Oxford.
   Whether the source channel carries a CC-BY marking is unresolved, and a user redistributing this
   dataset inherits that question.
-- **One annotator.** No second labeller, so no inter-annotator agreement figure exists for these
-  verdicts and spans.
+- **One label per row, and no inter-annotator agreement figure.** The labels were produced by a
+  group of graduate students in the authors' lab, but every formula was labelled once, by one of
+  them, rather than independently by two, so no agreement coefficient can be computed from this
+  release.
 - **The labels are not uniformly complete.** Every discussed formula has a position, so every
   placement is sound. But `match_type` is null on 122 of the 177 discussed test rows, and
   `anchor_start` is null on 123 of the 420 placed rows, which carry an end and no start. A
@@ -79,8 +81,10 @@ this repository.
 - **The slide text is M3AV's, shipped verbatim.** `slide_ocr_text` reproduces the lecturer's
   written mathematics, which raises the same upstream question as the transcript and is listed
   separately in `manifest.json` under `open_issues` because it is a separate decision.
-- **Train annotation is in progress.** Dev and test are labelled throughout. Train carries the
-  windows decided so far; every other train row has a null verdict, which means undecided rather
-  than not discussed.
+- **Train is labelled, with 36 rows left open.** Dev and test are labelled throughout. Of the
+  train split's 2,091 formulas, 2,055 carry a verdict and 36 are shipped with a null verdict,
+  which means undecided rather than not discussed. Read `anchor_provenance` per formula before
+  pooling the split: 634 rows were settled by agreement between two configurations,
+  1,357 were decided by a person where the two disagreed, and 64 were hand-labelled outright.
 - **Formula-level, not symbol-level.** A formula is placed at one position; a long derivation
   discussed clause by clause is still one insertion.

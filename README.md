@@ -17,7 +17,7 @@ speech discusses and where, and deterministic code does the rest.
 | the prompts | `fusion/prompt_*.txt`, one per configuration in the paper |
 | the human labels | `fusion/step_03*/handcheck/handlabels_*.json`, the ground truth the paper is scored against |
 | the generated reports | `pipeline/reports/`, readable without running anything |
-| tests | `pipeline/tests/`, 106 of them, no GPU and no data required |
+| tests | `pipeline/tests/`, 107 of them, no GPU and no data required |
 | the dataset | `dataset/`, the hand-labelled enriched transcripts, with a datasheet and a schema |
 | the appendix | `appendix.pdf`, the paper's supplementary material: the evaluation procedure, the audit of the corpus's formula annotation, how the train split was resolved, the ablations, the stages in detail, the dataset by split, the annotation worksheet, and every prompt |
 
@@ -50,7 +50,7 @@ No data, no GPU, about ten seconds:
 
 ```bash
 conda activate m3av-a11y
-python -m pytest pipeline/tests          # 106 tests
+python -m pytest pipeline/tests          # 107 tests
 ```
 
 ## Data
@@ -59,7 +59,8 @@ python -m pytest pipeline/tests          # 106 tests
 bash scripts/download_data.sh            # M3AV v1.0 from HuggingFace into data/
 ```
 
-`samples/m3av_mls_sample.json` defines the 52 lectures used: which split and tier each belongs to,
+`samples/m3av_mls_sample.json` defines the 52 lectures the work draws on, of which 51 are in the
+released dataset: which split and tier each belongs to,
 its source URL, and which corpus ground-truth files it has. The paper evaluates on the mathematics
 subset: 6 development and 4 test lectures.
 
@@ -107,7 +108,7 @@ corpus must be fetched and the lectures processed first.
 | the fusion and system tables, assembled | `python -m pipeline.eval_report` |
 | the end-to-end multimodal baseline | `python -m pipeline.eval_vlm_inputs`, `eval_vlm_run`, `eval_vlm_score` |
 | the direct-placement ablation | `python -m pipeline.eval_direct_placement` |
-| the tolerance sensitivity appendix | `python -m pipeline.eval_tolerance_sweep` |
+| the tolerance sensitivity table | `python -m pipeline.eval_tolerance_sweep` |
 
 Configuration names for `eval_placement` are in its `CONFIGS` table: the no-model and
 placing-mechanism controls, the index selector, and the quoting configurations whose prompts are in
