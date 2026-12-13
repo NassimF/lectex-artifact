@@ -1,6 +1,7 @@
 # LecTeX: enriched transcription of mathematical lectures for non-visual access
 
-Anonymous code and data release for a paper under review.
+Code and data release for the LecTeX paper, accepted at the Second Workshop on Audio-Centric AI
+at AAAI-27 (archival track).
 
 A lecture transcript records what the speaker said, not what the speaker wrote. This framework turns
 a raw lecture video into an **enriched transcript**: the speech verbatim, with each formula shown on
@@ -145,4 +146,30 @@ ships derived annotations plus the code, never the corpus media.
 
 ## Citation
 
-Omitted during anonymous review.
+The paper is accepted at the Second Workshop on Audio-Centric AI at AAAI-27, archival track. The
+proceedings entry does not exist yet, so the reference below carries no volume, pages or DOI; it
+will be completed here once the proceedings are published.
+
+```bibtex
+@inproceedings{faridnia2027lectex,
+  title     = {{LecTeX}: Enriched Transcription of Mathematical Lectures for Non-Visual Access},
+  author    = {Faridnia, Nasim and Tabar, Maryam and Najafirad, Peyman},
+  booktitle = {Proceedings of the Second Workshop on Audio-Centric AI at the
+               AAAI Conference on Artificial Intelligence (AAAI-27)},
+  year      = {2027}
+}
+```
+
+The dataset is a derivative work on M3AV, so please cite that corpus as well.
+
+```bibtex
+@inproceedings{chen2024m3av,
+  title     = {M$^3$AV: A Multimodal, Multigenre, and Multipurpose Audio-Visual Academic Lecture Dataset},
+  author    = {Chen, Zhe and Liu, Heyang and Yu, Wenyi and Sun, Guangzhi and Liu, Hongcheng
+               and Wu, Ji and Zhang, Chao and Wang, Yu and Wang, Yanfeng},
+  booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)},
+  pages     = {9041--9060},
+  year      = {2024},
+  doi       = {10.18653/v1/2024.acl-long.489}
+}
+```
